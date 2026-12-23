@@ -13,3 +13,4 @@ storage/uploads/*
 coverage/
 .DS_Store
 Thumbs.db
+.neon

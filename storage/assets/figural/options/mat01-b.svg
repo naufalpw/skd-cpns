@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Pilihan visual">
+  <defs><pattern id="diagHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <rect width="8" height="8" fill="#ffffff"/>
+  <line x1="0" y1="0" x2="0" y2="8" stroke="#1e293b" stroke-width="3"/>
+</pattern></defs>
+  <rect x="4" y="4" width="112" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="72" height="72" fill="url(#diagHatch)" stroke="#0f172a" stroke-width="3.5"/>
+</svg>

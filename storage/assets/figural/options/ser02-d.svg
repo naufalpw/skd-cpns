@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Pilihan visual">
+  
+  <rect x="4" y="4" width="112" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="60" y1="4" x2="60" y2="116" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="4" y1="60" x2="116" y2="60" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="74" y="18" width="28" height="28" rx="4" fill="#1d4ed8"/>
+    <polygon points="32,17 17,47 47,47" fill="#d97706"/>
+</svg>

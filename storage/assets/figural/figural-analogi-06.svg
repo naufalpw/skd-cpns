@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Analogi Figural penambahan jumlah sisi poligon dan jumlah titik">
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#334155">Analogi Figural — Tentukan Gambar 4 (?) dengan pola transformasi yang sama</text>
+  <g transform="translate(28, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <polygon points="66.0,26.0 104.1,92.0 27.9,92.0" fill="#ffffff" stroke="#0f172a" stroke-width="3.2"/><circle cx="66" cy="74" r="5.5" fill="#1d4ed8"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 1</text>
+  </g>
+  <text x="180" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#64748b">:</text>
+  <g transform="translate(200, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <polygon points="98.5,33.5 98.5,98.5 33.5,98.5 33.5,33.5" fill="#ffffff" stroke="#0f172a" stroke-width="3.2"/><circle cx="55" cy="66" r="5.5" fill="#1d4ed8"/><circle cx="77" cy="66" r="5.5" fill="#1d4ed8"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 2</text>
+  </g>
+  <text x="378" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#1d4ed8">=</text>
+  <g transform="translate(424, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <polygon points="66.0,24.0 107.8,54.4 91.9,103.6 40.1,103.6 24.2,54.4" fill="#ffffff" stroke="#0f172a" stroke-width="3.2"/><circle cx="66" cy="58" r="5.5" fill="#1d4ed8"/><circle cx="55" cy="77" r="5.5" fill="#1d4ed8"/><circle cx="77" cy="77" r="5.5" fill="#1d4ed8"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 3</text>
+  </g>
+  <text x="576" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#64748b">:</text>
+  <g transform="translate(596, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="66" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="54" font-weight="800" fill="#2563eb">?</text>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Gambar 4</text>
+  </g>
+</svg>

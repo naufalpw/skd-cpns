@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 490" width="460" height="490" role="img" aria-label="Penalaran Matriks Figural 3x3 Pola Bentuk dan Arsiran">
+  <defs>
+    <pattern id="diagHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1e293b" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="460" height="490" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="230" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Penalaran Matriks 3×3 — Tentukan gambar pada kotak (?)</text>
+
+  <!-- Row 1: White fill -->
+  <g transform="translate(35, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <polygon points="60,22 22,96 98,96" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(170, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <circle cx="60" cy="60" r="37" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(305, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <rect x="24" y="24" width="72" height="72" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+
+  <!-- Row 2: Hatched fill -->
+  <g transform="translate(35, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <polygon points="60,22 22,96 98,96" fill="url(#diagHatch)" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(170, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <circle cx="60" cy="60" r="37" fill="url(#diagHatch)" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(305, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <rect x="24" y="24" width="72" height="72" fill="url(#diagHatch)" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+
+  <!-- Row 3: Solid dark fill -->
+  <g transform="translate(35, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <polygon points="60,22 22,96 98,96" fill="#0f172a" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(170, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <circle cx="60" cy="60" r="37" fill="#0f172a" stroke="#0f172a" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(305, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="60" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="52" font-weight="800" fill="#2563eb">?</text>
+  </g>
+
+  <text x="230" y="468" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Amati pola perubahan bentuk per kolom dan motif isi per baris</text>
+</svg>

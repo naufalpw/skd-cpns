@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Pilihan visual">
+  
+  <rect x="4" y="4" width="112" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="60" cy="60" r="35" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M 60 60 L 95.0 60.0 A 35 35 0 0 1 84.7 84.7 Z" fill="#2563eb"/>
+    <line x1="25.0" y1="60.0" x2="95.0" y2="60.0" stroke="#475569" stroke-width="1.5"/><line x1="35.3" y1="35.3" x2="84.7" y2="84.7" stroke="#475569" stroke-width="1.5"/><line x1="60.0" y1="25.0" x2="60.0" y2="95.0" stroke="#475569" stroke-width="1.5"/><line x1="84.7" y1="35.3" x2="35.3" y2="84.7" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="105.0" cy="60.0" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+</svg>

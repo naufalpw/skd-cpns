@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 490" width="460" height="490" role="img" aria-label="Penalaran Matriks Figural 3x3 Penggabungan Elemen">
+  <rect width="460" height="490" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="230" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Penalaran Matriks 3×3 — Pola Penggabungan Elemen Visual</text>
+
+  <!-- Row 1: Vertical line + Horizontal line = Plus -->
+  <g transform="translate(35, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="60" y1="22" x2="60" y2="98" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(170, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="22" y1="60" x2="98" y2="60" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(305, 50)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="60" y1="22" x2="60" y2="98" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="22" y1="60" x2="98" y2="60" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Row 2: Diagonal \ + Diagonal / = X -->
+  <g transform="translate(35, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="26" y1="26" x2="94" y2="94" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(170, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="94" y1="26" x2="26" y2="94" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(305, 185)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="26" y1="26" x2="94" y2="94" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="94" y1="26" x2="26" y2="94" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Row 3: Outer Circle + Plus sign = ? -->
+  <g transform="translate(35, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <circle cx="60" cy="60" r="38" fill="none" stroke="#0f172a" stroke-width="5"/>
+  </g>
+  <g transform="translate(170, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <line x1="60" y1="28" x2="60" y2="92" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+    <line x1="28" y1="60" x2="92" y2="60" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(305, 320)">
+    <rect x="0" y="0" width="120" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="60" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="52" font-weight="800" fill="#2563eb">?</text>
+  </g>
+
+  <text x="230" y="468" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Bandingkan hubungan Kolom 1 dan Kolom 2 terhadap Kolom 3 pada setiap baris</text>
+</svg>

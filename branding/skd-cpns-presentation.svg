@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120" role="img" aria-label="SKD CPNS Simulasi CAT Brand Logo and Favicon System Presentation">
+  <defs>
+    <!-- Reusable Icon Geometry (120x120 coordinate space) -->
+    <g id="icon-frame-s">
+      <!-- Outer rounded-square frame with open upper-right corner -->
+      <path d="M 96 52 V 90 A 16 16 0 0 1 80 106 H 32 A 16 16 0 0 1 16 90 V 30 A 16 16 0 0 1 32 14 H 76"
+            fill="none" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Stylized rounded S (upper curve) -->
+      <path d="M 65 34 H 48 A 14 14 0 0 0 34 48 V 50"
+            fill="none" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Stylized rounded S (lower curve) -->
+      <path d="M 73 66 A 13 13 0 0 1 60 85 H 37"
+            fill="none" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="icon-check" d="M 48 57 L 58 68 L 100 24"
+          fill="none" stroke="#FF4A4A" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <!-- Clean Solid Off-White Canvas (#F8FAFC) — Strictly Flat, Zero Shadows -->
+  <rect width="1600" height="1120" fill="#F8FAFC"/>
+
+  <!-- Subtle Flat Vertical Section Divider -->
+  <line x1="900" y1="64" x2="900" y2="990" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- ================= 1. PRIMARY LOGO (LEFT SECTION) ================= -->
+  <text x="450" y="96" text-anchor="middle"
+        font-family="'Plus Jakarta Sans', 'Nunito', 'Inter', system-ui, -apple-system, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="1.5" fill="#0F172A">PRIMARY LOGO</text>
+
+  <!-- Primary Icon centered at x=450 -->
+  <g transform="translate(300, 235) scale(2.5)">
+    <use href="#icon-frame-s" stroke="#2563EB"/>
+    <use href="#icon-check"/>
+  </g>
+
+  <!-- Primary Wordmark: "skd cpns" -->
+  <text x="450" y="650" text-anchor="middle"
+        font-family="'Nunito', 'Quicksand', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+        font-size="116" font-weight="800" letter-spacing="-2">
+    <tspan fill="#0F172A">skd </tspan><tspan fill="#FF4A4A">cpns</tspan>
+  </text>
+
+  <!-- Subtitle: "SIMULASI CAT" -->
+  <text x="450" y="718" text-anchor="middle"
+        font-family="'Inter', system-ui, -apple-system, sans-serif"
+        font-size="32" font-weight="500" letter-spacing="9" fill="#64748B">SIMULASI CAT</text>
+
+  <!-- ================= 2. APP ICON & FAVICON SYSTEM (RIGHT SECTION) ================= -->
+  <text x="1250" y="96" text-anchor="middle"
+        font-family="'Plus Jakarta Sans', 'Nunito', 'Inter', system-ui, -apple-system, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="1.5" fill="#0F172A">APP ICON &amp; FAVICON SYSTEM</text>
+
+  <!-- APP ICON -->
+  <text x="1250" y="182" text-anchor="middle"
+        font-family="'Inter', system-ui, sans-serif"
+        font-size="18" font-weight="600" letter-spacing="1" fill="#64748B">APP ICON</text>
+
+  <g transform="translate(1118, 206)">
+    <!-- Flat Squircle (#2563EB), Zero Drop Shadow -->
+    <rect x="0" y="0" width="264" height="264" rx="58" fill="#2563EB"/>
+    <g transform="translate(48, 48) scale(1.4)">
+      <use href="#icon-frame-s" stroke="#FFFFFF"/>
+      <use href="#icon-check"/>
+    </g>
+  </g>
+
+  <!-- FAVICON (32x32px) -->
+  <text x="1250" y="546" text-anchor="middle"
+        font-family="'Inter', system-ui, sans-serif"
+        font-size="16" font-weight="600" letter-spacing="0.8" fill="#64748B">FAVICON (32x32px)</text>
+
+  <g transform="translate(1222, 568)">
+    <!-- Presented clearly at crisp 2x/actual preview scale with 32px visual weight -->
+    <rect x="0" y="0" width="56" height="56" rx="13" fill="#2563EB"/>
+    <g transform="translate(9, 9) scale(0.32)">
+      <use href="#icon-frame-s" stroke="#FFFFFF"/>
+      <use href="#icon-check"/>
+    </g>
+  </g>
+
+  <!-- FAVICON MOCKUP -->
+  <text x="1250" y="692" text-anchor="middle"
+        font-family="'Inter', system-ui, sans-serif"
+        font-size="16" font-weight="600" letter-spacing="0.8" fill="#64748B">FAVICON MOCKUP</text>
+
+  <!-- Simplified Flat Browser Tab UI Bar (Strictly Zero Shadow) -->
+  <g transform="translate(1030, 714)">
+    <rect x="0" y="0" width="440" height="86" rx="12" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Window Dots -->
+    <circle cx="24" cy="24" r="5.5" fill="#FF4A4A"/>
+    <circle cx="42" cy="24" r="5.5" fill="#F59E0B"/>
+    <circle cx="60" cy="24" r="5.5" fill="#10B981"/>
+
+    <!-- Active Tab -->
+    <path d="M 84 44 V 14 A 8 8 0 0 1 92 6 H 348 A 8 8 0 0 1 356 14 V 44 Z" fill="#FFFFFF"/>
+    <!-- Tiny Favicon inside Tab -->
+    <g transform="translate(98, 15)">
+      <rect x="0" y="0" width="20" height="20" rx="5" fill="#2563EB"/>
+      <g transform="translate(3, 3) scale(0.118)">
+        <use href="#icon-frame-s" stroke="#FFFFFF"/>
+        <use href="#icon-check"/>
+      </g>
+    </g>
+    <text x="128" y="30" font-family="'Inter', system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Simulasi SKD CPNS</text>
+    <!-- Close X on Tab -->
+    <path d="M 336 21 L 344 29 M 344 21 L 336 29" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- New Tab + -->
+    <path d="M 378 20 V 30 M 373 25 H 383" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Address Bar Area -->
+    <rect x="1" y="44" width="438" height="41" rx="0" fill="#FFFFFF"/>
+    <rect x="1" y="74" width="438" height="11" rx="11" fill="#FFFFFF"/>
+    <line x1="0" y1="44" x2="440" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+    <!-- Nav Arrows -->
+    <path d="M 26 64 H 16 M 20 60 L 16 64 L 20 68" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 40 64 H 50 M 46 60 L 50 64 L 46 68" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- URL Pill -->
+    <rect x="70" y="53" width="352" height="22" rx="11" fill="#F1F5F9"/>
+  </g>
+
+  <!-- FAVICON (16x16px) -->
+  <text x="1250" y="866" text-anchor="middle"
+        font-family="'Inter', system-ui, sans-serif"
+        font-size="16" font-weight="600" letter-spacing="0.8" fill="#64748B">FAVICON (16x16px)</text>
+
+  <g transform="translate(1238, 888)">
+    <rect x="0" y="0" width="24" height="24" rx="6" fill="#2563EB"/>
+    <g transform="translate(3.5, 3.5) scale(0.145)">
+      <use href="#icon-frame-s" stroke="#FFFFFF"/>
+      <use href="#icon-check"/>
+    </g>
+  </g>
+
+  <!-- ================= 3. BOTTOM COLOR PALETTE STRIP ================= -->
+  <g transform="translate(0, 1044)">
+    <rect x="0" y="0" width="400" height="76" fill="#2563EB"/>
+    <text x="200" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Inter', monospace" font-size="20" font-weight="600" fill="#FFFFFF">#2563EB</text>
+
+    <rect x="400" y="0" width="400" height="76" fill="#FF4A4A"/>
+    <text x="600" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Inter', monospace" font-size="20" font-weight="600" fill="#FFFFFF">#FF4A4A</text>
+
+    <rect x="800" y="0" width="400" height="76" fill="#0F172A"/>
+    <text x="1000" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Inter', monospace" font-size="20" font-weight="600" fill="#FFFFFF">#0F172A</text>
+
+    <rect x="1200" y="0" width="400" height="76" fill="#64748B"/>
+    <text x="1400" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'Inter', monospace" font-size="20" font-weight="600" fill="#FFFFFF">#64748B</text>
+  </g>
+</svg>

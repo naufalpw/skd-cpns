@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" width="780" height="220" role="img" aria-label="Ketidaksamaan Figural Rotasi dan Pencerminan Lima Gambar A hingga E">
+  <rect width="780" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#334155">Temukan satu gambar (A–E) yang tidak dapat diperoleh melalui rotasi 2D dari gambar lainnya</text>
+
+  <defs>
+    <!-- Asymmetric F-flag shape centered at (0,0): vertical spine on left, top arm right, middle short arm right, dot at top-right corner -->
+    <g id="asymShape">
+      <path d="M -20 34 V -34 H 24 V -18 H -4 V -4 H 14 V 10 H -4 V 34 Z" fill="#1d4ed8"/>
+      <circle cx="24" cy="-26" r="6" fill="#0f172a"/>
+    </g>
+  </defs>
+
+  <!-- A: 0 deg rotation -->
+  <g transform="translate(22, 46)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <g transform="translate(66, 66) rotate(0)">
+      <use href="#asymShape"/>
+    </g>
+    <text x="66" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">A</text>
+  </g>
+
+  <!-- B: 90 deg CW rotation -->
+  <g transform="translate(173, 46)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <g transform="translate(66, 66) rotate(90)">
+      <use href="#asymShape"/>
+    </g>
+    <text x="66" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">B</text>
+  </g>
+
+  <!-- C: 180 deg rotation -->
+  <g transform="translate(324, 46)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <g transform="translate(66, 66) rotate(180)">
+      <use href="#asymShape"/>
+    </g>
+    <text x="66" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">C</text>
+  </g>
+
+  <!-- D: MIRRORED horizontally (ANOMALY — cannot be obtained by 2D rotation!) -->
+  <g transform="translate(475, 46)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <g transform="translate(66, 66) scale(-1, 1)">
+      <use href="#asymShape"/>
+    </g>
+    <text x="66" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">D</text>
+  </g>
+
+  <!-- E: 270 deg CW rotation -->
+  <g transform="translate(626, 46)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <g transform="translate(66, 66) rotate(270)">
+      <use href="#asymShape"/>
+    </g>
+    <text x="66" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">E</text>
+  </g>
+</svg>

@@ -1,0 +1,193 @@
+import { useState, type FormEvent } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { AlertCircle, LogIn, UserPlus } from 'lucide-react';
+import { ApiError } from '../api/client';
+import { BrandLockup } from '../components/ui/BrandLogo';
+import { EASE_OUT, SlidingPill } from '../components/ui/MotionPrimitives';
+import { useAuth } from '../context/AuthContext';
+
+export function AuthPage() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { login, register } = useAuth();
+
+  const [tab, setTab] = useState<'login' | 'register'>('login');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const nextUrl = searchParams.get('next') || '/';
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSubmitting(true);
+    try {
+      if (tab === 'login') {
+        const user = await login({ email, password });
+        if (nextUrl === '/' && user.role === 'admin') {
+          navigate('/admin');
+        } else {
+          navigate(nextUrl.startsWith('/') ? nextUrl : '/');
+        }
+      } else {
+        await register({ name, email, password });
+        navigate(nextUrl.startsWith('/') ? nextUrl : '/');
+      }
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message);
+      } else {
+        setError('Terjadi kesalahan. Silakan coba lagi.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center px-3.5 py-8 sm:px-4 sm:py-12">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50 sm:p-7">
+        <div className="flex flex-col items-center text-center">
+          <BrandLockup layout="stacked" />
+          <h1 className="mt-5 text-lg font-extrabold text-slate-900">
+            {tab === 'login' ? 'Masuk' : 'Daftar'}
+          </h1>
+          <p className="mt-1 text-xs text-slate-500">
+            Akses simulasi penuh, latihan, dan riwayat.
+          </p>
+        </div>
+
+        {/* Tabs */}
+        <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+          <button
+            type="button"
+            onClick={() => {
+              setTab('login');
+              setError(null);
+            }}
+            className={`skd-tap relative isolate rounded-lg py-2 text-xs font-bold ${
+              tab === 'login' ? 'text-indigo-700' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {tab === 'login' && (
+              <SlidingPill
+                layoutId="auth-tab-pill"
+                className="absolute inset-0 z-0 rounded-lg bg-white shadow-sm"
+              />
+            )}
+            <span className="relative z-10">Masuk</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTab('register');
+              setError(null);
+            }}
+            className={`skd-tap relative isolate rounded-lg py-2 text-xs font-bold ${
+              tab === 'register' ? 'text-indigo-700' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {tab === 'register' && (
+              <SlidingPill
+                layoutId="auth-tab-pill"
+                className="absolute inset-0 z-0 rounded-lg bg-white shadow-sm"
+              />
+            )}
+            <span className="relative z-10">Daftar</span>
+          </button>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, marginTop: 0 }}
+              animate={{ opacity: 1, height: 'auto', marginTop: 16 }}
+              exit={{ opacity: 0, height: 0, marginTop: 0 }}
+              transition={{ duration: 0.16, ease: EASE_OUT }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{error}</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <AnimatePresence initial={false}>
+            {tab === 'register' && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="overflow-hidden"
+              >
+                <div className="pb-1">
+                  <label className="block text-xs font-semibold text-slate-700" htmlFor="name">
+                    Nama Lengkap
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    minLength={2}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Nama lengkap"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700" htmlFor="email">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="nama@email.com"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700" htmlFor="password">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              required
+              minLength={tab === 'register' ? 8 : 1}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={tab === 'register' ? 'Min. 8 karakter' : 'Password'}
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="skd-tap flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-indigo-800 disabled:opacity-60"
+          >
+            {tab === 'login' ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
+            {submitting ? 'Memproses...' : tab === 'login' ? 'Masuk' : 'Daftar'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

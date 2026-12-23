@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Analogi Figural Inversi Warna dan Rotasi 180 Derajat">
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#334155">Analogi Figural: Hubungan Gambar 1 ke Gambar 2 berlaku sama untuk Gambar 3 ke (?)</text>
+
+  <!-- Box 1: Outer White Circle, Inner Dark Triangle UP -->
+  <g transform="translate(28, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="66" cy="66" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+    <polygon points="66,34 38,88 94,88" fill="#0f172a"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 1</text>
+  </g>
+
+  <text x="180" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#64748b">:</text>
+
+  <!-- Box 2: Outer Dark Circle, Inner White Triangle DOWN -->
+  <g transform="translate(200, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="66" cy="66" r="46" fill="#0f172a" stroke="#0f172a" stroke-width="3.5"/>
+    <polygon points="66,98 38,44 94,44" fill="#ffffff"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 2</text>
+  </g>
+
+  <!-- Equals -->
+  <text x="378" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#1d4ed8">=</text>
+
+  <!-- Box 3: Outer White Square, Inner Dark Arrow pointing LEFT -->
+  <g transform="translate(424, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="20" y="20" width="92" height="92" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+    <!-- Left-pointing thick arrow -->
+    <polygon points="34,66 64,42 64,56 98,56 98,76 64,76 64,90" fill="#0f172a"/>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Gambar 3</text>
+  </g>
+
+  <text x="576" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#64748b">:</text>
+
+  <!-- Box 4: Question Mark -->
+  <g transform="translate(596, 48)">
+    <rect x="0" y="0" width="132" height="132" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="66" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="54" font-weight="800" fill="#2563eb">?</text>
+    <text x="66" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Gambar 4</text>
+  </g>
+</svg>

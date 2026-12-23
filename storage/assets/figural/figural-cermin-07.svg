@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Pencerminan vertikal bangun asimetris">
+  <rect width="460" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="230" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Pencerminan Spasial — Tentukan hasil cermin terhadap garis cermin</text>
+
+  <g transform="translate(52, 54)">
+    <rect x="0" y="0" width="120" height="120" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    
+  <path d="M 28 24 L 28 94 L 92 94" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="36" r="12" fill="#ef4444"/>
+  <polygon points="48,50 48,74 74,62" fill="#059669"/>
+
+    <text x="60" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#475569">Gambar Asal</text>
+  </g>
+
+  <!-- Vertical Mirror Line -->
+  <line x1="230" y1="46" x2="230" y2="184" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="230" y="203" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">Cermin</text>
+
+  <g transform="translate(288, 54)">
+    <rect x="0" y="0" width="120" height="120" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="60" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="52" font-weight="800" fill="#2563eb">?</text>
+    <text x="60" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Bayangan</text>
+  </g>
+</svg>

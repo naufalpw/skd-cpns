@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+Bank_Soal_SKD_JalurASN_JSON.zip
+apps/web/public/media/
+storage/uploads/*
+!storage/uploads/.gitkeep
+coverage/
+.DS_Store
+Thumbs.db

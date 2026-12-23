@@ -1,0 +1,2875 @@
+[
+  {
+    "seedKey": "FH-TWK-01",
+    "sourceNum": 1,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Pemerintah Kabupaten Sikka merencanakan pembangunan pelabuhan rakyat di pesisir Teluk Maumere yang bersinggungan dengan wilayah kelola tradisional komunitas nelayan setempat. Fraksi tertentu di forum kabupaten mendesak eksekusi cepat lewat pemungutan suara mayoritas, sementara aliansi pemuda lintas iman meminta ruang dengar pendapat bersama pemangku ulayat. Mengacu pada nilai kerakyatan dalam Pancasila, keputusan paling bijak yang Anda rekomendasikan adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Sila keempat Pancasila ('Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan') menolak tirani mayoritas maupun keputusan otoriter sepihak. Dalam konflik lahan yang menyentuh hak tradisional, pemerintah daerah wajib mengutamakan musyawarah mufakat yang inklusif dan menghormati kesatuan masyarakat hukum adat sebagaimana dijamin Pasal 18B ayat (2) UUD NRI 1945, sehingga lahir solusi pembangunan yang adil dan berkelanjutan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menggelar jajak pendapat daring se-kabupaten dan langsung menetapkan lokasi pelabuhan mengikuti suara terbanyak warga perkotaan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pemungutan suara mayoritas tanpa melindungi hak kelompok adat yang terdampak langsung mengabaikan prinsip hikmat kebijaksanaan dan keadilan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Membekukan anggaran pelabuhan tanpa batas waktu serta membiarkan persoalan ruang pesisir diselesaikan sendiri oleh masing-masing pihak",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sikap pasif tersebut melalaikan tanggung jawab negara dalam menyediakan fasilitas publik sekaligus gagal merajut konsensus."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Memfasilitasi perundingan partisipatif bersama tetua adat, tokoh lintas agama, dan perwakilan nelayan guna merumuskan kesepakatan yang adil tanpa mengorbankan hak tradisional",
+        "scoreWeight": 5,
+        "rationale": "Tepat — perundingan partisipatif yang melibatkan seluruh unsur terdampak merupakan wujud nyata musyawarah mufakat dan penghormatan terhadap masyarakat hukum adat sesuai sila keempat."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menugaskan konsultan swasta menentukan titik tambat kapal paling menguntungkan secara komersial agar proses lelang berjalan efisien",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menyerahkan penetapan kebijakan publik sepenuhnya kepada pertimbangan bisnis swasta mengesampingkan kedaulatan rakyat dan kepentingan sosial."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menerbitkan surat perintah pengosongan pesisir terlebih dahulu, lalu membuka meja pengaduan setelah konstruksi fisik rampung dikerjakan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tindakan sepihak sebelum dialog mencerminkan pendekatan koersif yang bertentangan dengan semangat demokrasi Pancasila."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-02",
+    "sourceNum": 2,
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dua bulan setelah serah terima gedung puskesmas di Kecamatan Tawangmangu dinyatakan sah dan lolos pemeriksaan Inspektorat, kontraktor pelaksana mengirimkan voucher menginap beserta bingkisan logam mulia kepada pejabat pembuat komitmen sebagai 'tanda terima kasih'. Meskipun kontrak sudah tuntas, pejabat tersebut menolak pemberian itu dan mengarsipkan berita acara penolakannya. Perilaku tersebut paling kuat mencerminkan pilar integritas berupa…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Menurut Penjelasan Pasal 12B ayat (1) UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001 (UU Tipikor), gratifikasi dalam bentuk uang, barang, tiket, maupun fasilitas penginapan yang berhubungan dengan jabatan dianggap suap bila tidak dilaporkan ke KPK dalam 30 hari kerja (Pasal 12C). Menolak pemberian bahkan sesudah proyek selesai menunjukkan kejujuran dan kemandirian untuk menjaga independensi jabatan dari konflik kepentingan terselubung.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Sikap kaku yang menghambat kemitraan jangka panjang antara instansi pelayanan publik dan sektor konstruksi lokal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kemitraan profesional pemerintah dan penyedia barang/jasa justru wajib berdiri di atas prinsip transparansi tanpa pemberian pribadi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Keengganan memperluas jejaring profesional akibat kekhawatiran berlebihan terhadap sorotan warganet",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penolakan tersebut berlandaskan kesadaran etis dan kepatuhan hukum antikorupsi, bukan sekadar ketakutan terhadap opini media."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Ketidakpedulian terhadap kelanjutan proyek infrastruktur kesehatan di wilayah kecamatan setelah tahap serah terima",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menjaga proses pengadaan tetap bersih justru melindungi mutu serta keberlanjutan layanan kesehatan publik."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kehati-hatian administratif sementara sampai laporan audit eksternal berikutnya selesai diumumkan secara resmi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — larangan menerima gratifikasi yang terkait jabatan berlaku permanen, tidak bergantung pada jadwal selesainya audit."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kejujuran dan kemandirian dalam menjaga netralitas kewenangan dari potensi gratifikasi serta konflik kepentingan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menolak pemberian dari rekanan setelah pekerjaan selesai mencerminkan kejujuran dan kemandirian agar keputusan jabatan tetap objektif dan bebas ikatan budi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-03",
+    "sourceNum": 3,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam pembicaraan tingkat akhir di gedung parlemen pada Masa Persidangan II, usulan draf undang-undang mengenai tata niaga komoditas strategis gagal memperoleh kata sepakat antara utusan pemerintah dan fraksi-fraksi DPR terkait pasal batas kuota impor. Merujuk ketentuan Pasal 20 ayat (3) UUD NRI 1945, konsekuensi konstitusional yang otomatis mengikat rancangan tersebut adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Pasal 20 ayat (2) UUD NRI 1945 mewajibkan setiap RUU dibahas bersama oleh DPR dan Presiden untuk mendapat persetujuan bersama. Selanjutnya Pasal 20 ayat (3) secara tegas menentukan bahwa apabila RUU itu tidak memperoleh persetujuan bersama, RUU tersebut tidak boleh diajukan lagi dalam persidangan DPR masa itu. Adapun ketentuan otomatis sah setelah 30 hari pada Pasal 20 ayat (5) hanya berlaku bagi RUU yang sudah disetujui bersama namun belum disahkan Presiden.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Rancangan tersebut dilarang diajukan kembali sepanjang berlangsungnya masa persidangan DPR yang sama",
+        "scoreWeight": 5,
+        "rationale": "Tepat — rumusan Pasal 20 ayat (3) UUD NRI 1945 menyatakan RUU yang gagal memperoleh persetujuan bersama tidak boleh diajukan lagi dalam persidangan DPR masa itu."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Rancangan tersebut tetap sah menjadi undang-undang setelah lewat tiga puluh hari kalender sejak sidang ditutup",
+        "scoreWeight": 0,
+        "rationale": "Keliru — batas waktu 30 hari dalam Pasal 20 ayat (5) hanya berlaku apabila RUU telah mencapai persetujuan bersama DPR dan Presiden."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Presiden dapat langsung mengundangkan rancangan itu melalui keputusan eksekutif tanpa persetujuan parlemen",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Presiden tidak berwenang mengesahkan RUU secara sepihak menjadi UU karena pembentukan UU memerlukan persetujuan bersama DPR."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Majelis Permusyawaratan Rakyat otomatis mengambil alih proses legislasi dan menetapkan pasal yang diperselisihkan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pasca-amandemen UUD NRI 1945, MPR tidak memiliki kewenangan mengambil alih pembahasan RUU biasa."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Mahkamah Konstitusi berwenang memutuskan sendiri pengesahan rancangan itu menjadi peraturan pemerintah pengganti undang-undang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penerbitan Perppu adalah kewenangan Presiden dalam hal ihwal kegentingan memaksa (Pasal 22 ayat (1)), bukan kewenangan Mahkamah Konstitusi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-04",
+    "sourceNum": 4,
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Menjelang pengesahan konstitusi republik baru di Jakarta pada Agustus 1945, tokoh-tokoh dari kawasan timur Nusantara menyampaikan kekhawatiran bahwa rumusan kewajiban religius khusus pada alinea keempat rancangan pembukaan berpotensi meretakkan kesatuan rakyat lintas keyakinan. Para anggota PPKI akhirnya menyepakati kalimat 'Ketuhanan Yang Maha Esa' yang menaungi semua warga. Pelajaran kebangsaan paling esensial dari konsensus tersebut adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Keputusan PPKI merevisi tujuh kata rancangan Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' mencerminkan nasionalisme inklusif dan kebesaran jiwa para pendiri bangsa. Mereka rela menanggalkan aspirasi kelompok demi merawat keutuhan Negara Kesatuan Republik Indonesia yang majemuk tanpa menghilangkan landasan ketuhanan dalam kehidupan bernegara.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kesepakatan lahir semata-mata karena tuntutan diplomasi militer Sekutu yang sedang bergerak menuju Nusantara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penyesuaian rumusan dasar negara merupakan inisiatif murni para pemimpin Indonesia untuk menjaga integrasi nasional, bukan tekanan militer asing."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kehendak resmi para pendiri negara untuk memisahkan sama sekali nilai-nilai religius dari seluruh tatanan hukum nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rumusan 'Ketuhanan Yang Maha Esa' justru menempatkan spirit ketuhanan sebagai sila pertama sekaligus fondasi moral bernegara."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kurang matangnya persiapan administratif panitia sehingga substansi dasar negara berubah mendadak tanpa pertimbangan matang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perubahan dilakukan secara sadar melalui dialog kenegarawanan yang cepat, arif, dan berorientasi jangka panjang bagi kesatuan bangsa."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kebesaran jiwa dan nasionalisme inklusif yang menempatkan keutuhan bangsa majemuk di atas kepentingan golongan tertentu",
+        "scoreWeight": 5,
+        "rationale": "Tepat — kesediaan berkompromi demi keutuhan warga lintas agama dan daerah menunjukkan kematangan kenegarawanan serta semangat persatuan Indonesia."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Keberhasilan kelompok tertentu meniadakan peran tokoh keagamaan dalam perumusan konstitusi republik",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perubahan justru dicapai melalui musyawarah tokoh-tokoh lintas latar belakang, termasuk perwakilan organisasi keagamaan besar."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-05",
+    "sourceNum": 5,
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Operator layanan kependudukan di Dinas Dukcapil Kota Balikpapan menerima laporan peningkatan serangan pengelabuan (phishing) yang mengincar basis data warga sekaligus gelombang kabar bohong tentang pemungutan biaya pengurusan KTP. Ancaman nonmiliter ini dapat meruntuhkan kepercayaan publik terhadap negara. Wujud bela negara paling relevan yang seharusnya dilakukan seorang pegawai ASN di unit tersebut adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Pasal 27 ayat (3) UUD NRI 1945 menegaskan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Dalam UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara (Pasal 6 ayat (2) huruf d dan Pasal 15), bela negara mencakup pengabdian sesuai profesi untuk menghadapi ancaman nonmiliter, termasuk keamanan siber, pelindungan data pribadi (UU No. 27 Tahun 2022), dan disinformasi publik.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Memperketat disiplin pengamanan data warga sesuai standar teknis, menghindari tautan mencurigakan, serta mengedukasi masyarakat melalui klarifikasi resmi berbasis fakta",
+        "scoreWeight": 5,
+        "rationale": "Tepat — langkah tersebut mewujudkan pengabdian sesuai profesi dalam menangkal ancaman nonmiliter berupa kebocoran data dan disinformasi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mendaftarkan seluruh staf administrasi pada pelatihan tempur bersenjata setiap akhir pekan agar siap menghadapi gangguan digital",
+        "scoreWeight": 0,
+        "rationale": "Keliru — serangan siber dan hoaks adalah ancaman nonmiliter yang harus dijawab dengan kesiapan literasi serta keamanan informasi, bukan sekadar latihan tempur."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menghentikan seluruh layanan daring dan mengembalikan pencatatan sipil ke arsip kertas manual agar terhindar dari peretasan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menolak transformasi digital justru menurunkan kualitas pelayanan publik dan tidak menyelesaikan kerentanan disinformasi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menyerahkan sepenuhnya penanganan kabar bohong dan protokol sandi kepada bagian teknologi informasi tanpa terlibat langsung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keamanan siber merupakan tanggung jawab kolektif setiap pengguna sistem, terlebih aparatur yang mengelola akses data warga."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Membagikan ulang tangkapan layar isu sensitif tersebut ke grup pesan keluarga untuk meminta pendapat pribadi masyarakat luas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menyebarkan kembali informasi yang belum terverifikasi justru memperluas dampak disinformasi dan merugikan citra instansi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-06",
+    "sourceNum": 6,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam menyusun peraturan daerah tentang kalender festival kebudayaan di Provinsi Maluku, DPRD berupaya merangkul tradisi lisan masyarakat pesisir maupun pegunungan yang memiliki corak bahasa daerah dan kepercayaan beragam. Penerapan prinsip filosofis Bhinneka Tunggal Ika yang diwariskan dari karya Mpu Tantular dalam kebijakan tersebut paling tepat dimaknai sebagai upaya…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Semboyan Bhinneka Tunggal Ika (diangkat dari Kakawin Sutasoma karya Mpu Tantular dan dikukuhkan dalam Pasal 36A UUD NRI 1945) mengajarkan kesatuan dalam keberagaman. Negara tidak memaksakan keseragaman budaya atau asimilasi represif, tetapi mengakui kemajemukan adat, bahasa, dan keyakinan lokal sebagai kekayaan bersama yang disatukan dalam cita-cita persatuan NKRI.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyatukan seluruh ekspresi kesenian lokal ke dalam satu format pertunjukan baku agar memudahkan pengawasan administratif provinsi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penyeragaman paksa menghilangkan keunikan identitas budaya daerah dan bertolak belakang dengan hakikat Bhinneka Tunggal Ika."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Memprioritaskan dukungan anggaran hanya bagi kelompok budaya dengan jumlah penutur terbanyak demi efisiensi belanja daerah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kebijakan yang mengutamakan mayoritas berpotensi meminggirkan tradisi minoritas yang juga bagian sah dari kebudayaan nasional."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Membatasi keterlibatan pertunjukan lintas daerah supaya kemurnian adat setempat tetap tertutup dari interaksi budaya luar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sikap eksklusif dan menutup diri mengarah pada primordialisme sempit yang menghambat persatuan antarwarga."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Merawat kekhasan tradisi setiap komunitas sebagai kekayaan setara yang saling memperkaya dalam satu bingkai persatuan bangsa",
+        "scoreWeight": 5,
+        "rationale": "Tepat — Bhinneka Tunggal Ika memadukan pengakuan terhadap perbedaan lokal dengan komitmen menjaga persatuan tujuan nasional."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyerahkan penuh penetapan simbol daerah kepada otoritas adat lokal tanpa koordinasi dengan kerangka hukum nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — otonomi penghormatan budaya tetap berada dalam koridor kesatuan hukum dan konstitusi Negara Kesatuan Republik Indonesia."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-07",
+    "sourceNum": 7,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Terjadi perselisihan yuridis antara dua lembaga tinggi negara mengenai batas mandat pengawasan yang kewenangan masing-masing diberikan langsung oleh Undang-Undang Dasar Negara Republik Indonesia Tahun 1945. Pada saat yang sama, muncul gugatan konstitusional untuk menilai apakah sebuah partai politik layak dibubarkan karena melanggar asas negara. Berdasarkan Pasal 24C ayat (1) UUD NRI 1945, lembaga peradilan yang berwenang memutus kedua perkara tersebut pada tingkat pertama dan terakhir adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Pasal 24C ayat (1) UUD NRI 1945 menetapkan empat kewenangan Mahkamah Konstitusi (MK) pada tingkat pertama dan terakhir yang putusannya bersifat final: (1) menguji undang-undang terhadap UUD, (2) memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD, (3) memutus pembubaran partai politik, dan (4) memutus perselisihan tentang hasil pemilihan umum.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mahkamah Agung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Pasal 24A ayat (1) menetapkan Mahkamah Agung mengadili tingkat kasasi dan menguji peraturan di bawah UU terhadap UU, bukan sengketa kewenangan lembaga UUD."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Komisi Yudisial",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menurut Pasal 24B ayat (1), Komisi Yudisial berperan mengusulkan pengangkatan hakim agung serta menjaga kehormatan dan perilaku hakim."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Majelis Permusyawaratan Rakyat",
+        "scoreWeight": 0,
+        "rationale": "Keliru — MPR bukan lembaga yudikatif sehingga tidak memiliki mandat memutus sengketa kewenangan lembaga negara atau pembubaran partai politik."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Dewan Perwakilan Daerah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — DPD adalah lembaga legislatif yang menyuarakan kepentingan otonomi daerah, bukan pemutus sengketa konstitusional."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Mahkamah Konstitusi",
+        "scoreWeight": 5,
+        "rationale": "Tepat — Pasal 24C ayat (1) UUD NRI 1945 secara eksplisit menugaskan MK memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan UUD serta pembubaran partai politik."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-08",
+    "sourceNum": 8,
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Seorang insinyur penyediaan air bersih lulusan beasiswa unggulan luar negeri menolak tawaran kontrak bergaji tinggi di perusahaan infrastruktur multinasional di Jakarta. Ia memilih kembali mengabdi selama tiga tahun di Pulau Alor untuk membangun jaringan perpipaan air layak minum bagi dusun-dusun terpencil. Tindakan tersebut paling tepat dikategorikan sebagai cerminan…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Nasionalisme Indonesia berpadu erat dengan nilai keadilan sosial (sila kelima) dan persatuan Indonesia (sila ketiga). Pengorbanan kepentingan finansial pribadi demi pemerataan akses layanan dasar warga di daerah tertinggal, terdepan, dan terluar (3T) merupakan perwujudan nyata semangat kebangsaan dan pengabdian tulus kepada tanah air.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Chauvinisme yang menolak seluruh keterlibatan tenaga ahli atau teknologi asing di proyek nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ia justru memanfaatkan ilmu dari studi luar negeri untuk kemaslahatan warga, bukan merendahkan atau menolak kerja sama internasional."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Etnosentrisme daerah yang hanya mengutamakan kemajuan tanah kelahiran tanpa kepedulian terhadap kepentingan nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pemerataan infrastruktur air bersih di wilayah perbatasan justru memperkuat kesetaraan warga negara di seluruh Indonesia."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Nasionalisme pengabdian yang memadukan cinta tanah air dengan komitmen menghadirkan keadilan sosial bagi seluruh rakyat",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengutamakan pemerataan akses kebutuhan dasar di daerah terpencil meski mengorbankan keuntungan pribadi mencerminkan nasionalisme dan pengamalan sila ketiga serta kelima."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Sikap apatis terhadap dinamika persaingan profesional di industri infrastruktur perkotaan modern",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keputusan tersebut lahir dari kesadaran pengabdian tinggi setelah menerima tawaran kompetitif, bukan ketidakmampuan atau sikap apatis."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kosmopolitanisme radikal yang menempatkan loyalitas terhadap organisasi global di atas identitas kewarganegaraan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ia justru memilih melayani kebutuhan masyarakat dalam negeri dibandingkan bekerja untuk perusahaan multinasional."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-09",
+    "sourceNum": 9,
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam sebuah forum pemuda ASEAN di Yogyakarta, delegasi pertama aktif mempromosikan mutu kopi nusantara sambil belajar praktik pengemasan ramah lingkungan dari negara sahabat. Sebaliknya, delegasi kedua menegaskan bahwa budaya ekonomi bangsa lain tidak layak dihormati dan wajib disingkirkan dari pameran. Pembeda konseptual paling mendasar antara nasionalisme sehat dan chauvinisme pada ilustrasi itu adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Nasionalisme Indonesia yang berlandaskan Pancasila memadukan rasa cinta serta kebanggaan terhadap bangsa sendiri dengan penghormatan setara terhadap harkat dan martabat bangsa lain (selaras sila kedua 'Kemanusiaan yang adil dan beradab'). Sebaliknya, chauvinisme merupakan fanatisme kebangsaan yang berlebihan sehingga memandang bangsa sendiri paling unggul dan merendahkan bangsa lain.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Chauvinisme bersifat lebih terbuka terhadap diplomasi bilateral dibandingkan nasionalisme kebangsaan klasik",
+        "scoreWeight": 0,
+        "rationale": "Keliru — chauvinisme justru memicu permusuhan dan sikap tertutup karena menganggap bangsa lain lebih rendah derajatnya."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Nasionalisme menumbuhkan cinta tanah air sembari menghargai kesetaraan martabat bangsa lain, sedangkan chauvinisme mengagungkan bangsa sendiri secara ekstrem dan merendahkan pihak lain",
+        "scoreWeight": 5,
+        "rationale": "Tepat — perbedaan pokok keduanya terletak pada ada atau tidaknya pengakuan terhadap kesetaraan serta martabat bangsa lain."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Nasionalisme mewajibkan penolakan terhadap seluruh perjanjian perdagangan lintas batas demi kemandirian mutlak",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nasionalisme sehat justru membuka kerja sama internasional yang setara dan saling menguntungkan sesuai amanat konstitusi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Chauvinisme merupakan turunan filosofis langsung dari nilai kemanusiaan yang adil dan beradab dalam Pancasila",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sila kedua menolak segala bentuk diskriminasi dan perendahan martabat manusia, sehingga berlawanan dengan chauvinisme."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Keduanya memiliki prinsip identik dan hanya dibedakan oleh wilayah geografis tempat semangat itu berkembang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nasionalisme dan chauvinisme berbeda tajam secara nilai moral maupun dampaknya terhadap perdamaian antarbangsa."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-10",
+    "sourceNum": 10,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Tim perancang regulasi di Pemerintah Kabupaten Lombok Timur sedang memetakan bidang-bidang yang tergolong urusan pemerintahan absolut sehingga tidak dapat diatur secara mandiri sebagai kewenangan otonomi daerah berdasarkan Pasal 18 UUD NRI 1945 dan Pasal 10 ayat (1) UU Nomor 23 Tahun 2014. Dari lima usulan daftar di bawah ini, bidang yang KELIRU dikelompokkan sebagai urusan absolut Pemerintah Pusat adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Pasal 10 ayat (1) UU No. 23 Tahun 2014 tentang Pemerintahan Daerah merinci tepat enam urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat: (1) politik luar negeri, (2) pertahanan, (3) keamanan, (4) yustisi, (5) moneter dan fiskal nasional, serta (6) agama. Adapun pengelolaan terminal lokal, persampahan, maupun penataan pasar rakyat termasuk urusan konkuren yang dibagi antara pusat dan daerah.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Politik luar negeri dan penetapan hubungan diplomatik antarnegara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — politik luar negeri secara tegas masuk dalam enam urusan pemerintahan absolut Pemerintah Pusat."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Pertahanan negara dan keamanan nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pertahanan dan keamanan merupakan bagian dari enam urusan pemerintahan absolut yang dikelola pusat."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Yustisi serta penyelenggaraan lembaga peradilan nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — urusan yustisi termasuk kewenangan absolut Pemerintah Pusat sebagaimana tercantum dalam Pasal 10 ayat (1) UU No. 23 Tahun 2014."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pengelolaan angkutan pedesaan dan penataan pasar rakyat tingkat kabupaten",
+        "scoreWeight": 5,
+        "rationale": "Tepat — bidang perhubungan lokal dan perdagangan/pasar rakyat merupakan urusan konkuren kewenangan daerah, bukan urusan absolut Pemerintah Pusat."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kebijakan moneter, fiskal nasional, serta urusan agama",
+        "scoreWeight": 0,
+        "rationale": "Keliru — moneter dan fiskal nasional serta agama adalah tiga unsur dari enam urusan pemerintahan absolut pusat."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-11",
+    "sourceNum": 11,
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Tim sekretariat di Badan Perencanaan Daerah Kabupaten Bantul tengah menelaah naskah korespondensi resmi menjelang rapat koordinasi tahunan. Untuk menegakkan ketertiban berbahasa negara sesuai amanat konstitusi, pilihan kalimat yang memenuhi syarat keefektifan serta pedoman ejaan mutakhir adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Menurut EYD V dan kaidah kalimat efektif bahasa Indonesia: (1) kata ganti sapaan langsung seperti 'Saudara' diawali huruf kapital; (2) kata depan untuk waktu menggunakan 'pada', bukan 'di'; (3) tanda titik memisahkan angka jam dan menit ('pukul 09.00 WIB'); (4) verba transitif 'mengundang' langsung diikuti objek tanpa preposisi 'kepada'; serta (5) alamat surat resmi tidak menumpuk 'Kepada Yth.' sekaligus kata sapaan 'Bapak' sebelum nama jabatan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Sehubungan dengan evaluasi anggaran semester kedua, kami mengundang Saudara untuk menghadiri rapat koordinasi yang akan diselenggarakan pada hari Kamis, 14 Mei 2026, pukul 09.00 WIB.",
+        "scoreWeight": 5,
+        "rationale": "Tepat — struktur kalimat lengkap dan hemat, preposisi waktu memakai 'pada', sapaan 'Saudara' dikapitalisasi, dan penulisan waktu 'pukul 09.00 WIB' mengikuti EYD V."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Bersama surat ini, kami mengundang kepada Bapak/Ibu agar berkenan hadir pada rapat koordinasi yang dilaksanakan di hari Kamis, 14 Mei 2026.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terdapat kesalahan pemakaian preposisi 'kepada' sesudah verba transitif 'mengundang' serta penggunaan 'di hari' yang seharusnya 'pada hari'."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kepada Yth. Bapak Kepala Bagian Organisasi Kabupaten Banyuwangi di tempat.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penulisan alamat dinas tidak memadukan 'Kepada' dan 'Yth.', tidak mencantumkan 'Bapak' di depan jabatan resmi, serta mengganti 'di tempat' dengan nama kota tujuan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Atas perhatian dan kehadirannya kami menghaturkan terima kasih yang sebesar-besarnya kepada saudara sekalian.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pronomina '-nya' tidak tepat merujuk pihak kedua, kata sapaan 'saudara' tidak dikapitalisasi, dan diksi 'menghaturkan' serta 'sebesar-besarnya' tidak hemat atau kurang baku dalam surat resmi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Dalam rapat koordinasi tersebut akan membahas tentang strategi penurunan stunting serta untuk meningkatkan cakupan imunisasi dasar.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — subjek kalimat kabur akibat preposisi 'Dalam', terjadi pleonasme 'membahas tentang', serta struktur klausa tidak sejajar."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-12",
+    "sourceNum": 12,
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Perhatikan kutipan laporan kebijakan berikut: 'Penguatan ketahanan pangan di kawasan kepulauan tidak dapat bertumpu semata-mata pada pasokan beras dari luar pulau. Diperlukan diversifikasi konsumsi menuju sumber karbohidrat lokal seperti sagu, jagung, dan umbi-umbian yang tahan terhadap perubahan iklim. Upaya ini hanya akan berkelanjutan apabila ditunjang fasilitas rantai dingin dan distribusi antarpulau yang terjangkau bagi petani kecil.' Gagasan utama paragraf tersebut adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Gagasan utama merangkum pokok pikiran yang memayungi seluruh kalimat penjelas. Paragraf tersebut menekankan pentingnya diversifikasi sumber pangan lokal sebagai strategi ketahanan pangan kepulauan yang harus didukung oleh infrastruktur rantai dingin dan distribusi yang terjangkau, bukan semata-mata menolak beras atau hanya menyoroti satu jenis komoditas.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pasokan beras dari luar pulau harus segera dihentikan seluruhnya agar petani kepulauan memperoleh keuntungan maksimal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — teks hanya menolak ketergantungan semata-mata pada beras impor antarpulau, bukan melarang seluruh pasokan beras."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Sagu merupakan satu-satunya komoditas lokal yang kebal terhadap anomali iklim di wilayah kepulauan Indonesia",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sagu hanya disebutkan sebagai salah satu contoh di samping jagung dan umbi-umbian sehingga terlalu sempit sebagai gagasan utama."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Ketahanan pangan kepulauan memerlukan diversifikasi pangan lokal yang ditopang kesiapan rantai dingin dan distribusi terjangkau",
+        "scoreWeight": 5,
+        "rationale": "Tepat — rumusan ini mengintegrasikan inti kalimat pertama hingga ketiga mengenai diversifikasi komoditas lokal serta syarat dukungan logistiknya."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pembangunan gudang berpendingin tidak berpengaruh selama masyarakat masih enggan mengonsumsi umbi-umbian",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pernyataan tersebut justru berlawanan dengan kalimat ketiga yang menegaskan peran penting fasilitas rantai dingin."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Petani kecil di daerah kepulauan tidak mampu membudidayakan tanaman pangan lokal tanpa bantuan ekspor",
+        "scoreWeight": 0,
+        "rationale": "Keliru — paragraf tidak pernah menyinggung topik ekspor maupun ketidakmampuan budi daya petani."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-13",
+    "sourceNum": 13,
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Seorang penyunting naskah dinas menemukan sejumlah istilah serapan, kata berimbuhan, dan bentuk terikat yang kerap salah eja dalam laporan akhir tahun. Deretan kata yang SELURUHNYA sudah tertulis baku menurut KBBI dan EYD V adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Bentuk baku menurut KBBI dan EYD V adalah: standardisasi (bukan standarisasi), subbagian (bentuk terikat 'sub-' ditulis serangkai sehingga memiliki dua huruf 'b'), memengaruhi (fonem /p/ pada 'pengaruh' luluh sesudah awalan 'me-'), dan pascabencana (bentuk terikat 'pasca-' ditulis serangkai). Pada opsi lain terdapat masing-masing satu kesalahan: 'antar kota', 'standarisasi', 'mempengaruhi', dan 'pasca bencana'.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "kuitansi, nasihat, mengubah, antar kota",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penulisan 'antar kota' seharusnya digabung menjadi 'antarkota' karena 'antar-' adalah bentuk terikat."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "karier, hierarki, saksama, standarisasi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bentuk baku yang tercatat dalam KBBI adalah 'standardisasi', bukan 'standarisasi'."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "multifungsi, cenderamata, bekerja sama, mempengaruhi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — awalan 'me-' bertemu kata dasar 'pengaruh' meluluhkan huruf 'p' sehingga bakunya 'memengaruhi'."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "nasihat, subbagian, pasca bencana, hierarki",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bentuk terikat 'pasca-' wajib ditulis serangkai dengan kata berikutnya menjadi 'pascabencana'."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "standardisasi, subbagian, memengaruhi, pascabencana",
+        "scoreWeight": 5,
+        "rationale": "Tepat — keempat kata tersebut sepenuhnya baku sesuai KBBI dan aturan penggabungan bentuk terikat serta peluluhan KTSP dalam EYD V."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-14",
+    "sourceNum": 14,
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "complies2026": false,
+    "applicableEditions": [
+      "2019",
+      "2024"
+    ],
+    "stem": "Pahlawan pendidikan perempuan asal Jawa Barat yang merintis pendirian Sakola Istri di Paseban Kulon, Pendopo Kabupaten Bandung, pada tanggal 16 Januari 1904 sebagai sekolah formal pertama bagi kaum perempuan pribumi di Hindia Belanda adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Raden Dewi Sartika mendirikan Sakola Istri pada 16 Januari 1904 di Pendopo Kabupaten Bandung dengan dukungan Bupati R.A. Martanegara. Pada tahun 1910 sekolah tersebut berganti nama menjadi Sakola Kautamaan Istri dan kurikulumnya memadukan pelajaran baca-tulis-hitung dengan keterampilan kemandirian perempuan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Raden Ajeng Kartini",
+        "scoreWeight": 0,
+        "rationale": "Keliru — R.A. Kartini merintis sekolah perempuan di Jepara dan Rembang pada tahun 1903, bukan Sakola Istri di Bandung tahun 1904."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Raden Dewi Sartika",
+        "scoreWeight": 5,
+        "rationale": "Tepat — Raden Dewi Sartika mendirikan Sakola Istri pada 16 Januari 1904 di Bandung yang kemudian berkembang menjadi Sakola Kautamaan Istri."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Rahmah El Yunusiyyah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Rahmah El Yunusiyyah merupakan pendiri Diniyyah Putri di Padang Panjang, Sumatera Barat, pada tahun 1923."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Maria Walanda Maramis",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Maria Walanda Maramis adalah pelopor pendidikan perempuan Minahasa yang mendirikan organisasi PIKAT pada tahun 1917."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Rasuna Said",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Hajjah Rangkayo Rasuna Said dikenal sebagai tokoh pergerakan politik dan jurnalistik dari Sumatera Barat, bukan pendiri Sakola Istri."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-15",
+    "sourceNum": 15,
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "complies2026": false,
+    "applicableEditions": [
+      "2019",
+      "2024"
+    ],
+    "stem": "Penandatanganan Perjanjian Renville pada 17 Januari 1948 memicu ketegangan politik serius hingga berujung pada jatuhnya Kabinet Amir Sjarifuddin. Perbedaan sikap mendasar antara kelompok koalisi seperti Masyumi dan kubu pendukung perjanjian tersebut terutama berkisar pada…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hasil Perjanjian Renville (17 Januari 1948) mengharuskan Republik Indonesia mengakui Garis Van Mook yang sangat mempersempit wilayah de facto RI serta menarik mundur pasukan TNI dari kantong-kantong gerilya di Jawa Barat dan Jawa Timur. Partai-partai oposisi serta Masyumi menolak kompromi tersebut dan menarik menterinya dari kabinet, sehingga Amir Sjarifuddin mengembalikan mandat kepada Presiden Soekarno.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pemilihan kota pengganti untuk menyelenggarakan peringatan satu tahun berdirinya tentara nasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — krisis kabinet Januari 1948 tidak disebabkan oleh lokasi peringatan militer, melainkan isi perjanjian diplomatik dengan Belanda."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Penetapan bentuk lambang negara serta lagu resmi yang harus dikumandangkan dalam sidang parlemen",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perdebatan lambang negara tidak menjadi substansi utama Perjanjian Renville maupun pemicu mundurnya menteri Masyumi."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Penunjukan ketua dewan pertimbangan agung untuk memimpin perundingan ekonomi di luar negeri",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pengembalian mandat kabinet berkaitan dengan kegagalan mempertahankan wilayah kedaulatan RI, bukan jabatan ketua dewan pertimbangan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Penerimaan konsesi diplomasi lunak yang menyempitkan wilayah republik di balik Garis Van Mook dan mewajibkan penarikan pasukan TNI dari kantong gerilya",
+        "scoreWeight": 5,
+        "rationale": "Tepat — kelompok seperti Masyumi memandang kesediaan menandatangani garis demarkasi Van Mook merugikan kedaulatan wilayah RI sehingga menarik dukungan dari kabinet."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Pengalihan langsung kedaulatan penuh Republik Indonesia Serikat oleh pemerintah Kerajaan Belanda pada Januari 1948",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pengakuan kedaulatan RIS baru disepakati melalui Konferensi Meja Bundar dan diserahkan pada Desember 1949, bukan dalam Perjanjian Renville."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-16",
+    "sourceNum": 16,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Asosiasi nelayan tradisional di Tanjungpinang menggugat sebuah Peraturan Daerah mengenai pungutan jasa tambat kapal karena dinilai menyimpangi norma Undang-Undang di atasnya. Setelah kewenangan pembatalan sepihak oleh pemerintah pusat ditiadakan melalui Putusan MK Nomor 137/PUU-XIII/2015 dan Nomor 56/PUU-XIV/2016, pihak manakah yang memegang mandat pengujian norma tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Berdasarkan Pasal 24A ayat (1) UUD NRI 1945 dan UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022, pengujian materiil (judicial review) peraturan perundang-undangan di bawah undang-undang terhadap undang-undang merupakan kewenangan Mahkamah Agung. Putusan MK No. 137/PUU-XIII/2015 dan No. 56/PUU-XIV/2016 juga telah membatalkan mekanisme executive review pencabutan Perda oleh Mendagri/Gubernur.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mahkamah Agung melalui permohonan hak uji materiil",
+        "scoreWeight": 5,
+        "rationale": "Tepat — Pasal 24A ayat (1) UUD NRI 1945 menempatkan pengujian Perda terhadap Undang-Undang di bawah kewenangan Mahkamah Agung."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mahkamah Konstitusi melalui pengujian formil undang-undang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Pasal 24C ayat (1) membatasi objek uji materiil MK hanya pada Undang-Undang terhadap UUD NRI 1945, bukan Perda."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menteri Dalam Negeri melalui surat keputusan pembatalan langsung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kewenangan eksekutif membatalkan Perda secara sepihak sudah dicabut oleh Putusan MK No. 137/PUU-XIII/2015 dan No. 56/PUU-XIV/2016."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Ombudsman Republik Indonesia melalui rekomendasi maladministrasi legislasi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Ombudsman menangani dugaan maladministrasi pelayanan publik, bukan membatalkan norma hukum peraturan daerah."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Dewan Perwakilan Rakyat Daerah Provinsi sebagai lembaga pembentuk aturan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — DPRD bersama kepala daerah memang dapat merevisi Perda secara legislatif, tetapi bukan lembaga yudisial yang memutus uji materiil."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-17",
+    "sourceNum": 17,
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Saat rapat penutupan pelatihan literasi keuangan di sebuah balai diklat daerah, staf panitia menyodorkan kuitansi honorarium narasumber tambahan yang sebenarnya tidak pernah hadir. Staf itu berdalih dana sisa tersebut hendak dipakai menutupi biaya transportasi darurat pegawai ketika jadwal kegiatan mendadak molor. Anda sebagai bendahara pengeluaran menolak tegas menandatangani bukti pembayaran tersebut. Nilai integritas yang paling dominan Anda tegakkan adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Membuat atau mengesahkan kuitansi fiktif tetap merupakan pelanggaran hukum dan manipulasi keuangan negara meskipun tujuannya diklaim untuk kepentingan taktis kantor. Keberanian dan kejujuran untuk menolak kompromi administratif semacam ini merupakan inti integritas antikorupsi sekaligus bentuk akuntabilitas pengelolaan APBN/APBD.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kekakuan prosedural yang kurang menghargai inisiatif solidaritas internal panitia",
+        "scoreWeight": 0,
+        "rationale": "Keliru — solidaritas rekan kerja tidak boleh diwujudkan dengan memalsukan bukti pertanggungjawaban keuangan negara."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Keberanian moral dan kejujuran menegakkan akuntabilitas anggaran meski dihadapkan pada alasan pembenaran internal",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menolak tanda tangan bukti fiktif sekalipun demi 'kas operasional' menunjukkan keteguhan kejujuran dan keberanian menjaga hukum keuangan negara."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Keengganan mempercepat realisasi serapan anggaran balai diklat pada akhir triwulan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — serapan anggaran yang sehat wajib didukung bukti riil, bukan pencairan fiktif untuk mengejar target persentase."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Ketidakmampuan menerapkan diskresi keuangan dalam menghadapi situasi operasional darurat",
+        "scoreWeight": 0,
+        "rationale": "Keliru — diskresi resmi harus melalui mekanisme pergeseran anggaran yang sah, bukan pemalsuan dokumen kuitansi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Sikap defensif semata untuk menghindari beban pekerjaan verifikasi ulang dari bagian pengawasan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penolakan tersebut berpijak pada prinsip integritas dan pencegahan korupsi, bukan upaya menghindar dari tugas pemeriksaan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-18",
+    "sourceNum": 18,
+    "category": "TWK",
+    "subTopicCode": "TWK_PILAR_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam sebuah simposium hukum tata negara, seorang pembicara mengusulkan agar amandemen konstitusi menghapus kewajiban negara melindungi segenap bangsa di salah satu pasal tanpa mengubah empat alinea Pembukaan. Peserta lain menolak usulan tersebut dengan alasan keterkaitan kausal-organis antara Pembukaan dan pasal-pasal UUD NRI 1945. Makna tepat dari konsep hubungan kausal-organis tersebut adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Hubungan antara Pembukaan dan pasal-pasal (batang tubuh) UUD NRI 1945 bersifat kausal-organis. Bersifat kausal berarti Pembukaan menjadi sumber sebab keberadaan dan cita hukum bagi pasal-pasal di bawahnya; bersifat organis berarti keduanya merupakan satu kesatuan utuh yang tak terpisahkan. Bahkan Pasal 37 ayat (5) UUD NRI 1945 dan kesepakatan dasar MPR menegaskan bentuk Negara Kesatuan Republik Indonesia serta Pembukaan tidak diubah.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Empat alinea Pembukaan hanya berfungsi sebagai pengantar historis tanpa konsekuensi normatif terhadap muatan pasal-pasal di bawahnya",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Pembukaan mengandung pokok-pokok pikiran Pancasila dan cita hukum tertinggi yang mengikat secara normatif seluruh pasal konstitusi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Setiap perubahan pasal konstitusi otomatis menjadikan kedudukan batang tubuh lebih tinggi daripada cita-cita dasar di Pembukaan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Pembukaan memiliki derajat filosofis dan yuridis yang melandasi serta mengarahkan rumusan pasal-pasal konstitusi."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pembukaan menjadi sumber cita hukum dan pokok pikiran yang menjelma secara utuh tak terpisahkan ke dalam pasal-pasal konstitusi",
+        "scoreWeight": 5,
+        "rationale": "Tepat — 'kausal' bermakna Pembukaan melahirkan aturan pokoknya dan 'organis' bermakna keduanya menyatu sebagai sistem konstitusi yang selaras."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pembukaan dapat diubah sewaktu-waktu oleh Presiden bersama kementerian apabila isi pasal dinilai menghambat agenda pembangunan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perubahan konstitusi bukan wewenang Presiden, dan kesepakatan dasar ketatanegaraan mempertahankan Pembukaan UUD NRI 1945."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Pasal-pasal dalam konstitusi cukup mengikuti dinamika mayoritas parlemen tanpa wajib mencerminkan nilai Pancasila dalam Pembukaan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — setiap norma dalam pasal UUD NRI 1945 dan peraturan di bawahnya harus bersumber dan selaras dengan pokok pikiran Pembukaan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-19",
+    "sourceNum": 19,
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Ketegangan militer dan perang tarif di jalur pelayaran strategis Indo-Pasifik memicu tekanan dari dua koalisi adidaya agar Indonesia menandatangani perjanjian pangkalan keamanan bersama. Merujuk amanat alinea keempat Pembukaan UUD NRI 1945 serta doktrin politik luar negeri bebas aktif, sikap diplomatik paling tepat yang mencerminkan kedaulatan nasional adalah…",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Alinea keempat Pembukaan UUD NRI 1945 mengamanatkan Indonesia untuk 'ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi dan keadilan sosial'. Doktrin bebas aktif berarti Indonesia bebas menentukan arah kebijakan tanpa terikat pakta blok militer mana pun, sekaligus aktif mendorong dialog, de-eskalasi konflik, dan perdamaian internasional.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyepakati pakta pangkalan dengan blok pemilik anggaran militer terbesar agar posisi keamanan kawasan langsung terjamin",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengikatkan diri pada aliansi militer blok tertentu menabrak prinsip 'bebas' serta mengorbankan kemandirian strategi nasional."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menutup seluruh jalur pelayaran niaga dan membekukan keterlibatan dalam organisasi perdagangan multilateral selama konflik berlangsung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — isolasi ekonomi total merugikan kepentingan rakyat dan tidak menjalankan mandat aktif menjaga ketertiban dunia."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengambil sikap diam tanpa mengeluarkan pandangan maupun gagasan di forum regional agar tidak menyinggung kedua blok",
+        "scoreWeight": 0,
+        "rationale": "Keliru — netralitas pasif mengingkari unsur 'aktif' yang menuntut kontribusi nyata Indonesia bagi perdamaian dunia."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Membatasi kerja sama luar negeri hanya pada satu kawasan subregional serta menolak dialog diplomatik dengan negara di luar Asia Tenggara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — diplomasi Indonesia menjalin kemitraan sejajar secara global tanpa membatasi diri secara eksklusif pada satu wilayah."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menolak keterikatan pada pakta militer blok mana pun sambil memprakarsai dialog damai dan kerja sama maritim terbuka demi stabilitas kawasan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pilihan tersebut mengintegrasikan kebebasan menentukan sikap tanpa memihak blok dengan peran aktif mewujudkan ketertiban dan perdamaian global."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TWK-20",
+    "sourceNum": 20,
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Menjelang pemilihan kepala daerah, seorang pejabat eselon di instansi tempat Anda bekerja mengirim pesan pribadi di malam hari yang meminta Anda membagikan tautan kampanye kerabatnya ke akun media sosial pribadi serta grup warga perumahan. Ia beralasan tindakan itu dilakukan di luar jam dinas sehingga aman dari pemeriksaan. Sikap paling berintegritas yang seharusnya Anda ambil adalah…",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Undang-Undang Nomor 20 Tahun 2023 tentang ASN menetapkan netralitas sebagai asas penyelenggaraan kebijakan dan manajemen ASN (Pasal 2 huruf f) serta mewajibkan pegawai ASN bebas dari pengaruh dan intervensi semua golongan dan partai politik (Pasal 9 ayat (2)). Kewajiban menjaga netralitas—yang juga dipertegas dalam PP Nomor 94 Tahun 2021 tentang Disiplin PNS—berlaku penuh baik di dalam maupun di luar jam kerja, sehingga Anda wajib menolak secara santun dan tegas.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengunggah tautan tersebut memakai akun samaran agar loyalitas kepada atasan tetap terjaga tanpa terdeteksi pengawas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menggunakan akun anonim tetap melanggar larangan keberpihakan politik dan mencerminkan ketidakjujuran aparatur."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menolak permintaan tersebut dengan bahasa sopan dan tegas sembari mengingatkan kewajiban netralitas ASN yang tetap melekat di luar jam kantor",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sikap santun namun tegas menegakkan asas netralitas dan independensi ASN berdasarkan UU No. 20 Tahun 2023 tanpa melampaui etika komunikasi."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menuruti perintah karena pesan diterima melalui nomor pribadi di malam hari sehingga tidak termasuk pelanggaran disiplin kerja",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kewajiban netralitas politik melekat pada status kepegawaian ASN sepanjang waktu, tidak dibatasi jam dinas."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Meneruskan tautan itu ke grup internal rekan kantor sebagai kompromi agar tidak perlu mengunggahnya di akun media sosial publik",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menyebarkan materi kampanye di ruang komunikasi aparatur justru memicu politisasi birokrasi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyanggupi permintaan setelah memperoleh janji lisan penambahan kuota perjalanan dinas dari pejabat bersangkutan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tindakan ini menimbulkan pelanggaran ganda berupa hilangnya netralitas ASN sekaligus praktik transaksi jabatan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-01",
+    "sourceNum": 21,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": false,
+    "applicableEditions": [
+      "2019",
+      "2024"
+    ],
+    "stem": "HIGROMETER : KELEMBAPAN = ANEMOMETER : ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Pasangan kata tersebut menggunakan hubungan **instrumen ukur : besaran fisik yang diukur**. Higrometer merupakan alat untuk mengukur tingkat kelembapan udara. Dengan hubungan yang sejajar, anemometer merupakan instrumen yang dirancang untuk mengukur **kecepatan angin**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Arah angin",
+        "scoreWeight": 0,
+        "rationale": "Keliru — arah angin diukur oleh penunjuk arah angin (wind vane), bukan oleh anemometer."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Curah hujan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — curah hujan diukur menggunakan ombrometer atau penakar hujan, bukan anemometer."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Tekanan udara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — besaran tekanan udara diukur oleh barometer sehingga tidak tepat dipasangkan dengan anemometer."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kecepatan angin",
+        "scoreWeight": 5,
+        "rationale": "Tepat — higrometer berfungsi mengukur kelembapan, sejajar dengan anemometer yang berfungsi mengukur kecepatan angin."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Suhu udara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — suhu udara diukur menggunakan termometer, bukan oleh instrumen anemometer."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-02",
+    "sourceNum": 22,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Setiap peneliti yang berhak memperoleh dana hibah wajib menyerahkan laporan akhir yang telah diaudit dan melampirkan surat rekomendasi kepala lembaga. Dimas merupakan peneliti yang tidak memiliki surat rekomendasi kepala lembaga. Simpulan yang paling sahih adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Misalkan $p$ = berhak memperoleh dana hibah, $q$ = menyerahkan laporan akhir yang telah diaudit, dan $r$ = melampirkan surat rekomendasi kepala lembaga. Premis pertama menyatakan $p \\rightarrow (q \\land r)$. Premis kedua menyatakan $\\neg r$, yang otomatis membuat konjungsi $(q \\land r)$ bernilai salah. Berdasarkan kaidah *Modus Tollens*, simpulan yang sahih adalah $\\neg p$, yakni **Dimas tidak berhak memperoleh dana hibah**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Laporan akhir Dimas dipastikan belum diaudit",
+        "scoreWeight": 0,
+        "rationale": "Keliru — gagal memenuhi satu syarat wajib tidak membuktikan syarat lainnya juga gagal; status audit laporan Dimas tidak diketahui."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Dimas tetap menerima dana hibah dengan tenggat tambahan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — premis menegaskan kedua syarat bersifat mutlak tanpa klausul pengecualian maupun masa tenggang."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Setiap peneliti yang memegang surat rekomendasi pasti memperoleh hibah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — membalik arah implikasi tidak sah secara logika karena masih terdapat syarat laporan akhir yang telah diaudit."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Dimas bukan seorang peneliti di lembaga tersebut",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pernyataan secara eksplisit menyebutkan Dimas adalah seorang peneliti; yang dinyatakan tidak dimilikinya adalah surat rekomendasi, bukan status penelitinya."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Dimas tidak berhak memperoleh dana hibah",
+        "scoreWeight": 5,
+        "rationale": "Tepat — karena syarat konjungsi tidak terpenuhi akibat ketiadaan surat rekomendasi, menurut Modus Tollens Dimas tidak berhak menerima hibah."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-03",
+    "sourceNum": 23,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Apabila server cadangan aktif dan jalur serat optik bebas gangguan, layanan portal warga tetap beroperasi normal sepanjang malam. Pada Selasa dini hari, layanan portal warga mengalami kelumpuhan. Pernyataan yang secara logis pasti benar adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Bentuk logika premis pertama adalah $(p \\land q) \\rightarrow r$, dengan $p$ = server cadangan aktif, $q$ = jalur serat optik bebas gangguan, dan $r$ = layanan beroperasi normal sepanjang malam. Fakta Selasa dini hari menyatakan $\\neg r$. Melalui *Modus Tollens* diperoleh $\\neg(p \\land q)$. Sesuai hukum De Morgan, $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$, artinya **server cadangan tidak aktif atau jalur serat optik mengalami gangguan** (minimal salah satu syarat gagal).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Server cadangan tidak aktif atau jalur serat optik mengalami gangguan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sesuai Modus Tollens dan hukum De Morgan, ingkaran dari konjungsi adalah disjungsi ingkaran sehingga minimal satu syarat pasti gagal."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Server cadangan tidak aktif dan jalur serat optik mengalami gangguan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hukum De Morgan mengubah penghubung 'dan' menjadi 'atau'; cukup satu kondisi saja yang gagal sudah cukup melumpuhkan layanan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Server cadangan aktif, namun kapasitas listrik gedung terputus",
+        "scoreWeight": 0,
+        "rationale": "Keliru — premis tidak menyinggung pasokan listrik gedung sehingga penyebab tambahan tersebut merupakan asumsi di luar data."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Jalur serat optik bebas gangguan sejak Selasa pagi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak terdapat informasi apa pun mengenai kondisi jalur jaringan setelah peristiwa Selasa dini hari."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Jalur serat optik dipastikan mengalami gangguan total tanpa terkecuali",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak dapat dipastikan jalur serat optik yang bermasalah karena kemungkinan kegagalan bisa saja hanya terjadi pada server cadangan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-04",
+    "sourceNum": 24,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Empat tim peneliti (Delta, Echo, Foxtrot, dan Golf) menyampaikan paparan secara bergiliran pada sesi pukul 13.00, 14.00, 15.00, dan 16.00. Tim Golf mendapat slot pembuka pukul 13.00. Tim Echo dijadwalkan tampil sesudah Tim Foxtrot, sedangkan Tim Delta baru memaparkan hasilnya setelah Tim Echo selesai. Pada pukul berapakah Tim Echo menyampaikan paparannya?",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Slot pukul 13.00 telah diisi oleh Tim Golf. Tersisa tiga slot berurutan: 14.00, 15.00, dan 16.00 untuk Tim Delta, Echo, dan Foxtrot. Dari petunjuk urutan diperoleh relasi $\\text{Foxtrot} < \\text{Echo} < \\text{Delta}$. Maka susunan lengkapnya adalah:\n- 13.00: Tim Golf\n- 14.00: Tim Foxtrot\n- 15.00: Tim Echo\n- 16.00: Tim Delta\n\nDengan demikian, Tim Echo memaparkan hasilnya pada pukul **15.00**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "13.00",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jadwal pembuka pukul 13.00 telah ditetapkan secara pasti untuk Tim Golf, bukan Tim Echo."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "14.00",
+        "scoreWeight": 0,
+        "rationale": "Keliru — slot pukul 14.00 diisi oleh Tim Foxtrot karena Tim Echo harus tampil sesudah Tim Foxtrot."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "15.00",
+        "scoreWeight": 5,
+        "rationale": "Tepat — urutan sisa setelah Tim Golf (13.00) adalah Foxtrot (14.00), Echo (15.00), dan Delta (16.00)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "16.00",
+        "scoreWeight": 0,
+        "rationale": "Keliru — slot penutup pukul 16.00 ditempati oleh Tim Delta yang baru tampil setelah Tim Echo selesai."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Tidak dapat dipastikan dari informasi tersebut",
+        "scoreWeight": 0,
+        "rationale": "Keliru — seluruh petunjuk urutan membentuk satu susunan tunggal sehingga jadwal setiap tim dapat dipastikan sepenuhnya."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-05",
+    "sourceNum": 25,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Pada sebuah rapat pleno bundar yang dihadiri enam delegasi (K, L, M, N, O, dan P), tersedia enam bangku bernomor I sampai VI yang tersusun berurutan searah putaran arloji. Delegasi K menempati bangku II tepat di seberang delegasi N. Delegasi P berada pada bangku I. Sementara itu, delegasi O berada tepat diapit oleh N dan P, sedangkan delegasi M berdampingan langsung dengan K. Siapakah delegasi yang menempati bangku nomor IV?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Pada formasi bundar berisi enam bangku (I sampai VI searah putaran arloji), pasangan bangku yang saling berseberangan adalah (I, IV), (II, V), dan (III, VI).\n1. Diketahui bangku II = K dan bangku I = P.\n2. Karena N berada tepat di seberang K (bangku II), maka bangku V = N.\n3. Satu bangku yang diapit langsung oleh N (bangku V) dan P (bangku I) adalah bangku VI, sehingga bangku VI = O.\n4. Sisa bangku tinggal nomor III dan IV untuk L dan M. Karena M berdampingan langsung dengan K (bangku II) sedangkan bangku I telah terisi P, maka bangku III = M.\n5. Otomatis bangku nomor IV ditempati oleh **L**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "K",
+        "scoreWeight": 0,
+        "rationale": "Keliru — delegasi K sudah ditetapkan sejak awal menempati bangku II, bukan bangku IV."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "L",
+        "scoreWeight": 5,
+        "rationale": "Tepat — setelah menempatkan P(I), K(II), M(III), N(V), dan O(VI), satu-satunya delegasi tersisa untuk bangku IV adalah L."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "M",
+        "scoreWeight": 0,
+        "rationale": "Keliru — karena M berdampingan langsung dengan K (bangku II) sementara bangku I sudah ditempati P, posisi M berada di bangku III."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "O",
+        "scoreWeight": 0,
+        "rationale": "Keliru — delegasi O berada tepat di antara N (bangku V) dan P (bangku I), yaitu menempati bangku VI."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "P",
+        "scoreWeight": 0,
+        "rationale": "Keliru — delegasi P telah diketahui berada di bangku I yang justru berseberangan dengan bangku IV."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-06",
+    "sourceNum": 26,
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Lima sampel tanah (R, S, T, U, dan V) diuji di laboratorium secara berurutan dari urutan ke-1 sampai ke-5. Sampel U diuji paling awal. Sampel R diuji lebih dahulu dibandingkan V, namun sesudah T. Sementara itu, Sampel S dijadwalkan tepat setelah Sampel R selesai diuji. Sampel manakah yang menempati urutan ke-4?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Petunjuk urutan dapat dirangkai sebagai berikut:\n1. Sampel U diuji paling awal, sehingga urutan ke-1 = U.\n2. Tersisa posisi ke-2 sampai ke-5 untuk R, S, T, dan V.\n3. Dari petunjuk diperoleh $T < R < V$ sekaligus pasangan berurutan $R\\text{–}S$ (karena S tepat setelah R).\n4. Agar R tetap sesudah T dan lebih dulu dari V sembari diikuti langsung oleh S, satu-satunya susunan yang memenuhi seluruh syarat adalah $T, R, S, V$.\n\nSusunan lengkapnya: **1: U, 2: T, 3: R, 4: S, 5: V**. Dengan demikian, urutan ke-4 ditempati oleh **S**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "R",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Sampel R menempati urutan ke-3 karena berada tepat sesudah T dan tepat mendahului pasangan langsungnya, yakni S."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "T",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Sampel T berada di urutan ke-2 sebab harus diuji lebih dahulu sebelum R, S, maupun V."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "U",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Sampel U telah dipastikan menjadi sampel pertama yang diuji (urutan ke-1)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "V",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Sampel V menempati urutan terakhir (ke-5) karena diuji setelah R dan pasangan langsungnya S selesai."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "S",
+        "scoreWeight": 5,
+        "rationale": "Tepat — satu-satunya urutan yang sah adalah U, T, R, S, V sehingga posisi keempat ditempati oleh Sampel S."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-07",
+    "sourceNum": 27,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Suku keenam yang tepat untuk melengkapi barisan bilangan $9,\\; 13,\\; 23,\\; 39,\\; 61,\\; \\dots$ adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hitung selisih antar-suku secara bertingkat:\n- $13 - 9 = +4$\n- $23 - 13 = +10$\n- $39 - 23 = +16$\n- $61 - 39 = +22$\n\nSelisih tingkat pertama membentuk barisan aritmatika dengan beda konstan $+6$ ($4, 10, 16, 22, \\dots$). Dengan demikian, lonjakan berikutnya adalah:\n$$22 + 6 = 28$$\nSehingga suku keenam bernilai:\n$$61 + 28 = 89$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "83",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 83 diperoleh jika selisih +22 diulang begitu saja tanpa menaikkannya sebesar +6 menjadi +28."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "85",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 85 berasal dari penambahan +24, padahal pola kenaikan selisih tingkat kedua adalah +6, bukan +2."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "89",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pola selisih bertingkatnya adalah +4, +10, +16, +22, sehingga selisih berikutnya +28 dan $61 + 28 = 89$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "91",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 91 muncul akibat menambahkan +30 seolah-olah selisih tingkat keduanya bertambah +8."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "93",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 93 didapat dari penambahan +32 yang tidak sesuai dengan pola beda konstan +6."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-08",
+    "sourceNum": 28,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Tentukan dua bilangan selanjutnya pada barisan berselang-seling berikut: $8,\\; 95,\\; 27,\\; 87,\\; 64,\\; 79,\\; 125,\\; 71,\\; \\dots,\\; \\dots$",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Pisahkan barisan menjadi dua larik yang berjalan bergantian:\n- **Larik ganjil** (suku ke-1, 3, 5, 7, 9): $8, 27, 64, 125, \\dots$ membentuk pola bilangan kubik $2^3, 3^3, 4^3, 5^3$. Suku selanjutnya adalah:\n  $$6^3 = 216$$\n- **Larik genap** (suku ke-2, 4, 6, 8, 10): $95, 87, 79, 71, \\dots$ berkurang secara konstan sebesar $-8$ pada tiap langkah. Suku selanjutnya adalah:\n  $$71 - 8 = 63$$\n\nJadi pasangan bilangan berikutnya adalah **216, 63**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "196, 63",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bilangan 196 merupakan $14^2$ (kuadrat), bukan kelanjutan pola bilangan kubik $2^3, 3^3, 4^3, 5^3, 6^3$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "216, 61",
+        "scoreWeight": 0,
+        "rationale": "Keliru — suku larik ganjil sudah benar 216, tetapi larik genap berkurang 8 per langkah ($71 - 8 = 63$), bukan berkurang 10."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "215, 63",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terjadi kesalahan hitung pada pangkat tiga karena nilai eksak $6^3 = 6 \\times 6 \\times 6 = 216$, bukan 215."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "216, 63",
+        "scoreWeight": 5,
+        "rationale": "Tepat — larik ganjil berlanjut ke $6^3 = 216$ dan larik genap berkurang 8 dari 71 menjadi 63."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "225, 63",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bilangan 225 adalah $15^2$, sehingga tidak mengikuti pola kubik berurutan pada larik ganjil."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-09",
+    "sourceNum": 29,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Bilangan yang tepat untuk melanjutkan barisan $2,\\; 7,\\; 9,\\; 16,\\; 25,\\; 41,\\; \\dots$ adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Perhatikan bahwa kemunculan angka $9, 16, 25$ sekilas menyerupai bilangan kuadrat, tetapi suku berikutnya adalah $41$ (bukan $36$). Pola yang sebenarnya adalah barisan rekursif tipe Fibonacci/Lucas, yakni $a_n = a_{n-2} + a_{n-1}$:\n- $2 + 7 = 9$\n- $7 + 9 = 16$\n- $9 + 16 = 25$\n- $16 + 25 = 41$\n\nDengan demikian, suku berikutnya adalah:\n$$25 + 41 = 66$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "66",
+        "scoreWeight": 5,
+        "rationale": "Tepat — tiap suku diperoleh dengan menjumlahkan dua suku sebelumnya sehingga suku ketujuh adalah $25 + 41 = 66$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "64",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 64 adalah pengecoh bilangan kuadrat ($8^2$), padahal kemunculan angka 41 sudah membuktikan polanya bukan kuadrat."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "57",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 57 diperoleh dari penjumlahan yang keliru ($41 + 16$), melewati suku ke-5 yaitu 25."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "68",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terjadi kelebihan hitung sebesar 2 saat menjumlahkan kedua suku terakhir ($25 + 41 = 66$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "62",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 62 lebih kecil 4 satuan dari penjumlahan dua suku terakhir $25 + 41 = 66$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-10",
+    "sourceNum": 30,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Tentukan suku selanjutnya pada barisan berikut: $243,\\; 81,\\; 162,\\; 54,\\; 108,\\; 36,\\; \\dots$",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Amati rasio pergantian operasi antar-suku secara berurutan:\n- $243 \\div 3 = 81$\n- $81 \\times 2 = 162$\n- $162 \\div 3 = 54$\n- $54 \\times 2 = 108$\n- $108 \\div 3 = 36$\n\nPola operasi berulang secara bergantian: $\\div 3,\\; \\times 2,\\; \\div 3,\\; \\times 2,\\; \\div 3$. Jadi operasi berikutnya adalah $\\times 2$:\n$$36 \\times 2 = 72$$\n(Verifikasi lintas larik: suku ganjil $243, 162, 108, \\dots$ selalu dikali $\\frac{2}{3}$, sehingga $108 \\times \\frac{2}{3} = 72$.)",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "12",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 12 diperoleh jika kembali melakukan operasi $\\div 3$ secara beruntun tanpa berganti ke operasi $\\times 2$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "18",
+        "scoreWeight": 0,
+        "rationale": "Keliru — operasi yang salah diterapkan adalah membagi 36 dengan 2, padahal setelah $\\div 3$ polanya adalah mengalikan dengan 2."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "54",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai 54 didapat jika mengalikan 36 dengan $\\frac{3}{2}$, padahal operasi langkah berikutnya adalah $\\times 2$ (setara dengan mengalikan suku ke-5, yakni 108, dengan $\\frac{2}{3}$)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "64",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terjadi kekeliruan perkalian dasar karena hasil $36 \\times 2$ adalah 72, bukan 64."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "72",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pola operasi bergantian adalah $\\div 3, \\times 2, \\div 3, \\times 2, \\div 3$, sehingga langkah berikutnya $36 \\times 2 = 72$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-11",
+    "sourceNum": 31,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Hasil dari operasi $427^2 - 425^2$ adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Gunakan identitas aljabar selisih dua kuadrat:\n$$a^2 - b^2 = (a + b)(a - b)$$\nSubstitusikan $a = 427$ dan $b = 425$:\n$$427^2 - 425^2 = (427 + 425)(427 - 425) = 852 \\times 2 = 1.704$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "852",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 852 hanya menghitung jumlah $(427 + 425)$ dan melupakan faktor pengali $(427 - 425) = 2$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "1.704",
+        "scoreWeight": 5,
+        "rationale": "Tepat — melalui identitas selisih kuadrat diperoleh $(427 + 425)(427 - 425) = 852 \\times 2 = 1.704$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "1.702",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 1.702 berasal dari kekeliruan penjumlahan menjadi 851 sebelum dikalikan 2."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "1.604",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terjadi kesalahan pengurangan atau penjumlahan ratusan ($802 \\times 2$) saat memfaktorkan $(427 + 425)$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "4",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 4 merupakan hasil dari $(427 - 425)^2$, bukan hasil dari $427^2 - 425^2$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-12",
+    "sourceNum": 32,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Nilai dari $62{,}5\\% \\times 64 + 0{,}75 \\times 28$ adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Konversikan persen istimewa dan bilangan desimal ke bentuk pecahan sederhana agar perhitungan lebih cepat:\n- $62{,}5\\% = \\frac{62{,}5}{100} = \\frac{5}{8}$, sehingga:\n  $$\\frac{5}{8} \\times 64 = 5 \\times 8 = 40$$\n- $0{,}75 = \\frac{3}{4}$, sehingga:\n  $$\\frac{3}{4} \\times 28 = 3 \\times 7 = 21$$\n\nJumlahkan kedua hasil:\n$$40 + 21 = 61$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "61",
+        "scoreWeight": 5,
+        "rationale": "Tepat — konversi pecahan menghasilkan $\\frac{5}{8} \\times 64 = 40$ dan $\\frac{3}{4} \\times 28 = 21$, sehingga jumlahnya $40 + 21 = 61$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "47",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 47 muncul jika $0{,}75$ salah diartikan sebagai $\\frac{1}{4}$ sehingga $40 + 7 = 47$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "53",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai 53 berasal dari kekeliruan membaca $62{,}5\\%$ sebagai $\\frac{1}{2}$ sehingga $32 + 21 = 53$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "54",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 54 timbul akibat mengganti $0{,}75$ menjadi $0{,}5$ sehingga diperoleh $40 + 14 = 54$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "69",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 69 diperoleh bila $62{,}5\\%$ dikelirukan menjadi $\\frac{3}{4}$ ($48 + 21 = 69$)."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-13",
+    "sourceNum": 33,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Diberikan $p = -5$ dan $q = 4$. Tentukan nilai eksak bentuk aljabar $2p^2 - 4pq + 2q^2$.",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Faktorkan koefisien $2$ lalu gunakan identitas kuadrat selisih $(p - q)^2 = p^2 - 2pq + q^2$:\n$$2p^2 - 4pq + 2q^2 = 2(p^2 - 2pq + q^2) = 2(p - q)^2$$\nSubstitusikan $p = -5$ dan $q = 4$:\n$$2(-5 - 4)^2 = 2(-9)^2 = 2 \\times 81 = 162$$\n\n(Cek substitusi langsung: $2(25) - 4(-5)(4) + 2(16) = 50 + 80 + 32 = 162$.)",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "2",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 2 berasal dari rumus yang salah tanda, yaitu $2(p + q)^2 = 2(-5 + 4)^2 = 2$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "81",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 81 hanya menghitung $(p - q)^2 = (-9)^2$ dan lupa mengalikan koefisien 2 di depan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "-162",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bilangan negatif $(-9)$ apabila dikuadratkan menghasilkan bilangan positif $81$, bukan $-81$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "162",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pemfaktoran menjadi $2(p - q)^2 = 2(-5 - 4)^2 = 2 \\times 81$ menghasilkan nilai tepat 162."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "324",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 324 diperoleh karena ikut menguadratkan angka 2 menjadi $(2(p - q))^2 = (-18)^2$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-14",
+    "sourceNum": 34,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Diketahui sistem persamaan $4m + 3n = 47$ dan $m - n = 3$. Berapakah nilai dari $2m + n$?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Dari persamaan kedua diperoleh $m = n + 3$. Substitusikan ke persamaan pertama:\n$$4(n + 3) + 3n = 47$$\n$$4n + 12 + 3n = 47$$\n$$7n = 35 \\implies n = \\frac{35}{7} = 5$$\nSelanjutnya tentukan nilai $m$:\n$$m = n + 3 = 5 + 3 = 8$$\nHitung ekspresi yang ditanyakan:\n$$2m + n = 2(8) + 5 = 16 + 5 = 21$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "13",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 13 merupakan nilai dari $m + n = 8 + 5$, padahal soal menanyakan nilai $2m + n$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "21",
+        "scoreWeight": 5,
+        "rationale": "Tepat — dari $m = 8$ dan $n = 5$ diperoleh $2m + n = 2(8) + 5 = 21$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "16",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 16 hanya menghitung suku $2m = 2(8)$ tanpa menambahkan variabel $n = 5$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "18",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 18 diperoleh jika koefisien tertukar menjadi $m + 2n = 8 + 2(5)$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "26",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai 26 berasal dari perhitungan $2(m + n) = 2(8 + 5)$, bukan $2m + n$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-15",
+    "sourceNum": 35,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Pembangunan saluran irigasi desa direncanakan tuntas oleh 18 tenaga kerja dalam waktu 32 hari. Setelah berjalan selama 8 hari, pekerjaan sempat dihentikan selama 6 hari akibat banjir bandang. Agar proyek tetap rampung tepat pada batas waktu semula, berapa orang tambahan tenaga kerja yang perlu didatangkan?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Gunakan konsep perbandingan berbalik nilai pada beban kerja tersisa:\n- Sisa waktu normal setelah bekerja 8 hari: $32 - 8 = 24$ hari (untuk 18 pekerja).\n- Karena berhenti 6 hari, sisa waktu efektif: $24 - 6 = 18$ hari.\n- Misalkan $P$ adalah jumlah total pekerja yang dibutuhkan pada sisa waktu efektif, maka:\n  $$18 \\times 24 = P \\times 18 \\implies P = \\frac{18 \\times 24}{18} = 24\\text{ orang}$$\n- Tambahan tenaga kerja yang harus didatangkan:\n  $$\\Delta P = 24 - 18 = 6\\text{ orang}$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "3 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tambahan 3 orang hanya menghasilkan 21 pekerja sehingga beban 432 orang-hari belum tuntas dalam 18 hari efektif."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "5 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tambahan 5 orang berasal dari perkiraan keliru yang tidak sebanding dengan kehilangan waktu 6 hari dari 18 hari efektif."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "6 orang",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sisa beban kerja memerlukan $\\frac{18 \\times 24}{18} = 24$ pekerja total sehingga dibutuhkan tambahan $24 - 18 = 6$ orang."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "9 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 9 muncul bila sisa hari efektif salah dihitung menjadi 16 hari ($\\frac{432}{16} - 18 = 9$), padahal sisanya 18 hari."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "24 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — 24 orang adalah jumlah total pekerja yang diperlukan pada sisa waktu, sedangkan yang ditanyakan adalah jumlah pekerja tambahan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-16",
+    "sourceNum": 36,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Setelah memperoleh potongan harga sebesar $30\\%$, harga sebuah proyektor ruang rapat menjadi Rp4.550.000. Berapakah harga asli proyektor tersebut sebelum diberi potongan?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Potongan harga sebesar $30\\%$ berarti pembeli membayar sebesar $100\\% - 30\\% = 70\\%$ dari harga asli ($H_0$). Secara matematis:\n$$70\\% \\times H_0 = 4.550.000$$\n$$H_0 = \\frac{4.550.000}{70\\%} = \\frac{4.550.000}{0{,}7} = 6.500.000$$\nJadi, harga asli proyektor sebelum potongan adalah **Rp6.500.000**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Rp5.915.000",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini adalah jebakan klasik akibat mengalikan harga diskon dengan $130\\%$; persentase diskon dihitung dari harga awal, bukan harga akhir."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Rp6.150.000",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai Rp6.150.000 berasal dari kesalahan hitung saat membagi 4.550.000 dengan 0,7."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Rp6.370.000",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka ini muncul karena mengalikan Rp4.550.000 dengan 1,4 alih-alih membaginya dengan 0,7."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Rp6.500.000",
+        "scoreWeight": 5,
+        "rationale": "Tepat — karena harga akhir mewakili 70% dari harga semula, maka harga awal adalah $\\frac{4.550.000}{0{,}7} = 6.500.000$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Rp6.825.000",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nominal ini diperoleh dari perkalian dengan 1,5, padahal kebalikan dari 0,7 bukan 1,5."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-17",
+    "sourceNum": 37,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Sebuah kapal logistik berlayar sejauh 225 km dengan kecepatan konstan 45 km/jam pada etape pertama, lalu melanjutkan etape kedua sejauh 255 km dengan kecepatan konstan 85 km/jam. Kecepatan rata-rata kapal tersebut selama keseluruhan pelayaran adalah ...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Kecepatan rata-rata dihitung dari **total jarak dibagi total waktu**, bukan rata-rata aritmatika kedua kecepatan:\n- Waktu etape pertama: $t_1 = \\frac{225}{45} = 5\\text{ jam}$\n- Waktu etape kedua: $t_2 = \\frac{255}{85} = 3\\text{ jam}$\n- Total jarak: $S_{\\text{total}} = 225 + 255 = 480\\text{ km}$\n- Total waktu: $t_{\\text{total}} = 5 + 3 = 8\\text{ jam}$\n\nMaka kecepatan rata-rata totalnya adalah:\n$$\\bar{v} = \\frac{S_{\\text{total}}}{t_{\\text{total}}} = \\frac{480}{8} = 60\\text{ km/jam}$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "55 km/jam",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 55 km/jam muncul apabila total jarak salah dijumlahkan menjadi 440 km sebelum dibagi 8 jam."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "60 km/jam",
+        "scoreWeight": 5,
+        "rationale": "Tepat — total jarak 480 km dibagi total waktu $(5 + 3) = 8$ jam menghasilkan kecepatan rata-rata $\\frac{480}{8} = 60$ km/jam."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "62,5 km/jam",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai 62,5 km/jam didapat bila total jarak keliru dianggap 500 km dibagi 8 jam."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "65 km/jam",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 65 merupakan jebakan rata-rata aritmatika $\\frac{45 + 85}{2}$ yang hanya sah jika durasi kedua etape sama panjang."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "70 km/jam",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 70 terjadi karena menukar bobot waktu tempuh kedua etape menjadi $\\frac{45(3) + 85(5)}{8} = 70$."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-18",
+    "sourceNum": 38,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Apabila $P = \\sqrt{484} + \\sqrt[3]{27}$ serta $Q = 40\\% \\times 60$, pernyataan perbandingan manakah yang tepat?",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Evaluasi masing-masing kuantitas secara terpisah:\n- Kuantitas $P$:\n  $$P = \\sqrt{484} + \\sqrt[3]{27} = 22 + 3 = 25$$\n  (karena $22^2 = 484$ dan $3^3 = 27$).\n- Kuantitas $Q$:\n  $$Q = \\frac{40}{100} \\times 60 = 0{,}4 \\times 60 = 24$$\n\nPerbandingan kedua nilai menunjukkan $25 > 24$, sehingga **$P > Q$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$P > Q$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — nilai $P = 22 + 3 = 25$ lebih besar 1 satuan dibandingkan nilai $Q = 0{,}4 \\times 60 = 24$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$P < Q$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kuantitas $P = 25$ tidak lebih kecil daripada $Q = 24$; kesalahan ini biasanya timbul jika nilai $Q$ salah dihitung melebihi 25."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$P = Q$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kedua kuantitas baru tampak sama apabila $\\sqrt{484}$ keliru ditaksir menjadi 21 (padahal $21^2 = 441$, bukan 484)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$P = 2Q$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — dua kali nilai $Q$ adalah 48, jauh melampaui nilai eksak $P = 25$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Informasi yang diberikan tidak cukup untuk menentukan hubungan $P$ dan $Q$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — baik $P$ maupun $Q$ merupakan konstanta numerik pasti sehingga hubungannya dapat dibandingkan langsung."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-19",
+    "sourceNum": 39,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Skor rerata ujian kompetensi bagi 16 pelamar adalah 76. Apabila satu nilai paling tinggi sebesar 91 dikeluarkan dari perhitungan, berapakah rerata skor 15 pelamar sisanya?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hitung jumlah nilai awal lalu kurangkan skor yang dikeluarkan:\n- Total nilai 16 peserta: $16 \\times 76 = 1.216$\n- Total nilai 15 peserta tersisa: $1.216 - 91 = 1.125$\n- Rata-rata baru:\n  $$\\bar{x}_{\\text{baru}} = \\frac{1.125}{15} = 75$$\n\n(Cara cepat: skor 91 berjarak $+15$ di atas rata-rata 76. Saat dikeluarkan, 15 peserta tersisa kehilangan rata-rata $\\frac{15}{15} = 1$ poin, sehingga rata-ratanya menjadi $76 - 1 = 75$.)",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "73",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rata-rata turun 3 poin terlalu besar karena selisih $91 - 76 = 15$ dibagi rata ke 15 orang hanya menurunkan rata-rata 1 poin."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "74",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 74 muncul akibat kekeliruan saat menghitung pembagian $\\frac{1.125}{15}$, yang nilai eksaknya adalah 75."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "75",
+        "scoreWeight": 5,
+        "rationale": "Tepat — total awal 1.216 dikurangi 91 menjadi 1.125, lalu dibagi 15 peserta menghasilkan $\\frac{1.125}{15} = 75$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "76",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rata-rata hanya tetap 76 bila skor yang dikeluarkan sama persis dengan 76, bukan skor tertinggi 91."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "77",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengeluarkan skor yang berada di atas rata-rata justru menurunkan rata-rata kelompok, bukan menaikkannya sebesar 1 poin."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TIU-20",
+    "sourceNum": 40,
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam sebuah diklat yang diikuti 56 aparatur, tercatat 36 orang menguasai pemetaan GIS, 27 orang menguasai pengolahan basis data, dan 7 orang belum menguasai keduanya. Berapa banyak aparatur yang hanya menguasai pemetaan GIS saja?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Gunakan prinsip inklusi-eksklusi untuk mencari jumlah peserta yang menguasai **keduanya** ($x$) terlebih dahulu:\n$$n(S) = n(G) + n(B) - x + n(G \\cup B)^c$$\n$$56 = 36 + 27 - x + 7$$\n$$56 = 70 - x \\implies x = 70 - 56 = 14$$\nAtau melalui bentuk gabungan: $n(G \\cup B) = 56 - 7 = 49$, sehingga $x = 36 + 27 - 49 = 14$.\n\nKarena pertanyaan meminta jumlah yang **hanya menguasai pemetaan GIS saja**, kurangkan irisan $x$ dari $n(G)$:\n$$n(G \\text{ saja}) = 36 - 14 = 22\\text{ orang}$$\n(Verifikasi total: $22 + 14 + (27 - 14) + 7 = 22 + 14 + 13 + 7 = 56$.)",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "7 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 7 merupakan nilai irisan yang salah dihitung karena melupakan 7 orang komplemen ($36 + 27 - 56 = 7$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "13 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah 13 orang adalah peserta yang hanya menguasai pengolahan basis data saja ($27 - 14$), bukan pemetaan GIS saja."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "14 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — angka 14 merupakan irisan (menguasai keduanya), padahal soal menanyakan peserta yang hanya menguasai pemetaan GIS saja."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "29 orang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hasil 29 muncul akibat mengurangkan 36 dengan irisan keliru sebesar 7 (karena lupa memasukkan komplemen ke dalam hitungan)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "22 orang",
+        "scoreWeight": 5,
+        "rationale": "Tepat — dari irisan $x = 36 + 27 - (56 - 7) = 14$, diperoleh peserta yang hanya menguasai GIS sebanyak $36 - 14 = 22$ orang."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-01",
+    "sourceNum": 41,
+    "category": "TKP",
+    "subTopicCode": "TKP_PELAYANAN_PUBLIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Rina bertugas pada meja penerimaan berkas di Balai Pengujian Mutu Produk Pangan. Di tengah lonjakan pengaju sertifikat menjelang tenggat ekspor, seorang pemilik usaha mikro pengguna kruk pascaoperasi terlihat kesulitan di pelataran parkir karena jalur tanjakan menuju ruang konsultasi di gedung utama sedang dibongkar untuk pengecoran ulang. Langkah yang paling tepat Rina ambil adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi D memperoleh skor 5 karena menunjukkan orientasi pelayanan publik yang proaktif, jemput bola, serta menjaga martabat kelompok rentan meski terdapat kendala fasilitas gedung. Opsi B (skor 4) tetap berupaya melayani tetapi menunda hingga jam istirahat dan berisiko menyulitkan pemohon. Opsi E (skor 3) mengutamakan keselamatan namun menunda hak layanan. Opsi A (skor 2) membebankan urusan kepada pengantar tanpa menyapa langsung. Opsi C (skor 1) mengarahkan pemohon ke jasa perantara sehingga bertentangan dengan integritas layanan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Meminta kerabat atau pengemudi yang mengantarnya untuk menggantikan sesi konsultasi dan mengantarkan seluruh berkas asli ke ruangan atas",
+        "scoreWeight": 2,
+        "rationale": "Membebankan proses layanan kepada pendamping tanpa memastikan pemohon memahami penjelasan teknis secara langsung."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mempersilakan pemohon beristirahat di kursi lobi luar hingga jam istirahat tiba, lalu meminta bantuan dua petugas keamanan untuk memapahnya melewati tangga samping",
+        "scoreWeight": 4,
+        "rationale": "Tetap berupaya memberikan layanan, tetapi memaksa pemohon menunggu lama dan berisiko mengganggu keselamatan fisiknya."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menyarankan pemohon memanfaatkan jasa biro perantara pihak ketiga supaya tidak perlu repot bolak-balik selama gedung sedang direnovasi",
+        "scoreWeight": 1,
+        "rationale": "Mendorong penggunaan jasa perantara yang bertentangan dengan asas transparansi, akuntabilitas, dan kemudahan pelayanan publik."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Segera turun membawa perangkat pencatatan portabel dan formulir uji ke gazebo teduh di halaman luar agar pemohon dapat berkonsultasi secara layak tanpa melewati tangga",
+        "scoreWeight": 5,
+        "rationale": "Menunjukkan pelayanan jemput bola yang empatik, inklusif, bermartabat, dan solutif di tengah keterbatasan sarana kantor."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menginformasikan agar pelaku usaha tersebut menjadwalkan ulang kunjungannya pekan depan setelah pekerjaan pengecoran jalur tanjakan selesai demi alasan keselamatan",
+        "scoreWeight": 3,
+        "rationale": "Memperhatikan aspek keselamatan fisik, tetapi tetap menunda pemenuhan hak layanan masyarakat yang sudah hadir di lokasi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-02",
+    "sourceNum": 42,
+    "category": "TKP",
+    "subTopicCode": "TKP_PELAYANAN_PUBLIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Bimo mengawaki meja verifikasi perizinan apotek pada Dinas Kesehatan Kabupaten. Seorang pemilik usaha farmasi tampak sangat geram karena ia sengaja menutup gerainya setengah hari sesuai jadwal pemesanan daring, tetapi peladen lokal sempat macet sehingga nomor panggilannya otomatis berstatus hangus. Sikap paling tepat yang harus ditunjukkan Bimo adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi A memperoleh skor 5 karena Bimo bersikap empatik, mengakui kendala internal instansi, memverifikasi bukti sah pemohon, dan menghadirkan solusi adil tanpa merugikan pengunjung lain. Opsi D (skor 4) tetap sopan dan mencatat keluhan namun menunda penyelesaian tanpa kepastian. Opsi C (skor 3) melempar kesalahan kepada pihak ketiga dan memaksa pemohon kembali esok hari. Opsi B (skor 2) bersikap defensif dan kurang peka terhadap kerugian waktu warga. Opsi E (skor 1) menghentikan pelayanan seluruhnya sehingga memperburuk mutu layanan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyampaikan permohonan maaf atas gangguan teknis instansi, memeriksa bukti reservasi elektronik milik pemohon, lalu menyisipkan pemeriksaannya secara proporsional tanpa mengharuskan pendaftaran ulang",
+        "scoreWeight": 5,
+        "rationale": "Menggabungkan empati, akuntabilitas atas kendala sistem instansi, verifikasi bukti objektif, serta penyelesaian yang adil."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Meminta pemohon meredam nadanya terlebih dahulu dengan alasan seluruh pengunjung pada hari tersebut turut mengalami kendala teknis serupa",
+        "scoreWeight": 2,
+        "rationale": "Terdengar defensif dan mengesampingkan empati terhadap kerugian waktu yang dialami pemohon."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menjelaskan bahwa gangguan tersebut berasal dari kelalaian penyedia perangkat lunak eksternal lalu menawarkan tautan pendaftaran ulang untuk jadwal keesokan pagi",
+        "scoreWeight": 3,
+        "rationale": "Menghindari tanggung jawab institusi dengan menyalahkan pihak luar dan membuat pemohon mengulang proses dari awal."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mempersilakan pemohon menunggu di kursi prioritas sembari mencatat keluhannya sampai tim jaringan berhasil memulihkan sistem reservasi sepenuhnya",
+        "scoreWeight": 4,
+        "rationale": "Menunjukkan kesantunan dan pencatatan masalah, tetapi kurang cepat memberikan kepastian penyelesaian bagi pemohon."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menghentikan seluruh aktivitas verifikasi pada ruangan tersebut hingga peladen pulih kembali tanpa memberikan perkiraan waktu tindak lanjut",
+        "scoreWeight": 1,
+        "rationale": "Melumpuhkan operasional pelayanan publik serta memperbesar ketidakpuasan seluruh masyarakat yang sedang menunggu."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-03",
+    "sourceNum": 43,
+    "category": "TKP",
+    "subTopicCode": "TKP_PELAYANAN_PUBLIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Kantor kecamatan tempat Anda mengabdi baru memasang mesin anjungan layar sentuh mandiri untuk mencetak surat pengantar pemeriksaan kesehatan gratis. Selama sepekan terakhir, banyak warga purnabakti kebingungan mengoperasikan menu bertingkat di layar sehingga alur pendaftaran melambat. Usulan pembenahan yang paling tepat Anda sampaikan kepada pimpinan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi E bernilai 5 karena mempertahankan modernisasi layanan digital sembari memastikan aksesibilitas inklusif melalui pendampingan manusia dan panduan visual yang ramah warga senior. Opsi C (skor 4) tetap memberi bantuan tetapi bersifat insidental ketika ruangan senggang. Opsi A (skor 3) menyelesaikan kebingungan namun mengorbankan inovasi layanan yang telah dibangun. Opsi D (skor 2) membebankan kewajiban tambahan kepada keluarga warga. Opsi B (skor 1) mengabaikan kesenjangan literasi digital kelompok rentan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyarankan pencabutan mesin anjungan digital tersebut dan mengembalikan pencatatan seluruhnya ke buku register manual seperti periode sebelumnya",
+        "scoreWeight": 3,
+        "rationale": "Memudahkan warga senior untuk jangka pendek, tetapi membatalkan kemajuan efisiensi digital yang sudah berjalan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Membiarkan mekanisme berjalan apa adanya tanpa penyesuaian tambahan karena setiap masyarakat dituntut mampu menyesuaikan diri dengan teknologi masa kini",
+        "scoreWeight": 1,
+        "rationale": "Mengabaikan prinsip layanan inklusif dan empati terhadap keterbatasan literasi digital warga kelompok usia lanjut."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Meminta petugas pengamanan secara bergantian membantu warga purnabakti menekan menu layar pada saat jumlah pengunjung sedang tidak terlalu padat",
+        "scoreWeight": 4,
+        "rationale": "Berupaya menolong warga senior, namun belum terstruktur secara sistemik dan tidak menjamin bantuan saat jam sibuk."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menerbitkan pengumuman resmi yang mewajibkan seluruh warga berusia lanjut selalu hadir bersama anggota keluarga yang mahir mengoperasikan gawai",
+        "scoreWeight": 2,
+        "rationale": "Memberatkan masyarakat yang tinggal sendiri dan berpotensi menghalangi akses layanan kesehatan dasar bagi warga."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyediakan meja pendampingan khusus bagi warga senior selama jam layanan disertai poster infografis langkah penggunaan berhuruf besar dan kontras jelas di sisi mesin",
+        "scoreWeight": 5,
+        "rationale": "Menyeimbangkan keberlanjutan transformasi digital dengan jaminan layanan inklusif, ramah, dan mudah dipahami kelompok rentan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-04",
+    "sourceNum": 44,
+    "category": "TKP",
+    "subTopicCode": "TKP_JEJARING_KERJA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dewi dipercaya mengoordinasikan penyusunan peta jalan penurunan angka tengkes lintas tiga dinas daerah. Menjelang batas penyerahan ke kementerian, rekapitulasi capaian triwulanan dari salah satu dinas kerap meleset dari jadwal sehingga analisis terpadu terhambat. Sebagai pengarah teknis, tindakan paling efektif yang sebaiknya Dewi lakukan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi C memperoleh skor 5 karena Dewi membangun jejaring kerja secara kolaboratif, menggali akar kendala teknis, menyederhanakan format pelaporan, dan menyepakati linimasa realistis tanpa merusak kemitraan. Opsi D (skor 4) menunjukkan ketegasan prosedural namun kurang menggali solusi bersama. Opsi B (skor 3) menghindari konflik namun pasif menghadapi keterlambatan target. Opsi E (skor 2) mempermalukan mitra secara terbuka sehingga menurunkan kepercayaan lintas dinas. Opsi A (skor 1) memanipulasi data tanpa verifikasi yang melanggar integritas ASN.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengisi kolom capaian yang masih kosong menggunakan angka perkiraan internal dari catatan tahun sebelumnya tanpa konfirmasi agar laporan terkirim tepat waktu",
+        "scoreWeight": 1,
+        "rationale": "Melanggar kejujuran dan akurasi data kebijakan sehingga berisiko menyesatkan keputusan perencanaan tingkat kementerian."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menahan sementara proses penyusunan analisis tanpa melakukan komunikasi tambahan agar tidak menimbulkan ketegangan hubungan antarlembaga",
+        "scoreWeight": 3,
+        "rationale": "Berusaha menjaga ketenangan hubungan, tetapi bersikap pasif dan membiarkan jadwal pelaporan bersama terus meleset."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menginisiasi pertemuan teknis bersama penanggung jawab dinas terkait guna memetakan hambatan pengolahan data, menyederhanakan templat isian, dan menyepakati jadwal kirim bertahap yang realistis",
+        "scoreWeight": 5,
+        "rationale": "Mengedepankan komunikasi kolaboratif, pemecahan masalah berbasis akar kendala, dan keberlanjutan kerja sama antarinstansi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Melayangkan nota dinas bernada peringatan resmi kepada pimpinan dinas terkait agar disiplin pengiriman rekapitulasi segera diperketat sesuai kesepakatan awal",
+        "scoreWeight": 4,
+        "rationale": "Tegas menegakkan disiplin jadwal kerja lintas unit, namun kurang menggali hambatan operasional yang mungkin dihadapi mitra."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyebutkan keterlambatan dinas tersebut secara terbuka sebagai penyebab utama molornya peta jalan ketika rapat evaluasi di hadapan pimpinan tertinggi",
+        "scoreWeight": 2,
+        "rationale": "Menyalahkan mitra di ruang publik berpotensi merusak sinergi dan melemahkan rasa saling percaya lintas organisasi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-05",
+    "sourceNum": 45,
+    "category": "TKP",
+    "subTopicCode": "TKP_JEJARING_KERJA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Menjelang pukul 16.30, Fajar yang baru seminggu bertugas di subbagian evaluasi hibah terlihat gelisah karena belum memahami cara mencocokkan kode akun belanja pada berkas pertamanya. Pada saat bersamaan, seluruh daftar pekerjaan rekonsiliasi Anda telah rampung diperiksa. Sikap paling tepat yang Anda tunjukkan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi B bernilai 5 karena memperlihatkan kepedulian jejaring kerja internal yang memberdayakan: membimbing rekan baru agar memahami prosedur dan mampu menuntaskan tugasnya secara mandiri serta akurat. Opsi C (skor 4) membantu mengejar target namun menghilangkan kesempatan belajar Fajar. Opsi D (skor 3) sesuai batas uraian tugas tetapi kurang mencerminkan semangat kolaborasi. Opsi A (skor 2) terlalu cepat menghakimi kompetensi pegawai baru. Opsi E (skor 1) merendahkan harga diri rekan dan merusak iklim kerja.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengirim pesan kepada kepala subbagian bahwa Fajar lambat menangkap arahan dasar sehingga sebaiknya segera dievaluasi atau dipindahkan ke unit lain",
+        "scoreWeight": 2,
+        "rationale": "Terlalu dini menghakimi rekan yang sedang beradaptasi dan tidak menunjukkan empati maupun budaya kerja suportif."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menghampiri Fajar secara bersahabat, menanyakan letak kebingungannya pada kode akun, lalu memandu langkah pencocokan dengan contoh nyata hingga ia mampu menuntaskannya sendiri",
+        "scoreWeight": 5,
+        "rationale": "Membangun kolaborasi kerja yang hangat sekaligus memberdayakan kompetensi rekan baru agar berkembang secara mandiri."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengambil alih berkas tersebut dan menuntaskannya langsung di komputer Anda supaya tenggat sore itu tercapai sementara Fajar cukup mengamati dari samping",
+        "scoreWeight": 4,
+        "rationale": "Peduli terhadap penyelesaian target tim, tetapi kurang optimal melatih kemandirian dan pemahaman teknis rekan baru."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Segera berpamitan pulang tepat pada jam berakhirnya kerja karena berkas evaluasi itu murni menjadi tanggungan individu Fajar bukan beban Anda",
+        "scoreWeight": 3,
+        "rationale": "Tidak melanggar batas kewenangan pribadi, tetapi menunjukkan sikap individualistis yang minim kepedulian terhadap tim."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyindir kelambatannya dengan nada bercanda di hadapan pegawai satu ruangan agar ia lebih terpacu meningkatkan kecepatan kerjanya",
+        "scoreWeight": 1,
+        "rationale": "Merendahkan rekan kerja di ruang bersama sehingga menurunkan kepercayaan diri dan merusak keharmonisan lingkungan kantor."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-06",
+    "sourceNum": 46,
+    "category": "TKP",
+    "subTopicCode": "TKP_JEJARING_KERJA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Usai pengumuman penilaian indeks reformasi birokrasi nasional, dinas perhubungan daerah Anda gagal melampaui ambang skor target tahun berjalan. Situasi ruang kerja mendadak murung dan beberapa staf mulai saling menuding atas kekurangan berkas bukti dukung. Sebagai anggota gugus tugas, tindakan konstruktif Anda adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi E bernilai 5 karena mencerminkan kepemimpinan jejaring kerja yang tangguh: memprakarsai evaluasi objektif tanpa mencari kambing hitam, menghargai dedikasi tim, dan menyusun peta perbaikan konkret. Opsi C (skor 4) mencegah eskalasi konflik namun bersikap pasif memulihkan moral tim. Opsi A (skor 3) melemahkan standar mutu meskipun tidak menimbulkan keributan. Opsi D (skor 2) menunjukkan kecenderungan menghindari tanggung jawab bersama. Opsi B (skor 1) justru memperkeruh perpecahan antarunit.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menilai bahwa angka indeks tersebut sekadar label administratif sehingga memilih bekerja secukupnya saja sesuai rutinitas harian minimal",
+        "scoreWeight": 3,
+        "rationale": "Menghindari konflik terbuka, tetapi menurunkan semangat perbaikan berkelanjutan dan standar kualitas layanan tim."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Ikut menyoroti divisi layanan pengaduan sebagai pihak yang dinilai paling besar menyumbang lemahnya dokumen bukti dukung periode ini",
+        "scoreWeight": 1,
+        "rationale": "Memperdalam budaya saling menuding yang menghancurkan kekompakan dan rasa saling percaya di lingkungan kerja."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Memilih menjaga ketenangan pribadi dan menepi sementara dari percakapan kelompok yang memanas agar ketegangan ruangan tidak meluas",
+        "scoreWeight": 4,
+        "rationale": "Menahan diri dari konflik emosional, namun belum mengambil peran konstruktif untuk memulihkan solidaritas tim."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mulai mencari peluang mutasi internal ke satuan kerja lain yang dianggap memiliki peluang lebih besar meraih peringkat baik tahun depan",
+        "scoreWeight": 2,
+        "rationale": "Menunjukkan loyalitas tim yang rapuh karena memilih menjauh saat organisasi membutuhkan dukungan perbaikan bersama."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Memprakarsai forum refleksi lintas seksi yang objektif tanpa mencari pihak bersalah, memberikan penghargaan atas dedikasi bersama, serta menyusun peta perbaikan menghadapi asesmen berikutnya",
+        "scoreWeight": 5,
+        "rationale": "Memperkuat ketangguhan kolektif, evaluasi konstruktif, penghargaan antarrekan, serta komitmen perbaikan jangka panjang."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-07",
+    "sourceNum": 47,
+    "category": "TKP",
+    "subTopicCode": "TKP_SOSIAL_BUDAYA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Siti dipercaya menjadi koordinator pelaksana penyuluhan pengelolaan sampah pesisir di sebuah desa maritim yang masih memegang teguh musyawarah tetua kampung dan adat waktu melaut. Agar program pemerintah tersebut dapat diterima dengan baik oleh warga setempat, langkah pertama yang paling tepat Siti tempuh adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi A memperoleh skor 5 karena menunjukkan kecerdasan sosial budaya yang matang: menghormati kearifan lokal melalui konsultasi dengan tetua kampung, menyesuaikan jadwal, serta melibatkan mereka membuka ruang dialog. Opsi E (skor 4) tetap menyampaikan regulasi secara utuh meski kaku terhadap budaya setempat. Opsi D (skor 3) menjaga keakraban tetapi mengaburkan pesan pokok kebijakan. Opsi B (skor 2) melimpahkan tanggung jawab inti kepada pihak tidak berwenang. Opsi C (skor 1) bersifat koersif dan mencederai kepercayaan warga.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menemui para tetua kampung dan penggerak komunitas lokal lebih awal guna membahas etika bertutur, menyesuaikan jadwal kegiatan, serta melibatkan mereka membuka dialog bersama warga",
+        "scoreWeight": 5,
+        "rationale": "Memadukan kepekaan sosial budaya dan kolaborasi tokoh setempat demi penerimaan kebijakan publik yang efektif dan harmonis."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Melimpahkan seluruh pengaturan agenda penyuluhan, termasuk pendekatan ke masyarakat desa, kepada mahasiswa peserta praktik lapangan yang bertugas",
+        "scoreWeight": 2,
+        "rationale": "Melepaskan tanggung jawab kepemimpinan panitia dan berisiko menimbulkan kekeliruan komunikasi di masyarakat."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengedarkan surat kewajiban hadir yang disertai peringatan penangguhan bantuan desa bagi rumah tangga yang tidak mengutus perwakilannya",
+        "scoreWeight": 1,
+        "rationale": "Menggunakan pendekatan ancaman yang bertentangan dengan etika pelayanan publik serta merusak hubungan dengan masyarakat."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mengubah hampir seluruh rangkaian acara menjadi hiburan kesenian pesisir dan pembagian hadiah sehingga pemaparan kebijakan hanya tersisa beberapa menit saja",
+        "scoreWeight": 3,
+        "rationale": "Berupaya menarik minat warga, tetapi mengorbankan tujuan utama sosialisasi substansi program lingkungan."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Langsung menyampaikan materi regulasi melalui tayangan resmi bergaya formal kementerian secara lugas tanpa menyesuaikan bahasa maupun jadwal lokal",
+        "scoreWeight": 4,
+        "rationale": "Menjamin keutuhan isi kebijakan secara profesional, tetapi kurang adaptif terhadap norma adat dan daya serap warga."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-08",
+    "sourceNum": 48,
+    "category": "TKP",
+    "subTopicCode": "TKP_SOSIAL_BUDAYA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam kelompok penyusun publikasi statistik, Raka yang terbiasa menyampaikan koreksi secara lugas kerap membuat Tia yang berlatar belakang komunikasi santun tidak langsung merasa tersinggung. Akibat salah tafsir berulang tersebut, alur revisi naskah menjadi sering tersendat. Peran paling bijak yang Anda ambil adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi D memperoleh skor 5 karena menempatkan Anda sebagai penengah lintas budaya yang netral, membantu kedua rekan memahami perbedaan gaya komunikasi, serta memulihkan keharmonisan kerja tim. Opsi A (skor 4) meredam gesekan jangka pendek namun menghindari penyelesaian akar masalah. Opsi E (skor 3) bersikap pasif membiarkan hambatan kerja terus berlangsung. Opsi C (skor 2) menunjukkan keberpihakan berdasarkan kesamaan asal budaya. Opsi B (skor 1) memperburuk konflik lewat gosip di luar tim.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengatur pembagian bagian naskah secara terpisah agar keduanya tidak perlu sering berkoordinasi langsung sambil menunggu suasana membaik",
+        "scoreWeight": 4,
+        "rationale": "Meredam ketegangan sementara, namun tidak menumbuhkan saling pengertian dan mengurangi kekompakan kolaborasi tim."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menceritakan kembali kesalahpahaman gaya bicara keduanya kepada rekan dari unit lain sebagai bahan candaan pada saat istirahat siang",
+        "scoreWeight": 1,
+        "rationale": "Menjadikan perbedaan budaya sebagai bahan gunjingan yang tidak etis dan memperdalam keretakan hubungan kerja."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Lebih condong membela cara komunikasi rekan yang memiliki asal daerah serupa dengan Anda ketika rapat koordinasi berlangsung",
+        "scoreWeight": 2,
+        "rationale": "Bersikap bias kedaerahan dan gagal menegakkan inklusivitas serta keadilan di lingkungan kerja yang beragam."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Memfasilitasi obrolan hangat sebagai penengah netral untuk membantu keduanya memahami perbedaan latar belakang gaya bertutur hingga terbangun saling pengertian",
+        "scoreWeight": 5,
+        "rationale": "Menjalankan peran mediasi lintas budaya secara objektif guna menjaga harmoni serta kelancaran kolaborasi tim."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Membiarkan ketegangan di antara keduanya mengalir begitu saja karena menganggap mereka berdua harus dewasa menyelesaikan persoalan masing-masing",
+        "scoreWeight": 3,
+        "rationale": "Tidak ikut memperkeruh masalah, tetapi membiarkan salah tafsir berkepanjangan yang mengganggu target publikasi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-09",
+    "sourceNum": 49,
+    "category": "TKP",
+    "subTopicCode": "TKP_SOSIAL_BUDAYA",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Dalam sesi pembahasan teknis rencana kerja anggaran yang Anda pimpin, durasi diskusi telah mendekati jadwal sembahyang khusus seorang pegawai penganut keyakinan minoritas di instansi. Rekan tersebut tampak mulai canggung melihat jam dinding tetapi ragu memotong pemaparan Anda. Kebijakan pimpinan forum paling bijaksana ialah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi B bernilai 5 karena menjamin kebebasan beribadah secara nyata dengan penuh penghormatan sekaligus tetap menjaga kesinambungan forum setelah jeda selesai. Opsi C (skor 4) berorientasi pada ketuntasan jadwal namun kurang peka terhadap kebutuhan spiritual anggota tim. Opsi A (skor 3) menyepelekan hak menjalankan sembahyang dengan dalih mendesak. Opsi E (skor 2) menempatkan anggota tim pada dilema tidak adil. Opsi D (skor 1) merupakan tindakan diskriminatif yang mencederai toleransi ASN.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menganjurkan agar kewajiban peribadatan tersebut digeser seusai jam kantor berakhir mengingat tahapan anggaran saat ini bersifat genting",
+        "scoreWeight": 3,
+        "rationale": "Kurang menghormati keyakinan beragama meskipun tidak bermaksud mengeluarkan anggota tersebut dari forum kerja."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menghentikan sejenak jalannya forum selama dua puluh menit penuh hormat supaya kolega itu bisa bersembahyang dengan khusyuk, kemudian membuka kembali diskusi bersama",
+        "scoreWeight": 5,
+        "rationale": "Mewujudkan penghormatan nyata terhadap hak beribadah, toleransi, dan inklusivitas tanpa mengorbankan kualitas rapat."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Meneruskan pembahasan hingga seluruh butir rencana kerja selesai sekaligus supaya alur konsentrasi mayoritas peserta tidak terpotong di tengah jalan",
+        "scoreWeight": 4,
+        "rationale": "Mengutamakan ketuntasan jadwal forum secara kolektif, namun kurang peka terhadap kebutuhan keagamaan rekan minoritas."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mengusulkan pencabutan nama pegawai tersebut dari kepanitiaan anggaran karena jadwal pribadinya dianggap mengganggu ritme kolektif",
+        "scoreWeight": 1,
+        "rationale": "Bersifat diskriminatif serta melanggar nilai toleransi, kesetaraan hak pegawai, dan semangat persatuan kebangsaan."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyerahkan dilema itu sepenuhnya kepadanya untuk memilih bertahan hingga akhir sesi atau pulang tanpa jaminan hak penyampaian usulan",
+        "scoreWeight": 2,
+        "rationale": "Menekan anggota tim pada pilihan tidak adil serta mengabaikan prinsip kesetaraan peran dalam forum bersama."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-10",
+    "sourceNum": 50,
+    "category": "TKP",
+    "subTopicCode": "TKP_TIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Instansi Anda mulai menerapkan sistem arsip kepegawaian terenkripsi dengan autentikasi biometrik guna menggantikan penyimpanan map fisik. Sejumlah analis senior di ruangan masih ragu menggunakannya karena khawatir berkas penting pegawai rentan disadap pihak luar saat tersimpan secara daring. Sikap terbaik yang Anda tunjukkan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi C memperoleh skor 5 karena menunjukkan penguasaan TIK disertai kemampuan edukasi dan pendampingan persuasif sehingga transformasi digital instansi berjalan aman dan diterima seluruh pegawai. Opsi E (skor 4) meredakan kecemasan sementara namun menciptakan duplikasi kerja fisik. Opsi D (skor 3) menghambat target peralihan digital instansi. Opsi B (skor 2) melontarkan kritik terbuka yang justru memperbesar resistensi terhadap teknologi. Opsi A (skor 1) menggagalkan inovasi digitalisasi secara keseluruhan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengusulkan penghentian proyek digitalisasi arsip secara menyeluruh agar tidak menimbulkan kegelisahan berkelanjutan di kalangan pegawai senior",
+        "scoreWeight": 1,
+        "rationale": "Menolak transformasi teknologi pemerintahan dan membuang investasi modernisasi manajemen arsip yang telah direncanakan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mengkritik keraguan mereka di hadapan forum rapat bulanan sebagai bentuk sikap menghambat kemajuan teknologi di lingkungan instansi",
+        "scoreWeight": 2,
+        "rationale": "Berpotensi memicu resistensi psikologis dan tidak menghadirkan pemahaman teknis yang menjawab kekhawatiran pegawai."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menguraikan prinsip perlindungan kriptografi beserta kontrol otorisasi bertingkat secara komunikatif, lalu memandu simulasi penggunaan hingga pegawai senior mantap beradaptasi",
+        "scoreWeight": 5,
+        "rationale": "Menggabungkan literasi keamanan TIK, komunikasi empatik, dan pendampingan praktis demi keberhasilan adopsi sistem baru."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Membiarkan para analis senior tersebut tetap memproses seluruh arsip secara kertas tanpa memberikan target transisi ataupun pendampingan lanjutan",
+        "scoreWeight": 3,
+        "rationale": "Menghindari gesekan dengan pegawai senior, tetapi memperlambat tercapainya standarisasi sistem arsip digital instansi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyetujui pencetakan ulang berkas digital untuk disimpan rangkap dalam lemari arsip fisik supaya perasaan mereka lebih tenang selama masa peralihan",
+        "scoreWeight": 4,
+        "rationale": "Berupaya mengakomodasi rasa aman pegawai sambil tetap memakai sistem baru, meski menimbulkan pemborosan waktu dan kertas."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-11",
+    "sourceNum": 51,
+    "category": "TKP",
+    "subTopicCode": "TKP_TIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Ketika sedang menunggu keberangkatan kereta di ruang tunggu stasiun selama perjalanan dinas, Nadia menerima pesan mendesak dari pimpinan untuk meninjau dasbor rincian tunjangan kinerja dan nomor induk kependudukan pegawai pada portal internal instansi. Langkah keamanan TIK paling tepat yang sebaiknya Nadia tempuh adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi E bernilai 5 karena Nadia menerapkan disiplin keamanan siber secara penuh: menghindari jaringan terbuka, menggunakan koneksi seluler pribadi yang lebih terlindungi, serta mengaktifkan VPN instansi dengan autentikasi ganda. Opsi B (skor 4) tetap melindungi data pribadi dari jaringan publik namun kurang langsung memenuhi kebutuhan peninjauan dasbor penuh. Opsi D (skor 3) mengambil risiko penyadapan lalu lintas data meskipun dilakukan sebentar. Opsi A (skor 2) membuka celah kebocoran lewat aplikasi pesan instan pribadi. Opsi C (skor 1) menggandakan risiko kerentanan dengan mematikan antivirus sekaligus memakai komputer umum.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Meminta staf di kantor mengirimkan tangkapan layar seluruh daftar data pegawai tersebut melalui aplikasi pesan instan pribadi agar cepat terbaca",
+        "scoreWeight": 2,
+        "rationale": "Menyebarkan informasi pribadi sensitif melalui jalur percakapan tidak resmi yang rawan tersimpan dan bocor."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Meminta staf mengirimkan ringkasan angka agregat tanpa identitas pribadi lewat surat elektronik resmi dan menunda akses dasbor hingga tiba di jaringan aman",
+        "scoreWeight": 4,
+        "rationale": "Cukup hati-hati menjaga kerahasiaan data pribadi, meski menunda pemeriksaan rincian langsung yang sebenarnya dapat dilakukan dengan VPN resmi."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menonaktifkan pelindung antivirus laptop dinas agar pemuatan dasbor berjalan cepat atau beralih ke komputer fasilitas umum stasiun untuk melihatnya",
+        "scoreWeight": 1,
+        "rationale": "Sangat membahayakan keamanan sistem dan membuka peluang peretasan maupun pencurian kredensial serta data rahasia instansi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Tetap masuk sebentar memanfaatkan jaringan nirkabel gratis stasiun guna melihat ringkasan utama lalu segera menutup jendela peramban setelah selesai",
+        "scoreWeight": 3,
+        "rationale": "Merespons urgensi kerja dengan cepat, tetapi mengabaikan risiko penyadapan data pada jaringan publik yang tidak terenkripsi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menghindari jaringan nirkabel terbuka stasiun, mengaktifkan koneksi seluler pribadi, lalu masuk melalui VPN resmi instansi dengan verifikasi dua langkah",
+        "scoreWeight": 5,
+        "rationale": "Memenuhi standar keamanan siber secara optimal sehingga kebutuhan kerja mendesak tetap terlaksana tanpa mengorbankan kerahasiaan data."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-12",
+    "sourceNum": 52,
+    "category": "TKP",
+    "subTopicCode": "TKP_TIK",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Menjelang tenggat pengumpulan laporan semesteran, Arif selaku pengelola repositori daring unit mendapati fail matriks realisasi anggaran utama terhapus dari direktori bersama karena salah seorang staf baru keliru menekan perintah penghapusan. Sikap dan tindakan paling tepat yang dilakukan Arif adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi B bernilai 5 karena Arif tetap tenang menyelesaikan masalah secara teknis menggunakan fitur pemulihan awan sekaligus melakukan perbaikan sistemik melalui pengaturan hak akses folder. Opsi C (skor 4) berupaya menyelamatkan laporan namun tidak efisien karena melewatkan fitur teknologi yang tersedia. Opsi A (skor 3) bertujuan mengingatkan ketelitian tetapi kurang tepat dilakukan di ruang publik grup kerja. Opsi E (skor 2) mengalihkan tanggung jawab kepada vendor tanpa evaluasi internal. Opsi D (skor 1) bertindak gegabah memutus akses pegawai tanpa klarifikasi.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menegur keras kekeliruan staf baru tersebut di dalam grup percakapan resmi kantor agar seluruh anggota tim lebih disiplin mengoperasikan folder daring",
+        "scoreWeight": 3,
+        "rationale": "Menekankan kedisiplinan kerja, tetapi teguran terbuka dapat menurunkan psikologis tim dan tidak segera memulihkan data."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Tetap tenang memeriksa kotak sampah serta riwayat versi peladen awan untuk memulihkan fail seutuhnya, lalu mengatur ulang pembatasan hak akses folder berdasarkan peran",
+        "scoreWeight": 5,
+        "rationale": "Menggabungkan kemampuan pemecahan masalah teknis TIK secara cepat dengan pencegahan sistemik lewat tata kelola hak akses."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengajak seluruh anggota tim segera menyusun ulang matriks anggaran dari catatan masing-masing tanpa mengecek fitur pemulihan data terlebih dahulu",
+        "scoreWeight": 4,
+        "rationale": "Menunjukkan kesigapan menyelamatkan laporan tim, tetapi membuang waktu akibat kurang memanfaatkan fitur pemulihan repositori digital."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Langsung membekukan seluruh kredensial akun kerja staf baru tersebut secara sepihak tanpa proses klarifikasi maupun persetujuan pimpinan unit",
+        "scoreWeight": 1,
+        "rationale": "Merupakan tindakan gegabah di luar kewenangan yang menghambat kelangsungan tugas staf dan tidak sesuai tata kelola."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Melimpahkan kekeliruan tersebut kepada pengelola peladen pihak ketiga dan melayangkan nota keberatan resmi tanpa menelusuri catatan log internal tim",
+        "scoreWeight": 2,
+        "rationale": "Melempar kesalahan tanpa verifikasi objektif sehingga akar masalah kelalaian operasional tidak pernah teratasi."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-13",
+    "sourceNum": 53,
+    "category": "TKP",
+    "subTopicCode": "TKP_PROFESIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Menjelang petang, kepala bagian memandatkan Bayu menjadi delegasi tunggal dalam sidang koordinasi anggaran infrastruktur di ibu kota provinsi esok pagi. Di sisi lain, Bayu telah mengonfirmasi kehadiran pada makan malam perayaan wisuda adiknya di kabupaten sebelah malam ini. Pilihan sikap terbaik Bayu ialah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi D memperoleh skor 5 karena menempatkan amanah kedinasan sebagai prioritas utama melalui penyiapan paparan yang cermat sembari merawat hubungan keluarga lewat komunikasi hangat. Opsi E (skor 4) tetap mengupayakan keterwakilan instansi tetapi melangkahi otorisasi atasan. Opsi B (skor 3) memenuhi kehadiran sidang namun menurunkan mutu substansi. Opsi A (skor 2) mendahulukan agenda pribadi di atas penugasan resmi negara. Opsi C (skor 1) merekayasa alasan sakit sehingga mencederai integritas ASN.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyatakan berhalangan melaksanakan mandat luar kota karena makan malam wisuda keluarga telah dikonfirmasi jauh hari sebelumnya",
+        "scoreWeight": 2,
+        "rationale": "Mendahulukan kepentingan pribadi dibandingkan amanah penugasan kedinasan yang bersifat strategis dan mendesak."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Tetap menghadiri jamuan keluarga hingga larut malam lalu bertolak ke sidang provinsi esok hari bermodalkan catatan ringkas seadanya",
+        "scoreWeight": 3,
+        "rationale": "Tetap menjalankan perintah hadir sidang, tetapi kualitas keterwakilan instansi menjadi lemah akibat kurangnya persiapan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengirimkan surat keterangan sakit palsu menjelang malam agar terlepas dari mandat provinsi sekaligus leluasa menghadiri acara adik",
+        "scoreWeight": 1,
+        "rationale": "Merekayasa alasan ketidakhadiran yang melanggar nilai kejujuran, kedisiplinan, serta integritas seorang aparatur negara."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Memprioritaskan amanah perwakilan dinas, menyiapkan nota paparan serta proyeksi angka secara cermat sejak malam ini, sembari menyampaikan permohonan maaf hangat kepada keluarga besar",
+        "scoreWeight": 5,
+        "rationale": "Menunjukkan komitmen tinggi terhadap kepentingan negara, kesiapan profesional tuntas, serta komunikasi keluarga yang dewasa."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menghubungi seorang kolega setingkat guna memintanya mewakili dinas esok pagi tanpa mengonfirmasi lebih dahulu kepada kepala bagian",
+        "scoreWeight": 4,
+        "rationale": "Berupaya memastikan kursi instansi tetap terwakili, namun melompati prosedur persetujuan atasan pemberi mandat."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-14",
+    "sourceNum": 54,
+    "category": "TKP",
+    "subTopicCode": "TKP_PROFESIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Seusai memaparkan kajian tren kemiskinan daerah dalam rapat pimpinan eselon II, Tari baru menyadari ketika memeriksa ulang fail sumber bahwa satu tabel proyeksi masih menampilkan angka semester tahun lalu akibat kelalaiannya menimpa dokumen. Langkah yang paling tepat Tari lakukan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi A memperoleh skor 5 karena mencerminkan akuntabilitas dan kejujuran profesional yang utuh: mengakui kekeliruan secara terbuka kepada pimpinan, menyerahkan angka mutakhir yang terverifikasi, serta merevisi arsip resmi. Opsi D (skor 4) memperbaiki catatan arsip tetapi tidak mengklarifikasi kekeliruan yang sudah telanjur didengar pimpinan. Opsi E (skor 3) menunda klarifikasi sambil menunggu dampak kesimpulan. Opsi B (skor 2) mengalihkan tanggung jawab kepada operator. Opsi C (skor 1) memalsukan label tahun sehingga merusak keandalan data pemerintah.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Segera mengakui kekeliruan angka tersebut secara jujur kepada pimpinan seusai rapat, menyerahkan tabel terbaru yang sahih, dan memperbarui seluruh arsip laporan resmi",
+        "scoreWeight": 5,
+        "rationale": "Menunjukkan kejujuran, keberanian bertanggung jawab, serta kecepatan pemulihan kualitas data bagi keputusan pimpinan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menyampaikan kepada rekan bahwa ketidaksesuaian angka terjadi akibat staf operator ruang rapat tidak mengecek versi fail paling mutakhir sebelum ditayangkan",
+        "scoreWeight": 2,
+        "rationale": "Menghindari tanggung jawab pribadi dengan menyalahkan pihak pendukung yang tidak melakukan pengolahan data."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengubah label tahun pada berkas presentasi agar terlihat mutakhir tanpa mengganti rangkaian angka perhitungan lama di dalam tabel tersebut",
+        "scoreWeight": 1,
+        "rationale": "Memalsukan keterangan dokumen resmi yang berpotensi menyesatkan arah kebijakan daerah dan melanggar integritas berat."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Segera mengganti tabel pada repositori arsip kantor dengan data yang sudah benar tanpa melaporkannya langsung kepada pimpinan agar tidak memicu kegaduhan pascarapat",
+        "scoreWeight": 4,
+        "rationale": "Tetap berusaha memperbaiki dokumen tertulis, tetapi mengabaikan transparansi terhadap kekeliruan informasi yang sempat disampaikan."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menahan diri untuk tidak melapor terlebih dahulu sambil menunggu apakah angka keliru tersebut memengaruhi rumusan kesimpulan akhir sebelum mengambil tindakan",
+        "scoreWeight": 3,
+        "rationale": "Menunda pelaporan kesalahan data berisiko menyebabkan kekeliruan terlanjur dijadikan dasar dalam rapat lanjutan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-15",
+    "sourceNum": 55,
+    "category": "TKP",
+    "subTopicCode": "TKP_PROFESIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Saat tumpukan pemeriksaan dokumen akhir kuartal kian padat, Dimas melihat peluang untuk memadatkan buku kendali mingguan dari enam lembar berulang menjadi satu dasbor ringkas digital tanpa membuang satu pun tolok ukur inti. Langkah cerdas yang sebaiknya Dimas jalankan ialah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi C bernilai 5 karena memadukan inisiatif inovasi efisiensi kerja dengan kepatuhan pada mekanisme persetujuan pimpinan melalui pengajuan purwarupa yang siap diuji. Opsi E (skor 4) menunjukkan kreativitas positif namun mengabaikan koordinasi dan otorisasi atasan. Opsi A (skor 3) mematuhi kebiasaan lama namun melewatkan peluang peningkatan produktivitas unit. Opsi D (skor 2) bersikap apatis terhadap perbaikan sistem kerja. Opsi B (skor 1) lalai menjalankan kelengkapan administrasi tanpa dasar persetujuan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Tetap menggunakan enam lembar format lama secara lengkap karena khawatir ringkasan yang terlalu padat menimbulkan kesan bekerja kurang maksimal",
+        "scoreWeight": 3,
+        "rationale": "Menjaga kepatuhan pada format baku, tetapi melewatkan kesempatan menghadirkan efisiensi kerja yang bermakna bagi unit."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mengosongkan sebagian kolom yang dinilai berulang pada format lama tanpa mencantumkan keterangan ataupun meminta persetujuan penanggung jawab",
+        "scoreWeight": 1,
+        "rationale": "Menimbulkan ketidaklengkapan dokumen pelaporan resmi dan menyalahi ketelitian administrasi tanpa prosedur yang sah."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menyusun purwarupa matriks satu halaman berikut contoh pengisiannya lalu mengusulkannya kepada atasan sebagai terobosan efisiensi untuk disahkan secara resmi",
+        "scoreWeight": 5,
+        "rationale": "Menunjukkan inisiatif perbaikan mutu berkelanjutan dengan tetap menghormati jenjang persetujuan pimpinan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mengabaikan gagasan penyederhanaan tersebut dengan pertimbangan bahwa pembaruan templat pelaporan berada di luar tanggung jawab langsung staf pelaksana",
+        "scoreWeight": 2,
+        "rationale": "Bersikap pasif dan enggan berkontribusi terhadap peningkatan efektivitas proses kerja di lingkungan kantor."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Langsung menerapkan matriks ringkas rancangan pribadi tersebut pada pelaporan unit minggu ini tanpa menunggu arahan ataupun persetujuan tertulis pimpinan",
+        "scoreWeight": 4,
+        "rationale": "Memperlihatkan kreativitas dan semangat efisiensi, tetapi kurang disiplin dalam menghormati prosedur otorisasi perubahan format."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-16",
+    "sourceNum": 56,
+    "category": "TKP",
+    "subTopicCode": "TKP_PROFESIONALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2019",
+      "2024",
+      "2026"
+    ],
+    "stem": "Seorang kepala bidang dari direktorat berbeda menghampiri loket keuangan dan mendesak Laras mengesahkan pencairan belanja lokakarya tanpa melalui penelaahan bukti pertanggungjawaban yang diwajibkan regulasi perbendaharaan. Respon profesional paling tepat dari Laras ialah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi E bernilai 5 karena Laras menjaga ketegasan integritas aturan keuangan negara secara santun, memaparkan risiko hukum dan audit, serta tetap solutif membantu memeriksa kekurangan agar berkas segera sah. Opsi A (skor 4) tetap menolak meloloskan sendiri namun mengalihkan tekanan ke pimpinan atas. Opsi D (skor 3) teguh pada aturan namun kehilangan kesantunan komunikasi. Opsi B (skor 2) tunduk pada tekanan jabatan sehingga melanggar prosedur. Opsi C (skor 1) memfasilitasi pelanggaran berat di luar jejak audit sistem resmi.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menyarankan pejabat tersebut langsung melobi kepala kantor supaya pimpinan puncak yang mengambil keputusan beserta seluruh risiko pemeriksaannya",
+        "scoreWeight": 4,
+        "rationale": "Tidak melanggar aturan secara langsung, tetapi kurang tegas menjalankan peran kendali pribadi dan melempar risiko ke atasan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Segera meloloskan pencairan biaya tersebut karena merasa segan menolak permintaan langsung dari pejabat yang memiliki pangkat lebih tinggi",
+        "scoreWeight": 2,
+        "rationale": "Mengorbankan kepatuhan terhadap aturan keuangan negara demi perasaan sungkan menghadapi kedudukan jabatan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Memproses pencairan tersebut secara diam-diam di luar sistem aplikasi keuangan resmi sehingga riwayat persetujuannya tidak terekam pada jejak audit",
+        "scoreWeight": 1,
+        "rationale": "Pelanggaran integritas serius yang mengaburkan akuntabilitas keuangan negara dan berpotensi memicu tindak pidana."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menegur pejabat tersebut dengan nada keras di hadapan staf lain agar seluruh pegawai melihat adanya permintaan yang melanggar aturan anggaran",
+        "scoreWeight": 3,
+        "rationale": "Mempertahankan kepatuhan aturan, namun penyampaian yang emosional di depan umum melanggar etika kesantunan profesional."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menolak secara santun namun tegas permintaan melewati verifikasi, menjelaskan konsekuensi audit bila ketentuan dilanggar, serta membantu mengecek bukti kurang agar cepat lengkap secara sah",
+        "scoreWeight": 5,
+        "rationale": "Memadukan ketegasan integritas regulasi, etika komunikasi yang hormat, dan sikap solutif memperlancar administrasi yang benar."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-17",
+    "sourceNum": 57,
+    "category": "TKP",
+    "subTopicCode": "TKP_ANTI_RADIKALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2024",
+      "2026"
+    ],
+    "stem": "Ketika mengikuti pembekalan penguatan integritas aparatur di balai diklat, seorang peserta memotong penjelasan fasilitator dan mengklaim bahwa falsafah negara kita tidak lagi sesuai perkembangan zaman sehingga semestinya digantikan sistem transnasional. Sikap ideal Anda sebagai peserta sejawat ialah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi A memperoleh skor 5 karena secara tegas mempertahankan Pancasila sebagai titik temu kebangsaan yang menyatukan kemajemukan NKRI dengan argumen tenang dan beradab, sekaligus menempuh mekanisme pelaporan SDM jika terindikasi berpola. Opsi D (skor 4) tidak menyetujui paham tersebut namun memilih pasif menghindar tanpa klarifikasi. Opsi B (skor 3) berniat menolak gagasan radikal tetapi menggunakan emosi yang merusak suasana forum. Opsi E (skor 2) melanggar etika dengan memviralkan rekaman secara sepihak. Opsi C (skor 1) justru memberi legitimasi pada pandangan anti-Pancasila.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Merespons dengan kepala dingin, lugas, dan santun bahwa Pancasila merupakan titik temu kebangsaan final yang menyatukan kemajemukan Nusantara, serta meneruskan laporan ke pembina sumber daya manusia bila indikasinya berpola",
+        "scoreWeight": 5,
+        "rationale": "Meneguhkan loyalitas ideologi Pancasila secara intelektual, santun, dan mengikuti saluran pembinaan resmi kepegawaian."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Melontarkan sanggahan dengan nada suara tinggi penuh emosi di tengah kelas demi memperlihatkan ketidaksukaan terhadap gagasan tersebut",
+        "scoreWeight": 3,
+        "rationale": "Berpihak pada keutuhan negara, tetapi cara penyampaian yang penuh emosi dapat memicu keributan dan tidak produktif."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Bertepuk tangan memberikan apresiasi lisan supaya alur pembekalan terasa lebih dinamis dan memantik antusiasme peserta sejawat",
+        "scoreWeight": 1,
+        "rationale": "Mendukung pernyataan yang bertentangan langsung dengan ideologi Pancasila dan kewajiban kesetiaan ASN terhadap NKRI."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Memilih tidak ikut menanggapi sepanjang kelas lalu beranjak meninggalkan ruang diklat supaya terhindar dari silang pendapat panas",
+        "scoreWeight": 4,
+        "rationale": "Menghindari keterlibatan negatif, namun belum mengambil peran aktif meluruskan narasi yang mengancam nilai kebangsaan."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Mengambil rekaman video secara sembunyi-sembunyi lalu mengunggah cuplikannya ke jagat maya guna mengundang kecaman luas publik",
+        "scoreWeight": 2,
+        "rationale": "Menciptakan perundungan daring dan melampaui prosedur penanganan kepegawaian yang objektif dan berkeadilan."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-18",
+    "sourceNum": 58,
+    "category": "TKP",
+    "subTopicCode": "TKP_ANTI_RADIKALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2024",
+      "2026"
+    ],
+    "stem": "Tanpa sengaja Anda menelusuri sebuah kanal pesan daring tertutup yang kerap memproduksi provokasi anti-negara serta ujaran intoleran, dan mendapati pengelolanya ialah kemenakan tetangga sebelah rumah yang tengah menempuh studi sarjana. Langkah pencegahan paling arif ialah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Opsi C bernilai 5 karena mengedepankan pencegahan dini yang humanis melalui dialog empatik bersama orang tua atau walinya untuk penguatan wawasan kebangsaan sekaligus siap melapor ke saluran berwenang bila terindikasi hasutan kekerasan. Opsi E (skor 4) menunjukkan kepedulian menasihati pribadi namun kurang kuat tanpa pendampingan keluarga maupun jalur resmi. Opsi A (skor 3) bersikap permisif terhadap risiko radikalisasi pemuda. Opsi B (skor 2) mendorong tindakan main hakim sendiri di lingkungan warga. Opsi D (skor 1) memperluas penyebaran hasutan kebencian.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menganggapnya wajar tanpa intervensi dengan alasan usianya masih belia dan memiliki kebebasan penuh mengutarakan gagasan di ruang siber",
+        "scoreWeight": 3,
+        "rationale": "Tidak aktif mencegah risiko radikalisasi dini padahal kebebasan berpendapat tetap dibatasi hukum dan persatuan bangsa."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Memprovokasi warga sekitar agar mendatangi kediaman keluarganya beramai-ramai demi memberikan tekanan keras secara terbuka",
+        "scoreWeight": 2,
+        "rationale": "Tindakan main hakim sendiri yang berpotensi memicu konflik sosial serta tidak menyelesaikan akar pemahaman ekstrem."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menemui orang tua atau walinya dalam percakapan empat mata yang empatik guna menginisiasi pendampingan wawasan kebangsaan, sekaligus siap melapor lewat saluran berwenang jika terindikasi hasutan kekerasan",
+        "scoreWeight": 5,
+        "rationale": "Memadukan pendekatan pencegahan dini yang humanis dan edukatif dengan kepatuhan melapor jalur resmi saat ada ancaman."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Turut meneruskan kiriman provokatif kanal itu kepada sejumlah kenalan lantaran iba membaca keluh kesah sosial yang diutarakan sang pengelola",
+        "scoreWeight": 1,
+        "rationale": "Memperluas propaganda kebencian dan intoleransi yang bertentangan langsung dengan etika serta kewajiban ASN."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyampaikan teguran halus secara langsung lewat pesan singkat pribadi supaya ia menghentikan unggahannya tanpa melibatkan wali ataupun saluran pengaduan resmi",
+        "scoreWeight": 4,
+        "rationale": "Sudah menunjukkan kepedulian menegur secara santun, tetapi kurang menjamin pengawasan berkelanjutan dan mitigasi risiko."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-19",
+    "sourceNum": 59,
+    "category": "TKP",
+    "subTopicCode": "TKP_ANTI_RADIKALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2024",
+      "2026"
+    ],
+    "stem": "Biro komunikasi publik menunjuk Anda merancang pesan utama poster serial nilai dasar ASN BerAKHLAK bulan depan guna memperkukuh ketahanan aparatur dari penetrasi paham intoleran. Pokok nilai paling krusial untuk Anda soroti ialah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi D memperoleh skor 5 karena secara langsung mengaitkan nilai Loyal pada empat konsensus kebangsaan dengan nilai Harmonis yang merawat inklusivitas antarpegawai maupun warga. Opsi A (skor 4) mendorong kinerja positif namun tidak langsung menyasar ketahanan ideologis. Opsi E (skor 3) berupaya mempererat keakraban tetapi cenderung menyeragamkan aktivitas. Opsi B (skor 2) menutup ruang dialog konstruktif. Opsi C (skor 1) justru memelihara eksklusivisme yang menyuburkan intoleransi.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Dorongan peningkatan daya saing ketat antarunit kerja guna mengejar peringkat capaian tertinggi tanpa menyentuh dimensi wawasan kebangsaan",
+        "scoreWeight": 4,
+        "rationale": "Mendorong produktivitas dan pengembangan diri pegawai, tetapi belum menyentuh aspek pencegahan paham ekstremisme."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Anjuran menutup forum tukar pikiran mengenai isu mutu layanan di luar rapat formal guna meminimalkan perbedaan pandangan pegawai",
+        "scoreWeight": 2,
+        "rationale": "Menghambat keterbukaan dan perbaikan layanan tanpa mengatasi akar intoleransi maupun penyebaran ideologi tertutup."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pengelompokan gugus tugas secara tertutup menurut kesamaan daerah asal ataupun latar keyakinan agar komunikasi terasa lebih seirama",
+        "scoreWeight": 1,
+        "rationale": "Mendorong segregasi dan sikap eksklusif yang sangat berlawanan dengan nilai kebangsaan serta persatuan birokrasi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Peneguhan pilar Loyal berupa ketaatan kokoh pada empat konsensus kebangsaan Republik Indonesia yang bersanding dengan pilar Harmonis dalam merawat inklusivitas bersama",
+        "scoreWeight": 5,
+        "rationale": "Menanamkan fondasi kebangsaan sekaligus sikap toleran yang paling efektif membentengi birokrasi dari paham radikal."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Imbauan menyeragamkan cabang olahraga serta agenda komunitas akhir pekan bagi seluruh aparatur supaya nuansa keakraban ruangan terjaga",
+        "scoreWeight": 3,
+        "rationale": "Bertujuan meningkatkan kebersamaan, namun tidak relevan secara langsung dengan penguatan daya tahan ideologi dan keragaman."
+      }
+    ]
+  },
+  {
+    "seedKey": "FH-TKP-20",
+    "sourceNum": 60,
+    "category": "TKP",
+    "subTopicCode": "TKP_ANTI_RADIKALISME",
+    "complies2026": true,
+    "applicableEditions": [
+      "2024",
+      "2026"
+    ],
+    "stem": "Jagat maya di kabupaten sebelah mendadak memanas akibat silang pendapat seputar pembangunan tempat peribadatan baru, diwarnai komentar sinis yang memantik polarisasi masyarakat. Perilaku bermedia sosial yang seyogianya Anda contohkan sebagai aparatur negara ialah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Opsi B bernilai 5 karena mencerminkan keteladanan etika digital ASN: menahan diri dari komentar provokatif, menyuarakan persaudaraan serta penyelesaian tertib sesuai regulasi negara, dan memutus rantai kebencian. Opsi C (skor 4) bersikap hati-hati tidak memperkeruh keadaan meski belum aktif menyuarakan pesan penyejuk. Opsi A (skor 3) memperluas paparan konten provokatif ke grup kerja. Opsi D (skor 2) memicu perdebatan kasar melalui identitas terselubung. Opsi E (skor 1) mengobarkan tindakan diskriminatif dan perpecahan ekonomi antarwarga.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Meneruskan tautan silang pendapat tersebut ke dalam grup obrolan unit kerja sekadar guna memancing opini rekan tanpa mengecek kebenaran duduk perkaranya",
+        "scoreWeight": 3,
+        "rationale": "Turut memperluas paparan informasi provokatif yang belum terverifikasi sehingga berisiko memicu ketegangan internal."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menahan diri dari komentar provokatif, menyuarakan ajakan persaudaraan serta penyelesaian tertib berdasarkan regulasi negara, dan memutus mata rantai penyebaran ujaran kebencian",
+        "scoreWeight": 5,
+        "rationale": "Menjadi teladan etika digital ASN yang menyejukkan, menjunjung supremasi hukum, dan merawat kerukunan nasional."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Memilih diam sepenuhnya dengan tidak menyukai, mengomentari, ataupun membagikan ulang kiriman perdebatan tersebut di pelantar mana pun",
+        "scoreWeight": 4,
+        "rationale": "Mencegah diri dari ikut memperkeruh polarisasi daring, meski belum aktif menghadirkan pesan persatuan yang menyejukkan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Memakai profil samaran terpisah demi meladeni perdebatan tajam bersama warganet lain secara bebas tanpa mencantumkan afiliasi kantor",
+        "scoreWeight": 2,
+        "rationale": "Melanggar etika komunikasi ruang digital dan tetap berkontribusi meningkatkan eskalasi konflik antarkelompok."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menggalang seruan penghentian belanja serta penolakan aktivitas ekonomi terhadap kelompok masyarakat di wilayah tempat sengketa tersebut terjadi",
+        "scoreWeight": 1,
+        "rationale": "Menyebarkan permusuhan serta diskriminasi kolektif yang merusak persatuan bangsa dan nilai netralitas ASN."
+      }
+    ]
+  }
+]

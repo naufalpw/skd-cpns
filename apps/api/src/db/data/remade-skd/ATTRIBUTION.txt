@@ -1,0 +1,13 @@
+Bank Soal SKD Remade (1.100 Soal — 10 Paket x 110 Soal)
+======================================================
+Seluruh 1.100 soal pada direktori ini merupakan hasil remake semantik penuh
+(angka, tokoh, skenario, simbol figural, redaksi, rumus KaTeX, serta alasan per pilihan A-E baru)
+dan telah difilter ketat terhadap kisi-kisi resmi KepmenPANRB Nomor 674 Tahun 2026:
+- 1.015 soal sesuai kisi-kisi 2026 (bertag edisi 2026; Anti Radikalisme tidak masuk 2019)
+- 85 soal khusus edisi 2019 & 2024 (44 TIU Analogi Kata, 11 TIU Figural Ketidaksamaan, 30 TWK Sejarah Kebangsaan)
+
+Atribusi Referensi Pola (Lisensi MIT):
+Terinspirasi dari struktur & pola bank soal repositori terbuka JalurASN:
+- Sumber: https://github.com/RokiFauziErenJaegar/jalurasn
+- Pemilik: Roki Fauzi (Copyright (c) 2026, MIT License)
+- Ketentuan: Penggunaan gratis/nonkomersial dan tanpa klaim jaminan kelulusan seleksi CPNS.

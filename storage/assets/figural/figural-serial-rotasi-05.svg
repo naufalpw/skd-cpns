@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Serial Figural rotasi sektor 45 derajat searah jarum jam dan titik luar 90 derajat berlawanan jarum jam">
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#334155">Serial Figural — Tentukan gambar yang tepat untuk Pola 4 (?)</text>
+  <g transform="translate(30, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <circle cx="68" cy="68" r="42" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M 68 68 L 68.0 26.0 A 42 42 0 0 1 97.7 38.3 Z" fill="#2563eb"/>
+    <line x1="26.0" y1="68.0" x2="110.0" y2="68.0" stroke="#475569" stroke-width="1.5"/><line x1="38.3" y1="38.3" x2="97.7" y2="97.7" stroke="#475569" stroke-width="1.5"/><line x1="68.0" y1="26.0" x2="68.0" y2="110.0" stroke="#475569" stroke-width="1.5"/><line x1="97.7" y1="38.3" x2="38.3" y2="97.7" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="68.0" cy="16.0" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 1</text>
+  </g>
+  <g transform="translate(214, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <circle cx="68" cy="68" r="42" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M 68 68 L 97.7 38.3 A 42 42 0 0 1 110.0 68.0 Z" fill="#2563eb"/>
+    <line x1="26.0" y1="68.0" x2="110.0" y2="68.0" stroke="#475569" stroke-width="1.5"/><line x1="38.3" y1="38.3" x2="97.7" y2="97.7" stroke="#475569" stroke-width="1.5"/><line x1="68.0" y1="26.0" x2="68.0" y2="110.0" stroke="#475569" stroke-width="1.5"/><line x1="97.7" y1="38.3" x2="38.3" y2="97.7" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="16.0" cy="68.0" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 2</text>
+  </g>
+  <g transform="translate(398, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <circle cx="68" cy="68" r="42" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M 68 68 L 110.0 68.0 A 42 42 0 0 1 97.7 97.7 Z" fill="#2563eb"/>
+    <line x1="26.0" y1="68.0" x2="110.0" y2="68.0" stroke="#475569" stroke-width="1.5"/><line x1="38.3" y1="38.3" x2="97.7" y2="97.7" stroke="#475569" stroke-width="1.5"/><line x1="68.0" y1="26.0" x2="68.0" y2="110.0" stroke="#475569" stroke-width="1.5"/><line x1="97.7" y1="38.3" x2="38.3" y2="97.7" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="68.0" cy="120.0" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 3</text>
+  </g>
+  <text x="190" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+  <text x="374" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+  <text x="558" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+  <g transform="translate(582, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="68" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="56" font-weight="800" fill="#2563eb">?</text>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Pola 4</text>
+  </g>
+</svg>

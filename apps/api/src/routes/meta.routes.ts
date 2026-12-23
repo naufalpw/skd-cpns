@@ -1,0 +1,53 @@
+import type { FastifyInstance } from 'fastify';
+import { sql } from 'drizzle-orm';
+import type { AppDatabase } from '../db/index';
+import type { StorageProvider } from '../services/storage.service';
+import type { createRuleService } from '../services/rule.service';
+
+export function registerMetaRoutes(
+  app: FastifyInstance,
+  deps: {
+    db: AppDatabase;
+    storage: StorageProvider;
+    ruleService: ReturnType<typeof createRuleService>;
+    clock?: () => Date;
+  },
+) {
+  const getNow = deps.clock ?? (() => new Date());
+
+  app.get('/api/v1/health', async () => {
+    await deps.db.execute(sql`SELECT 1`);
+    return {
+      status: 'ok',
+      serverNow: getNow().toISOString(),
+    };
+  });
+
+  app.get('/api/v1/taxonomy', async (request) => {
+    const query = request.query as { edition?: string };
+    const edition = typeof query?.edition === 'string' && query.edition.trim() ? query.edition.trim() : undefined;
+    return deps.ruleService.getTaxonomyWithCounts(edition);
+  });
+
+  app.get('/api/v1/rules/active', async () => {
+    return deps.ruleService.getActiveRules();
+  });
+
+  // Safe static media handler for figural SVG/images
+  app.get('/media/*', async (request, reply) => {
+    const rawWildcard = (request.params as { '*': string })['*'];
+    if (!rawWildcard) {
+      return reply.status(404).send({ error: { code: 'NOT_FOUND', message: 'Media tidak ditemukan.' } });
+    }
+    const found = await deps.storage.readByMediaPath(rawWildcard);
+    if (!found) {
+      return reply.status(404).send({ error: { code: 'NOT_FOUND', message: 'Media tidak ditemukan.' } });
+    }
+
+    reply.header('Content-Type', found.mimeType);
+    reply.header('Cache-Control', 'public, max-age=86400');
+    reply.header('Cross-Origin-Resource-Policy', 'cross-origin');
+    reply.header('X-Content-Type-Options', 'nosniff');
+    return reply.send(found.buffer);
+  });
+}

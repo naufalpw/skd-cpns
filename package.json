@@ -1,0 +1,29 @@
+{
+  "name": "simulasi-skd-cat",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "npm --workspace=@skd/api run db:generate",
+    "db:migrate": "npm --workspace=@skd/api run db:migrate",
+    "db:seed": "npm --workspace=@skd/api run db:seed",
+    "dev:api": "npm --workspace=@skd/api run dev",
+    "dev:web": "npm --workspace=@skd/web run dev",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "tunnel": "cloudflared tunnel --config scripts/quick-tunnel.yml --url http://127.0.0.1:5173",
+    "sync:assets": "node scripts/sync-figural-assets.mjs",
+    "build": "node scripts/sync-figural-assets.mjs && npm --workspace=@skd/api run build && npm --workspace=@skd/web run build",
+    "typecheck": "npm --workspace=@skd/shared run typecheck && npm --workspace=@skd/api run typecheck && npm --workspace=@skd/web run typecheck",
+    "test": "npm --workspace=@skd/api run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

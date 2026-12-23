@@ -1,0 +1,109 @@
+[
+  {
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "stem": "Penerapan prinsip akuntabilitas dalam pengelolaan anggaran kegiatan unit kerja diwujudkan melalui...",
+    "imageUrl": null,
+    "imageAlt": null,
+    "shuffleOptions": true,
+    "difficulty": "easy",
+    "status": "published",
+    "applicableEditions": ["2019", "2024", "2026"],
+    "explanation": "Akuntabilitas publik menuntut penggunaan anggaran sesuai peruntukan, didukung bukti pertanggungjawaban yang sah, serta terbuka terhadap audit dan pengawasan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Penggunaan anggaran sesuai perencanaan dengan bukti pertanggungjawaban lengkap dan siap diaudit",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mencerminkan perencanaan tertib, transparansi, dan kesiapan audit."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menghabiskan seluruh sisa anggaran di akhir tahun untuk kegiatan yang tidak direncanakan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pemborosan anggaran yang melanggar prinsip efisiensi dan perencanaan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menyimpan seluruh nota pengeluaran secara pribadi tanpa pencatatan sistem keuangan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak transparan dan menyulitkan verifikasi maupun audit."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Mengalihkan dana pelayanan publik untuk keperluan seremonial internal tanpa persetujuan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penyalahgunaan peruntukan anggaran publik."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyusun laporan realisasi hanya apabila diminta secara mendadak oleh pemeriksa",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pelaporan keuangan wajib rutin, bukan reaktif."
+      }
+    ]
+  },
+  {
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "stem": "Jika $3x + 7 = 28$, maka nilai dari $\\dfrac{5x - 4}{2}$ adalah...",
+    "imageUrl": null,
+    "imageAlt": null,
+    "shuffleOptions": true,
+    "difficulty": "easy",
+    "status": "published",
+    "applicableEditions": ["2019", "2024", "2026"],
+    "explanation": "Selesaikan persamaan linear terlebih dahulu:\n$$3x = 28 - 7 = 21 \\implies x = \\frac{21}{3} = 7$$\nSubstitusi ke pecahan:\n$$\\frac{5(7) - 4}{2} = \\frac{35 - 4}{2} = \\frac{31}{2}$$",
+    "options": [
+      { "canonicalLabel": "A", "optionText": "$\\dfrac{29}{2}$", "scoreWeight": 0, "rationale": "Keliru — $5(7) - 4 = 31$, bukan $29$." },
+      { "canonicalLabel": "B", "optionText": "$\\dfrac{31}{2}$", "scoreWeight": 5, "rationale": "Tepat — $x = 7$ sehingga $\\frac{5(7) - 4}{2} = \\frac{31}{2}$." },
+      { "canonicalLabel": "C", "optionText": "$\\dfrac{33}{2}$", "scoreWeight": 0, "rationale": "Keliru — pembilang seharusnya $31$." },
+      { "canonicalLabel": "D", "optionText": "$\\dfrac{35}{2}$", "scoreWeight": 0, "rationale": "Keliru — $35$ belum dikurangi $4$." },
+      { "canonicalLabel": "E", "optionText": "$18$", "scoreWeight": 0, "rationale": "Keliru — $\\frac{31}{2} = 15,5$, bukan $18$." }
+    ]
+  },
+  {
+    "category": "TKP",
+    "subTopicCode": "TKP_PELAYANAN_PUBLIK",
+    "stem": "Sistem antrean elektronik di ruang pelayanan tiba-tiba mengalami gangguan saat warga mulai berdatangan. Tindakan Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "imageAlt": null,
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "status": "published",
+    "applicableEditions": ["2019", "2024", "2026"],
+    "explanation": "Opsi bernilai 5 menjaga kesinambungan layanan publik melalui prosedur kontingensi manual yang tertib sekaligus koordinasi cepat dengan tim teknis dan komunikasi transparan kepada masyarakat.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Segera mengaktifkan nomor antrean manual secara tertib, menginformasikan situasi dengan ramah kepada warga, dan melaporkan gangguan ke tim IT",
+        "scoreWeight": 5,
+        "rationale": "Menjamin layanan tetap berjalan, komunikatif, dan paralel memperbaiki akar masalah."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Melapor ke tim IT terlebih dahulu lalu meminta warga menunggu dengan tertib di kursi tunggu",
+        "scoreWeight": 4,
+        "rationale": "Cukup responsif terhadap gangguan teknis namun menunda pelayanan warga."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Melayani warga berdasarkan urutan siapa yang paling cepat maju ke loket sampai mesin menyala",
+        "scoreWeight": 3,
+        "rationale": "Layanan tetap jalan tetapi berpotensi menimbulkan ketidakadilan antrean."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menutup loket sementara sampai teknisi memastikan sistem benar-benar normal",
+        "scoreWeight": 2,
+        "rationale": "Menghentikan pelayanan publik tanpa upaya kontingensi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Meminta warga pulang dulu dan mendaftar ulang pada hari berikutnya",
+        "scoreWeight": 1,
+        "rationale": "Merugikan masyarakat dan tidak berorientasi solusi."
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" width="640" height="165">
+  <rect width="640" height="165" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="20" y="28" width="110" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="43" y="51" width="64" height="64" fill="#ffffff" stroke="#2563eb" stroke-width="3.5"/>
+  <circle cx="75" cy="83" r="16" fill="#2563eb"/>
+  <text x="75" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b">Gambar 1</text>
+  <path d="M142 83 H166 M160 77 L166 83 L160 89" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="178" y="28" width="110" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="233" cy="83" r="34" fill="#2563eb"/>
+  <rect x="219" y="69" width="28" height="28" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="233" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b">Gambar 2</text>
+  <circle cx="316" cy="75" r="3.5" fill="#64748b"/><circle cx="316" cy="91" r="3.5" fill="#64748b"/>
+  <circle cx="328" cy="75" r="3.5" fill="#64748b"/><circle cx="328" cy="91" r="3.5" fill="#64748b"/>
+  <rect x="352" y="28" width="110" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <polygon points="407,46 443,115 371,115" fill="#ffffff" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="407,74 420,91 407,108 394,91" fill="#2563eb"/>
+  <text x="407" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b">Gambar 3</text>
+  <path d="M474 83 H498 M492 77 L498 83 L492 89" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="510" y="28" width="110" height="110" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="565" y="97" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#4338ca">?</text>
+  <text x="565" y="154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4338ca">Gambar 4</text>
+</svg>

@@ -1,0 +1,16 @@
+Seluruh 60 soal latihan pada direktori ini (`fungsional-hots-01.json`: 20 TWK, 20 TIU, 20 TKP)
+merupakan karya tulis ulang (semantic remake) 100% orisinal — menggunakan skenario instansi,
+tokoh, angka, pilihan jawaban A-E, pengecoh, notasi rumus KaTeX, pembahasan, dan alasan per opsi
+yang dibuat baru dari nol.
+
+Pemetaan pola penalaran HOTS merujuk pada kisi-kisi resmi SKD CPNS
+(Keputusan Menteri PANRB Nomor 674 Tahun 2026) serta terinspirasi dari struktur topik umum
+pada artikel publik Fungsional.id (https://fungsional.id/soal-skd-cpns-2026-hots/),
+tanpa menyalin teks soal secara verbatim.
+
+Klasifikasi edisi mengikuti KepmenPANRB No. 674 Tahun 2026:
+- Pola di luar kisi-kisi 2026 (Analogi Kata & hafalan sejarah murni) diberi tag ['2019', '2024'].
+- TKP Anti Radikalisme diberi tag ['2024', '2026'].
+- Soal HOTS lainnya yang sesuai kisi-kisi 2026 diberi tag ['2019', '2024', '2026'].
+
+Disediakan khusus untuk pembelajaran gratis dan nonkomersial.

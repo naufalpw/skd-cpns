@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Deret Figural Rotasi Panah dan Pergerakan Titik">
+  <rect width="760" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#334155">Perhatikan urutan pola berikut dan tentukan Pola 4 (?)</text>
+
+  <!-- Panel 1: Arrow UP, Dot Top-Left -->
+  <g transform="translate(30, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="68" y1="10" x2="68" y2="126" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="10" y1="68" x2="126" y2="68" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <!-- Arrow UP -->
+    <line x1="68" y1="100" x2="68" y2="38" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="68,26 56,46 80,46" fill="#1d4ed8"/>
+    <!-- Dot Top-Left -->
+    <circle cx="32" cy="32" r="11" fill="#0f172a"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 1</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <text x="190" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+
+  <!-- Panel 2: Arrow RIGHT (90° CW), Dot Bottom-Left (90° CCW) -->
+  <g transform="translate(214, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="68" y1="10" x2="68" y2="126" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="10" y1="68" x2="126" y2="68" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <!-- Arrow RIGHT -->
+    <line x1="36" y1="68" x2="98" y2="68" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="110,68 90,56 90,80" fill="#1d4ed8"/>
+    <!-- Dot Bottom-Left -->
+    <circle cx="32" cy="104" r="11" fill="#0f172a"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 2</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <text x="374" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+
+  <!-- Panel 3: Arrow DOWN (180° CW), Dot Bottom-Right (180° CCW) -->
+  <g transform="translate(398, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="68" y1="10" x2="68" y2="126" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="10" y1="68" x2="126" y2="68" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <!-- Arrow DOWN -->
+    <line x1="68" y1="36" x2="68" y2="98" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="68,110 56,90 80,90" fill="#1d4ed8"/>
+    <!-- Dot Bottom-Right -->
+    <circle cx="104" cy="104" r="11" fill="#0f172a"/>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#475569">Pola 3</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <text x="558" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#94a3b8">→</text>
+
+  <!-- Panel 4: Question Mark -->
+  <g transform="translate(582, 48)">
+    <rect x="0" y="0" width="136" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="68" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="56" font-weight="800" fill="#2563eb">?</text>
+    <text x="68" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">Pola 4</text>
+  </g>
+</svg>

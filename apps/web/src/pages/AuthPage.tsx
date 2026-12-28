@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, LogIn, UserPlus } from 'lucide-react';
-import { ApiError } from '../api/client';
+import { getFriendlyErrorMessage } from '../api/client';
 import { BrandLockup } from '../components/ui/BrandLogo';
 import { EASE_OUT, SlidingPill } from '../components/ui/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
@@ -19,7 +19,9 @@ export function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const nextUrl = searchParams.get('next') || '/';
+  const rawNext = searchParams.get('next') || '/';
+  // Strictly allow only same-origin relative paths (blocks protocol-relative //evil.com)
+  const nextUrl = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -31,18 +33,14 @@ export function AuthPage() {
         if (nextUrl === '/' && user.role === 'admin') {
           navigate('/admin');
         } else {
-          navigate(nextUrl.startsWith('/') ? nextUrl : '/');
+          navigate(nextUrl);
         }
       } else {
         await register({ name, email, password });
-        navigate(nextUrl.startsWith('/') ? nextUrl : '/');
+        navigate(nextUrl);
       }
     } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError('Terjadi kesalahan. Silakan coba lagi.');
-      }
+      setError(getFriendlyErrorMessage(err, 'Terjadi kesalahan. Silakan coba lagi.'));
     } finally {
       setSubmitting(false);
     }

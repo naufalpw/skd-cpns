@@ -1,5 +1,3 @@
-import { parse as parseCsv } from 'csv-parse/sync';
-import ExcelJS from 'exceljs';
 import {
   CANONICAL_LABELS,
   CATEGORIES,
@@ -120,6 +118,7 @@ export async function parseImportFile(
     lower.endsWith('.xlsx') ||
     mimeType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   ) {
+    const { default: ExcelJS } = await import('exceljs');
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
     const sheet = workbook.worksheets[0];
@@ -156,6 +155,7 @@ export async function parseImportFile(
 
   if (lower.endsWith('.csv') || mimeType === 'text/csv' || mimeType === 'text/plain') {
     try {
+      const { parse: parseCsv } = await import('csv-parse/sync');
       const records = parseCsv(buffer, {
         columns: (header: string[]) => header.map((h) => h.trim().toLowerCase()),
         skip_empty_lines: true,

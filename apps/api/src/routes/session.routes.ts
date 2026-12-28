@@ -102,7 +102,8 @@ export function registerSessionRoutes(
   app.get(
     '/api/v1/me/sessions',
     { preHandler: [requireAuthenticatedUser] },
-    async (request) => {
+    async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
       const query = paginationQuerySchema.parse(request.query);
       return deps.analyticsService.getUserSessions(
         request.actor.user!.id,
@@ -115,7 +116,8 @@ export function registerSessionRoutes(
   app.get(
     '/api/v1/me/analytics',
     { preHandler: [requireAuthenticatedUser] },
-    async (request) => {
+    async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
       return deps.analyticsService.getUserAnalytics(request.actor.user!.id);
     },
   );

@@ -16,6 +16,7 @@ import {
 import { apiFetch } from '../api/client';
 import type { UserAnalyticsResponse, UserHistoryResponse } from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
+import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 
 type TrendMetric = 'scoreTotal' | 'scoreTwk' | 'scoreTiu' | 'scoreTkp';
@@ -26,7 +27,13 @@ export function HistoryPage() {
   const [metric, setMetric] = useState<TrendMetric>('scoreTotal');
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
-  const { data: analytics, isLoading: loadingAnalytics } = useQuery({
+  const {
+    data: analytics,
+    isLoading: loadingAnalytics,
+    error: analyticsError,
+    refetch: refetchAnalytics,
+    isFetching: fetchingAnalytics,
+  } = useQuery({
     queryKey: ['me', 'analytics'],
     queryFn: () => apiFetch<UserAnalyticsResponse>('/api/v1/me/analytics'),
     enabled: Boolean(user),
@@ -36,6 +43,8 @@ export function HistoryPage() {
     data: history,
     isLoading: loadingHistory,
     isFetching: fetchingHistory,
+    error: historyError,
+    refetch: refetchHistory,
   } = useQuery({
     queryKey: ['me', 'sessions', page],
     queryFn: () => apiFetch<UserHistoryResponse>(`/api/v1/me/sessions?page=${page}&pageSize=10`),
@@ -142,6 +151,20 @@ export function HistoryPage() {
           </Link>
         </div>
       </div>
+
+      {/* Error Banners (only visible if analytics or history failed) */}
+      {(analyticsError || historyError) && (
+        <QueryErrorBanner
+          error={analyticsError ?? historyError}
+          title="Sebagian data riwayat gagal dimuat"
+          onRetry={() => {
+            if (analyticsError) void refetchAnalytics();
+            if (historyError) void refetchHistory();
+          }}
+          retrying={fetchingAnalytics || fetchingHistory}
+          className="mt-5"
+        />
+      )}
 
       {/* KPI Summary Cards */}
       <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-4">

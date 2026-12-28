@@ -66,13 +66,17 @@ export function registerAdminRoutes(
 ) {
   app.register(async (adminApp) => {
     adminApp.addHook('preHandler', requireAdminUser);
+    adminApp.addHook('onSend', async (_request, reply, payload) => {
+      reply.header('Cache-Control', 'no-store');
+      return payload;
+    });
 
-    // Dashboard overview
+    // Dashboard overview (always bypass public TTL cache for real-time admin stats)
     adminApp.get('/api/v1/admin/dashboard', async () => {
       const [summary, taxonomy, rules] = await Promise.all([
         deps.analyticsService.getAdminDashboardSummary(),
-        deps.ruleService.getTaxonomyWithCounts(),
-        deps.ruleService.getActiveRules(),
+        deps.ruleService.getTaxonomyWithCounts(undefined, { bypassCache: true }),
+        deps.ruleService.getActiveRules({ bypassCache: true }),
       ]);
       return {
         ...summary,

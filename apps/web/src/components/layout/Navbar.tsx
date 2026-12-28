@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { prefetchRoute } from '../../utils/lazyWithRetry';
 import { BrandLockup } from '../ui/BrandLogo';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../ui/MotionPrimitives';
 
@@ -66,6 +67,8 @@ export function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onFocus={() => prefetchRoute(item.to)}
                 className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
                   active
                     ? 'text-indigo-700'
@@ -86,6 +89,8 @@ export function Navbar() {
           {user?.role === 'admin' && (
             <Link
               to="/admin"
+              onMouseEnter={() => prefetchRoute('/admin')}
+              onFocus={() => prefetchRoute('/admin')}
               className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
                 isActive('/admin')
                   ? 'text-amber-800'

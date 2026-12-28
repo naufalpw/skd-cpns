@@ -10,6 +10,7 @@ import {
   Flag,
   Lock,
   MessageSquareWarning,
+  RefreshCw,
   X,
   XCircle,
   ZoomIn,
@@ -22,7 +23,7 @@ import {
   type Category,
   type ReportReason,
 } from '@skd/shared';
-import { ApiError, apiFetch, resolveMediaUrl } from '../api/client';
+import { ApiError, apiFetch, getFriendlyErrorMessage, resolveMediaUrl } from '../api/client';
 import type { ReviewItemDto, SessionReviewResponse } from '../api/types';
 import { CustomSelect } from '../components/ui/CustomSelect';
 import { ImageLightbox } from '../components/ui/ImageLightbox';
@@ -46,7 +47,7 @@ export function ReviewPage() {
   const [reportedItemIds, setReportedItemIds] = useState<Set<string>>(new Set());
   const [reportError, setReportError] = useState<string | null>(null);
 
-  const { data, isLoading, isFetching, error } = useQuery({
+  const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ['session-review', sessionId, filter, category],
     queryFn: () => {
       const params = new URLSearchParams();
@@ -82,7 +83,7 @@ export function ReviewPage() {
       setReportError(null);
     },
     onError: (err) => {
-      setReportError(err instanceof ApiError ? err.message : 'Gagal mengirim laporan.');
+      setReportError(getFriendlyErrorMessage(err, 'Gagal mengirim laporan.'));
     },
   });
 
@@ -129,9 +130,9 @@ export function ReviewPage() {
             {isLocked ? 'Pembahasan Masih Terkunci' : 'Gagal Memuat Pembahasan'}
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            {error instanceof ApiError ? error.message : 'Terjadi kesalahan sistem.'}
+            {getFriendlyErrorMessage(error, 'Terjadi kesalahan sistem.')}
           </p>
-          <div className="mt-6 flex justify-center gap-3">
+          <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3">
             {isLocked ? (
               <Link
                 to={`/exam/${sessionId}`}
@@ -140,12 +141,23 @@ export function ReviewPage() {
                 Kembali ke Ujian
               </Link>
             ) : (
-              <Link
-                to="/"
-                className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white"
-              >
-                Ke Beranda
-              </Link>
+              <>
+                <button
+                  type="button"
+                  disabled={isFetching}
+                  onClick={() => void refetch()}
+                  className="skd-tap inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-800 disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+                  {isFetching ? 'Memuat...' : 'Coba Lagi'}
+                </button>
+                <Link
+                  to="/"
+                  className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  Ke Beranda
+                </Link>
+              </>
             )}
           </div>
         </div>
@@ -275,7 +287,7 @@ export function ReviewPage() {
               <article
                 key={item.id}
                 id={`review-item-${item.questionOrder}`}
-                className={`min-w-0 scroll-mt-20 rounded-2xl border bg-white p-4 shadow-xs sm:p-6 ${articleBorder}`}
+                className={`skd-review-card min-w-0 scroll-mt-20 rounded-2xl border bg-white p-4 shadow-xs sm:p-6 ${articleBorder}`}
               >
                 {/* Header Row (2 clean rows on mobile, single row on sm+) */}
                 <div className="flex flex-col gap-2 border-b border-slate-100 pb-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
@@ -393,6 +405,8 @@ export function ReviewPage() {
                     <img
                       src={imgSrc}
                       alt={item.imageAlt ?? 'Gambar soal'}
+                      loading="lazy"
+                      decoding="async"
                       className="mx-auto max-h-60 w-auto rounded"
                     />
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700">

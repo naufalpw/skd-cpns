@@ -13,9 +13,10 @@ import {
   Square,
 } from 'lucide-react';
 import { CATEGORIES, type Category } from '@skd/shared';
-import { ApiError, apiFetch } from '../api/client';
+import { apiFetch, getFriendlyErrorMessage } from '../api/client';
 import type { TaxonomyResponse } from '../api/types';
 import { SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
+import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 
 export function DrillSetupPage() {
@@ -44,6 +45,8 @@ export function DrillSetupPage() {
     data: taxonomy,
     isLoading,
     isFetching,
+    error: taxonomyError,
+    refetch: refetchTaxonomy,
   } = useQuery({
     queryKey: ['taxonomy', selectedEdition],
     queryFn: () =>
@@ -107,7 +110,7 @@ export function DrillSetupPage() {
       navigate(`/exam/${res.sessionId}`);
     },
     onError: (err) => {
-      setError(err instanceof ApiError ? err.message : 'Gagal memulai sesi latihan.');
+      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi latihan.'));
     },
   });
 
@@ -320,6 +323,14 @@ export function DrillSetupPage() {
                 <SkeletonBlock key={i} className="h-16 w-full rounded-xl" />
               ))}
             </div>
+          ) : taxonomyError && !taxonomy ? (
+            <QueryErrorBanner
+              error={taxonomyError}
+              title="Gagal memuat daftar materi"
+              onRetry={() => void refetchTaxonomy()}
+              retrying={isFetching}
+              className="mt-3"
+            />
           ) : (
             <div
               className={`mt-3 grid gap-2 transition-opacity duration-150 sm:grid-cols-2 lg:grid-cols-3 ${

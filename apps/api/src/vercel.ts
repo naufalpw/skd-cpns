@@ -28,6 +28,24 @@ function getDispatcher(): Promise<RequestDispatcher> {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
-  const dispatch = await getDispatcher();
-  dispatch(req, res);
+  try {
+    const dispatch = await getDispatcher();
+    dispatch(req, res);
+  } catch (err) {
+    console.error('[vercel-handler] Failed to initialize API app:', err);
+    if (!res.headersSent) {
+      res.statusCode = 503;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Retry-After', '3');
+      res.end(
+        JSON.stringify({
+          error: {
+            code: 'SERVICE_UNAVAILABLE',
+            message: 'Layanan sedang memulai ulang atau sibuk. Silakan coba beberapa detik lagi.',
+          },
+        }),
+      );
+    }
+  }
 }

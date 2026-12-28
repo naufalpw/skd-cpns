@@ -17,14 +17,22 @@ import {
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
+import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
+import { prefetchRoute } from '../utils/lazyWithRetry';
 
 export function LandingPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
 
-  const { data: activeRules, isLoading: loadingRules } = useQuery({
+  const {
+    data: activeRules,
+    isLoading: loadingRules,
+    error: rulesError,
+    refetch: refetchRules,
+    isFetching: fetchingRules,
+  } = useQuery({
     queryKey: ['rules', 'active'],
     queryFn: () => apiFetch<ActiveRulesResponse>('/api/v1/rules/active'),
   });
@@ -63,6 +71,8 @@ export function LandingPage() {
             <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
               <button
                 type="button"
+                onMouseEnter={() => prefetchRoute('/briefing/mini_tryout')}
+                onFocus={() => prefetchRoute('/briefing/mini_tryout')}
                 onClick={() => navigate(`/briefing/mini_tryout${editionQuery}`)}
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-indigo-700/20 hover:bg-indigo-800 sm:w-auto"
               >
@@ -73,6 +83,8 @@ export function LandingPage() {
 
               <button
                 type="button"
+                onMouseEnter={() => prefetchRoute('/briefing/full_cat')}
+                onFocus={() => prefetchRoute('/briefing/full_cat')}
                 onClick={() =>
                   navigate(
                     user
@@ -92,6 +104,8 @@ export function LandingPage() {
                     ? `/drill${editionQuery}`
                     : `/auth?next=${encodeURIComponent(`/drill${editionQuery}`)}`
                 }
+                onMouseEnter={() => prefetchRoute('/drill')}
+                onFocus={() => prefetchRoute('/drill')}
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-5 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-200/70 sm:w-auto"
               >
                 <BookOpenCheck className="h-4 w-4 shrink-0 text-slate-600" />
@@ -140,6 +154,13 @@ export function LandingPage() {
                     <SkeletonBlock className="h-4 w-24" />
                   </div>
                 </div>
+              ) : rulesError && !activeRules ? (
+                <QueryErrorBanner
+                  error={rulesError}
+                  title="Gagal memuat aturan SKD"
+                  onRetry={() => void refetchRules()}
+                  retrying={fetchingRules}
+                />
               ) : (
                 <>
                   {editions.length > 0 && (
@@ -365,6 +386,8 @@ export function LandingPage() {
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row">
               <Link
                 to="/materi"
+                onMouseEnter={() => prefetchRoute('/materi')}
+                onFocus={() => prefetchRoute('/materi')}
                 className="skd-tap inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 sm:w-auto sm:py-2"
               >
                 <BookOpen className="h-3.5 w-3.5" />

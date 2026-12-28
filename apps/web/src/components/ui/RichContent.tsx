@@ -1,5 +1,6 @@
 import { Fragment, useMemo, type ReactNode } from 'react';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 interface RichContentProps {
   content: string;

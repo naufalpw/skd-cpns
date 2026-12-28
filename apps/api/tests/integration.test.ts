@@ -1184,4 +1184,79 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
       completedKeys: ['skb:kemenkum:uu12', 'skd:twk_integritas:9nilai'],
     });
   });
+
+  it('14. Enforces unified error handler (404/400/malformed JSON), cache headers, and 2-query active rules parity', async () => {
+    // 1. Unknown API route returns unified Indonesian 404 JSON + x-request-id
+    const notFoundRes = await app.inject({ method: 'GET', url: '/api/v1/tidak-ada' });
+    expect(notFoundRes.statusCode).toBe(404);
+    expect(notFoundRes.headers['x-request-id']).toBeTruthy();
+    expect(notFoundRes.json()).toMatchObject({
+      error: {
+        code: 'NOT_FOUND',
+        message: 'Endpoint tidak ditemukan.',
+      },
+    });
+
+    // 2. Invalid UUID param returns 400 VALIDATION_ERROR (never 500)
+    const badUuidRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/sessions/bukan-uuid-valid',
+    });
+    expect(badUuidRes.statusCode).toBe(400);
+    expect(badUuidRes.json().error.code).toBe('VALIDATION_ERROR');
+
+    // 3. Malformed JSON body returns structured Indonesian 400 VALIDATION_ERROR
+    const badJsonRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      headers: { 'content-type': 'application/json' },
+      payload: '{"email": "broken-json',
+    });
+    expect(badJsonRes.statusCode).toBe(400);
+    expect(badJsonRes.json().error.code).toBe('VALIDATION_ERROR');
+    expect(badJsonRes.json().error.message).toContain('Format JSON');
+
+    // 4. Public read endpoints emit Edge CDN Cache-Control + consolidated 2-query counts match taxonomy
+    const activeRulesRes = await app.inject({ method: 'GET', url: '/api/v1/rules/active' });
+    expect(activeRulesRes.statusCode).toBe(200);
+    expect(String(activeRulesRes.headers['cache-control'])).toContain('s-maxage=60');
+    expect(String(activeRulesRes.headers['vary'])).toContain('Origin');
+
+    const rulesBody = activeRulesRes.json() as {
+      editions: Array<{
+        editionCode: string;
+        availableQuestions: { TWK: number; TIU: number; TKP: number };
+        totalAvailableQuestions: number;
+      }>;
+    };
+
+    for (const ed of rulesBody.editions) {
+      const taxRes = await app.inject({
+        method: 'GET',
+        url: `/api/v1/taxonomy?edition=${encodeURIComponent(ed.editionCode)}`,
+      });
+      expect(taxRes.statusCode).toBe(200);
+      expect(String(taxRes.headers['cache-control'])).toContain('s-maxage=60');
+      const tax = taxRes.json() as {
+        categoryTotals: { TWK: number; TIU: number; TKP: number };
+        totalPublished: number;
+      };
+      expect(ed.availableQuestions).toEqual(tax.categoryTotals);
+      expect(ed.totalAvailableQuestions).toBe(tax.totalPublished);
+    }
+
+    // 5. Private endpoints enforce Cache-Control: no-store
+    const authMeRes = await app.inject({ method: 'GET', url: '/api/v1/auth/me' });
+    expect(authMeRes.statusCode).toBe(200);
+    expect(authMeRes.headers['cache-control']).toBe('no-store');
+
+    const adminCookie = await loginAs(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD);
+    const adminDashRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/admin/dashboard',
+      headers: { cookie: adminCookie },
+    });
+    expect(adminDashRes.statusCode).toBe(200);
+    expect(adminDashRes.headers['cache-control']).toBe('no-store');
+  });
 });

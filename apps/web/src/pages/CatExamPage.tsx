@@ -16,12 +16,13 @@ import {
   Lock,
   Maximize2,
   Minimize2,
+  RefreshCw,
   Send,
   X,
   ZoomIn,
 } from 'lucide-react';
 import { CANONICAL_LABELS } from '@skd/shared';
-import { ApiError, apiFetch, resolveMediaUrl } from '../api/client';
+import { ApiError, apiFetch, getFriendlyErrorMessage, resolveMediaUrl } from '../api/client';
 import type { CatSessionItemDto, CatSessionResponse } from '../api/types';
 import { BrandIcon } from '../components/ui/BrandLogo';
 import { ImageLightbox } from '../components/ui/ImageLightbox';
@@ -76,13 +77,36 @@ export function CatExamPage() {
 
   const answersRef = useRef(answers);
   answersRef.current = answers;
+  // Track per-question elapsed time in refs to avoid 1Hz React re-renders, localStorage churn, and API write storms.
+  const timeSpentRef = useRef<Record<string, number>>({});
+  const lastSyncedTimeRef = useRef<Record<string, number>>({});
+  const seqRef = useRef<Record<string, number>>({});
 
   const storageKey = sessionId ? `skd_exam_draft_${sessionId}` : '';
+
+  const persistDraftNow = useCallback(() => {
+    if (!storageKey) return;
+    try {
+      const snapshot: Record<string, LocalAnswerState> = {};
+      for (const [id, st] of Object.entries(answersRef.current)) {
+        snapshot[id] = {
+          ...st,
+          timeSpentSeconds: Math.max(st.timeSpentSeconds, timeSpentRef.current[id] ?? 0),
+          clientSeq: Math.max(st.clientSeq, seqRef.current[id] ?? 0),
+        };
+      }
+      localStorage.setItem(storageKey, JSON.stringify(snapshot));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [storageKey]);
 
   const {
     data: session,
     isLoading,
     error: loadError,
+    refetch: refetchSession,
+    isFetching: isRefetchingSession,
   } = useQuery({
     queryKey: ['exam-session', sessionId],
     queryFn: () => apiFetch<CatSessionResponse>(`/api/v1/sessions/${sessionId}`),
@@ -116,97 +140,151 @@ export function CatExamPage() {
     }
 
     const merged: Record<string, LocalAnswerState> = {};
+    const initTime: Record<string, number> = {};
+    const initSyncedTime: Record<string, number> = {};
+    const initSeq: Record<string, number> = {};
+
     for (const item of session.items) {
       const local = savedDraft[item.id];
+      const bestTime = Math.max(item.timeSpentSeconds, local?.timeSpentSeconds ?? 0);
+      initTime[item.id] = bestTime;
+      initSyncedTime[item.id] = item.timeSpentSeconds;
+
       if (local && local.clientSeq > item.clientSeq) {
         merged[item.id] = {
           selectedOptionId: local.selectedOptionId,
           isDoubtful: local.isDoubtful,
-          timeSpentSeconds: local.timeSpentSeconds,
+          timeSpentSeconds: bestTime,
           clientSeq: local.clientSeq,
           dirty: true,
         };
+        initSeq[item.id] = local.clientSeq;
       } else {
         merged[item.id] = {
           selectedOptionId: item.selectedOptionId,
           isDoubtful: item.isDoubtful,
-          timeSpentSeconds: Math.max(item.timeSpentSeconds, local?.timeSpentSeconds ?? 0),
+          timeSpentSeconds: bestTime,
           clientSeq: item.clientSeq,
           dirty: false,
         };
+        initSeq[item.id] = item.clientSeq;
       }
     }
 
+    timeSpentRef.current = initTime;
+    lastSyncedTimeRef.current = initSyncedTime;
+    seqRef.current = initSeq;
     setAnswers(merged);
     setInitialized(true);
   }, [session, initialized, storageKey]);
 
-  // Persist to localStorage whenever answers change
+  // Persist draft when user answers/flags change or switches question (NOT on every 1s tick)
   useEffect(() => {
-    if (!initialized || !storageKey) return;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(answers));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [answers, initialized, storageKey]);
+    if (!initialized) return;
+    persistDraftNow();
+  }, [answers, currentIndex, initialized, persistDraftNow]);
 
-  // Flush dirty answers to server (idempotent batch sync)
-  const flushSync = useCallback(async () => {
-    if (!sessionId || !session || session.status !== 'in_progress') return;
-    const currentMap = answersRef.current;
-    const dirtyEntries = Object.entries(currentMap).filter(([, val]) => val.dirty);
-    if (dirtyEntries.length === 0) return;
+  // Flush dirty answers and accumulated reading time to server (idempotent batch sync)
+  const flushSync = useCallback(
+    async (opts?: { forceTimeFlush?: boolean; keepalive?: boolean }) => {
+      if (!sessionId || !session || session.status !== 'in_progress') return;
+      const currentMap = answersRef.current;
+      const payloadItems: Array<{
+        itemId: string;
+        selectedOptionId: string | null;
+        isDoubtful: boolean;
+        timeSpentSeconds: number;
+        clientSeq: number;
+      }> = [];
 
-    if (!navigator.onLine) {
-      setSyncStatus('offline');
-      return;
-    }
+      for (const [itemId, val] of Object.entries(currentMap)) {
+        const latestTime = Math.max(val.timeSpentSeconds, timeSpentRef.current[itemId] ?? 0);
+        const syncedTime = lastSyncedTimeRef.current[itemId] ?? 0;
+        const timeDelta = latestTime - syncedTime;
+        const shouldSendTime = opts?.forceTimeFlush ? timeDelta > 0 : timeDelta >= 5;
 
-    setSyncStatus('syncing');
-    const payloadItems = dirtyEntries.map(([itemId, val]) => ({
-      itemId,
-      selectedOptionId: val.selectedOptionId,
-      isDoubtful: val.isDoubtful,
-      timeSpentSeconds: val.timeSpentSeconds,
-      clientSeq: val.clientSeq,
-    }));
+        if (!val.dirty && !shouldSendTime) continue;
 
-    try {
-      const res = await apiFetch<{ serverNow: string; syncedItemIds: string[] }>(
-        `/api/v1/sessions/${sessionId}/answers`,
-        {
-          method: 'PUT',
-          json: { items: payloadItems },
-        },
-      );
-
-      setClockOffsetMs(new Date(res.serverNow).getTime() - Date.now());
-      const syncedSeqById = new Map(payloadItems.map((p) => [p.itemId, p.clientSeq]));
-
-      setAnswers((prev) => {
-        const next = { ...prev };
-        for (const id of res.syncedItemIds) {
-          const entry = next[id];
-          const sentSeq = syncedSeqById.get(id);
-          if (entry && sentSeq !== undefined && entry.clientSeq <= sentSeq) {
-            next[id] = { ...entry, dirty: false };
-          }
+        let nextSeq = Math.max(val.clientSeq, seqRef.current[itemId] ?? 0);
+        if (!val.dirty && shouldSendTime) {
+          nextSeq += 1;
+          seqRef.current[itemId] = nextSeq;
         }
-        return next;
-      });
-      setSyncStatus('saved');
-    } catch (err) {
-      if (err instanceof ApiError && err.code === 'SESSION_EXPIRED') {
-        if (storageKey) localStorage.removeItem(storageKey);
-        navigate(`/exam/${sessionId}/result`, { replace: true });
+
+        payloadItems.push({
+          itemId,
+          selectedOptionId: val.selectedOptionId,
+          isDoubtful: val.isDoubtful,
+          timeSpentSeconds: latestTime,
+          clientSeq: nextSeq,
+        });
+      }
+
+      if (payloadItems.length === 0) return;
+
+      if (!navigator.onLine) {
+        setSyncStatus('offline');
         return;
       }
-      setSyncStatus('offline');
-    }
-  }, [sessionId, session, navigate, storageKey]);
 
-  // Debounced sync after edits (600ms)
+      if (!opts?.keepalive) setSyncStatus('syncing');
+
+      try {
+        const res = await apiFetch<{ serverNow: string; syncedItemIds: string[] }>(
+          `/api/v1/sessions/${sessionId}/answers`,
+          {
+            method: 'PUT',
+            json: { items: payloadItems },
+            keepalive: opts?.keepalive,
+          },
+        );
+
+        setClockOffsetMs(new Date(res.serverNow).getTime() - Date.now());
+        const sentById = new Map(payloadItems.map((p) => [p.itemId, p]));
+
+        for (const id of res.syncedItemIds) {
+          const sent = sentById.get(id);
+          if (sent) {
+            lastSyncedTimeRef.current[id] = Math.max(
+              lastSyncedTimeRef.current[id] ?? 0,
+              sent.timeSpentSeconds,
+            );
+          }
+        }
+
+        const dirtySyncedIds = res.syncedItemIds.filter((id) => currentMap[id]?.dirty);
+        if (dirtySyncedIds.length > 0) {
+          setAnswers((prev) => {
+            const next = { ...prev };
+            for (const id of dirtySyncedIds) {
+              const entry = next[id];
+              const sent = sentById.get(id);
+              if (entry && sent && entry.clientSeq <= sent.clientSeq) {
+                next[id] = {
+                  ...entry,
+                  timeSpentSeconds: Math.max(entry.timeSpentSeconds, sent.timeSpentSeconds),
+                  clientSeq: Math.max(entry.clientSeq, sent.clientSeq),
+                  dirty: false,
+                };
+              }
+            }
+            return next;
+          });
+        }
+        setSyncStatus('saved');
+      } catch (err) {
+        if (err instanceof ApiError && err.code === 'SESSION_EXPIRED') {
+          if (storageKey) localStorage.removeItem(storageKey);
+          navigate(`/exam/${sessionId}/result`, { replace: true });
+          return;
+        }
+        setSyncStatus('offline');
+      }
+    },
+    [sessionId, session, navigate, storageKey],
+  );
+
+  // Debounced sync after actual answer/doubtful edits (600ms)
   useEffect(() => {
     if (!initialized) return;
     const hasDirty = Object.values(answers).some((a) => a.dirty);
@@ -218,30 +296,52 @@ export function CatExamPage() {
     return () => window.clearTimeout(timer);
   }, [answers, initialized, flushSync]);
 
-  // Periodic sync every 15s + flush immediately when browser reconnects
+  // Periodic sync every 15s + local draft checkpoint every 10s + flush on reconnect/tab-hide
   useEffect(() => {
     if (!initialized) return;
-    const interval = window.setInterval(() => {
+    const syncInterval = window.setInterval(() => {
       void flushSync();
     }, 15_000);
+    const draftInterval = window.setInterval(() => {
+      persistDraftNow();
+    }, 10_000);
     const onOnline = () => {
-      void flushSync();
+      void flushSync({ forceTimeFlush: true });
     };
     const onOffline = () => setSyncStatus('offline');
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        persistDraftNow();
+        void flushSync({ forceTimeFlush: true, keepalive: true });
+      }
+    };
+    const onPageHide = () => {
+      persistDraftNow();
+      void flushSync({ forceTimeFlush: true, keepalive: true });
+    };
+
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', onPageHide);
     return () => {
-      window.clearInterval(interval);
+      window.clearInterval(syncInterval);
+      window.clearInterval(draftInterval);
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', onPageHide);
     };
-  }, [initialized, flushSync]);
+  }, [initialized, flushSync, persistDraftNow]);
 
   const submitMutation = useMutation({
     mutationFn: async () => {
       setSubmitError(null);
-      await flushSync();
-      return apiFetch(`/api/v1/sessions/${sessionId}/submit`, { method: 'POST' });
+      await flushSync({ forceTimeFlush: true });
+      return apiFetch(`/api/v1/sessions/${sessionId}/submit`, {
+        method: 'POST',
+        timeoutMs: 30_000,
+      });
     },
     onSuccess: () => {
       if (storageKey) localStorage.removeItem(storageKey);
@@ -251,15 +351,14 @@ export function CatExamPage() {
       navigate(`/exam/${sessionId}/result`, { replace: true });
     },
     onError: (err) => {
-      if (err instanceof ApiError) {
-        setSubmitError(err.message);
-      } else {
-        setSubmitError('Gagal mengumpulkan ujian. Silakan coba lagi.');
-      }
+      setSubmitError(getFriendlyErrorMessage(err, 'Gagal mengumpulkan ujian. Silakan coba lagi.'));
     },
   });
 
-  // Server-synced countdown clock + per-question active time tracking
+  const submitMutateRef = useRef(submitMutation.mutate);
+  submitMutateRef.current = submitMutation.mutate;
+
+  // Server-synced countdown clock + lightweight ref-based active time tracking
   const currentItem: CatSessionItemDto | undefined = session?.items[currentIndex];
   const currentItemId = currentItem?.id;
 
@@ -282,32 +381,20 @@ export function CatExamPage() {
         setWarningToast('Sisa waktu 5 menit. Periksa soal kosong.');
       }
 
-      // Increment timeSpentSeconds for current active question
+      // Increment active reading seconds in ref (0 unnecessary re-renders / 0 API write spam)
       if (currentItemId && rem > 0) {
-        setAnswers((prev) => {
-          const cur = prev[currentItemId];
-          if (!cur) return prev;
-          return {
-            ...prev,
-            [currentItemId]: {
-              ...cur,
-              timeSpentSeconds: cur.timeSpentSeconds + 1,
-              clientSeq: cur.clientSeq + 1,
-              dirty: true,
-            },
-          };
-        });
+        timeSpentRef.current[currentItemId] = (timeSpentRef.current[currentItemId] ?? 0) + 1;
       }
 
       if (rem === 0 && !autoSubmittedRef.current) {
         autoSubmittedRef.current = true;
-        submitMutation.mutate();
+        submitMutateRef.current();
       }
     };
 
     const interval = window.setInterval(tick, 1000);
     return () => window.clearInterval(interval);
-  }, [session, initialized, clockOffsetMs, currentItemId, submitMutation]);
+  }, [session, initialized, clockOffsetMs, currentItemId]);
 
   // Auto-dismiss warning toast after 8s
   useEffect(() => {
@@ -339,12 +426,15 @@ export function CatExamPage() {
     setAnswers((prev) => {
       const cur = prev[itemId];
       if (!cur) return prev;
+      const nextSeq = Math.max(cur.clientSeq, seqRef.current[itemId] ?? 0) + 1;
+      seqRef.current[itemId] = nextSeq;
       return {
         ...prev,
         [itemId]: {
           ...cur,
           selectedOptionId: optionId,
-          clientSeq: cur.clientSeq + 1,
+          timeSpentSeconds: Math.max(cur.timeSpentSeconds, timeSpentRef.current[itemId] ?? 0),
+          clientSeq: nextSeq,
           dirty: true,
         },
       };
@@ -355,12 +445,15 @@ export function CatExamPage() {
     setAnswers((prev) => {
       const cur = prev[itemId];
       if (!cur) return prev;
+      const nextSeq = Math.max(cur.clientSeq, seqRef.current[itemId] ?? 0) + 1;
+      seqRef.current[itemId] = nextSeq;
       return {
         ...prev,
         [itemId]: {
           ...cur,
           isDoubtful: !cur.isDoubtful,
-          clientSeq: cur.clientSeq + 1,
+          timeSpentSeconds: Math.max(cur.timeSpentSeconds, timeSpentRef.current[itemId] ?? 0),
+          clientSeq: nextSeq,
           dirty: true,
         },
       };
@@ -443,17 +536,26 @@ export function CatExamPage() {
             <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
             <h1 className="mt-4 text-lg font-bold text-slate-900">Sesi Tidak Dapat Dimuat</h1>
             <p className="mt-2 text-sm text-slate-600">
-              {loadError instanceof ApiError
-                ? loadError.message
-                : 'Terjadi kesalahan memuat sesi ujian.'}
+              {getFriendlyErrorMessage(loadError, 'Terjadi kesalahan memuat sesi ujian.')}
             </p>
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="mt-6 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white"
-            >
-              Kembali ke Beranda
-            </button>
+            <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+              <button
+                type="button"
+                disabled={isRefetchingSession}
+                onClick={() => void refetchSession()}
+                className="skd-tap inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-800 disabled:opacity-60"
+              >
+                <RefreshCw className={`h-4 w-4 ${isRefetchingSession ? 'animate-spin' : ''}`} />
+                {isRefetchingSession ? 'Memuat...' : 'Coba Lagi'}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="skd-tap rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+              >
+                Kembali ke Beranda
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -769,6 +871,7 @@ export function CatExamPage() {
                   <img
                     src={resolvedImg}
                     alt={currentItem.imageAlt ?? 'Ilustrasi soal figural'}
+                    decoding="async"
                     className="mx-auto max-h-72 w-auto rounded-lg"
                   />
                   <div className="mt-2 flex items-center justify-center gap-1.5 text-xs font-semibold text-indigo-700">
@@ -836,6 +939,7 @@ export function CatExamPage() {
                           <img
                             src={optImg}
                             alt={`Pilihan ${opt.displayLabel}`}
+                            decoding="async"
                             className="h-20 w-20 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28"
                           />
                         </div>

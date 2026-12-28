@@ -10,12 +10,13 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Clock,
+  RefreshCw,
   RotateCcw,
   Timer,
   XCircle,
 } from 'lucide-react';
 import { CATEGORY_LABELS, CATEGORIES, parseOptionRationale, type Category } from '@skd/shared';
-import { ApiError, apiFetch, resolveMediaUrl } from '../api/client';
+import { apiFetch, getFriendlyErrorMessage, resolveMediaUrl } from '../api/client';
 import type { SessionResultResponse, SessionReviewResponse } from '../api/types';
 import { DUR_FAST, EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { RichContent } from '../components/ui/RichContent';
@@ -27,7 +28,7 @@ export function ResultPage() {
   const [selectedOrder, setSelectedOrder] = useState<number>(1);
   const [previewCategoryFilter, setPreviewCategoryFilter] = useState<'ALL' | Category>('ALL');
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['session-result', sessionId],
     queryFn: () => apiFetch<SessionResultResponse>(`/api/v1/sessions/${sessionId}/result`),
     enabled: Boolean(sessionId),
@@ -72,18 +73,29 @@ export function ResultPage() {
   if (error || !data) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <div className="rounded-2xl border border-rose-200 bg-white p-8">
+        <div className="rounded-2xl border border-rose-200 bg-white p-8 shadow-sm">
           <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
           <h1 className="mt-3 text-lg font-bold text-slate-900">Hasil Belum Tersedia</h1>
           <p className="mt-1 text-sm text-slate-600">
-            {error instanceof ApiError ? error.message : 'Gagal memuat hasil ujian.'}
+            {getFriendlyErrorMessage(error, 'Gagal memuat hasil ujian.')}
           </p>
-          <Link
-            to="/"
-            className="mt-5 inline-block rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white"
-          >
-            Kembali ke Beranda
-          </Link>
+          <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
+            <button
+              type="button"
+              disabled={isFetching}
+              onClick={() => void refetch()}
+              className="skd-tap inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-800 disabled:opacity-60"
+            >
+              <RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
+              {isFetching ? 'Memuat...' : 'Coba Lagi'}
+            </button>
+            <Link
+              to="/"
+              className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+            >
+              Kembali ke Beranda
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -461,6 +473,8 @@ export function ResultPage() {
                           <img
                             src={bestImg}
                             alt={`Jawaban ${bestOpt.displayLabel}`}
+                            loading="lazy"
+                            decoding="async"
                             className="h-14 w-14 shrink-0 rounded-lg border border-emerald-200 bg-white p-1 object-contain"
                           />
                         )}
@@ -515,6 +529,8 @@ export function ResultPage() {
                           <img
                             src={userImg}
                             alt={`Pilihan ${userOpt.displayLabel}`}
+                            loading="lazy"
+                            decoding="async"
                             className={`h-14 w-14 shrink-0 rounded-lg border bg-white p-1 object-contain ${
                               isTkpPartial ? 'border-amber-200' : 'border-rose-200'
                             }`}

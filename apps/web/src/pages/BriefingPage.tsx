@@ -15,9 +15,10 @@ import {
   Wifi,
 } from 'lucide-react';
 import { CATEGORY_LABELS, type Category } from '@skd/shared';
-import { ApiError, apiFetch } from '../api/client';
+import { apiFetch, getFriendlyErrorMessage } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
+import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 
 export function BriefingPage() {
@@ -30,7 +31,13 @@ export function BriefingPage() {
   const [wantFullscreen, setWantFullscreen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({
+  const {
+    data,
+    isLoading,
+    error: rulesError,
+    refetch: refetchRules,
+    isFetching: fetchingRules,
+  } = useQuery({
     queryKey: ['rules', 'active'],
     queryFn: () => apiFetch<ActiveRulesResponse>('/api/v1/rules/active'),
   });
@@ -73,11 +80,7 @@ export function BriefingPage() {
       navigate(`/exam/${res.sessionId}`);
     },
     onError: (err) => {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError('Gagal memulai sesi ujian.');
-      }
+      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi ujian.'));
     },
   });
 
@@ -216,6 +219,16 @@ export function BriefingPage() {
               <SkeletonBlock className="h-16 w-full rounded-xl" />
             </div>
           </div>
+        )}
+
+        {rulesError && !data && (
+          <QueryErrorBanner
+            error={rulesError}
+            title="Gagal memuat aturan ujian"
+            onRetry={() => void refetchRules()}
+            retrying={fetchingRules}
+            className="mt-6"
+          />
         )}
 
         {/* Multi-Year CPNS Edition Switcher */}

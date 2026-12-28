@@ -15,7 +15,8 @@ export function registerMetaRoutes(
 ) {
   const getNow = deps.clock ?? (() => new Date());
 
-  app.get('/api/v1/health', async () => {
+  app.get('/api/v1/health', async (_request, reply) => {
+    reply.header('Cache-Control', 'no-store');
     await deps.db.execute(sql`SELECT 1`);
     return {
       status: 'ok',
@@ -23,13 +24,17 @@ export function registerMetaRoutes(
     };
   });
 
-  app.get('/api/v1/taxonomy', async (request) => {
+  app.get('/api/v1/taxonomy', async (request, reply) => {
+    reply.header('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+    reply.header('Vary', 'Origin');
     const query = request.query as { edition?: string };
     const edition = typeof query?.edition === 'string' && query.edition.trim() ? query.edition.trim() : undefined;
     return deps.ruleService.getTaxonomyWithCounts(edition);
   });
 
-  app.get('/api/v1/rules/active', async () => {
+  app.get('/api/v1/rules/active', async (_request, reply) => {
+    reply.header('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+    reply.header('Vary', 'Origin');
     return deps.ruleService.getActiveRules();
   });
 

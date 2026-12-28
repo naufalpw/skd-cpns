@@ -536,38 +536,62 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
         session.ruleSnapshot,
       );
 
-      // Persist per-item awardedScore
-      for (const sc of computed.itemScores) {
-        await tx
-          .update(examSessionItems)
-          .set({ awardedScore: sc.awardedScore, updatedAt: now })
-          .where(eq(examSessionItems.id, sc.id));
+      // Batch persist per-item awardedScore in a single SQL statement (replaces up to 110 round-trips)
+      if (computed.itemScores.length > 0) {
+        const valueTuples = computed.itemScores.map(
+          (sc) => sql`(${sc.id}::uuid, ${sc.awardedScore}::smallint)`,
+        );
+        await tx.execute(sql`
+          UPDATE exam_session_items AS esi
+          SET awarded_score = v.awarded_score,
+              updated_at = ${now}
+          FROM (VALUES ${sql.join(valueTuples, sql`, `)}) AS v(id, awarded_score)
+          WHERE esi.id = v.id
+        `);
       }
 
-      // Update user_question_history for authenticated users
-      if (session.userId) {
+      // Batch upsert user_question_history in a single SQL statement (deduplicated per questionGroupId)
+      if (session.userId && items.length > 0) {
         const awardedById = new Map(computed.itemScores.map((s) => [s.id, s.awardedScore]));
+        const historyByGroup = new Map<
+          string,
+          {
+            userId: string;
+            questionGroupId: string;
+            subTopicId: string;
+            timesSeen: number;
+            lastScore: number;
+            isWeak: boolean;
+            lastSeenAt: Date;
+          }
+        >();
+
         for (const it of items) {
           const score = awardedById.get(it.id) ?? 0;
           const isWeak = isWeakItemScore(it.category, score);
+          historyByGroup.set(it.questionGroupId, {
+            userId: session.userId,
+            questionGroupId: it.questionGroupId,
+            subTopicId: it.subTopicId,
+            timesSeen: 1,
+            lastScore: score,
+            isWeak,
+            lastSeenAt: now,
+          });
+        }
+
+        const historyRows = [...historyByGroup.values()];
+        if (historyRows.length > 0) {
           await tx
             .insert(userQuestionHistory)
-            .values({
-              userId: session.userId,
-              questionGroupId: it.questionGroupId,
-              subTopicId: it.subTopicId,
-              timesSeen: 1,
-              lastScore: score,
-              isWeak,
-              lastSeenAt: now,
-            })
+            .values(historyRows)
             .onConflictDoUpdate({
               target: [userQuestionHistory.userId, userQuestionHistory.questionGroupId],
               set: {
                 timesSeen: sql`${userQuestionHistory.timesSeen} + 1`,
-                lastScore: score,
-                isWeak,
-                lastSeenAt: now,
+                lastScore: sql`excluded.last_score`,
+                isWeak: sql`excluded.is_weak`,
+                lastSeenAt: sql`excluded.last_seen_at`,
               },
             });
         }
@@ -809,6 +833,17 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
           upd.timeSpentSeconds !== undefined
             ? Math.max(current.timeSpentSeconds, upd.timeSpentSeconds)
             : current.timeSpentSeconds;
+
+        // Skip redundant DB writes when payload matches already-persisted state
+        if (
+          nextSelectedOptionId === current.selectedOptionId &&
+          nextDoubtful === current.isDoubtful &&
+          nextTimeSpent === current.timeSpentSeconds &&
+          upd.clientSeq === current.clientSeq
+        ) {
+          syncedItemIds.push(current.id);
+          continue;
+        }
 
         await tx
           .update(examSessionItems)

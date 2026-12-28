@@ -43,7 +43,18 @@ export interface QuestionUpsertPayload {
   }>;
 }
 
-export function createQuestionService(db: AppDatabase, storage: StorageProvider) {
+export interface QuestionServiceOptions {
+  onCatalogMutated?: () => void;
+}
+
+export function createQuestionService(
+  db: AppDatabase,
+  storage: StorageProvider,
+  opts: QuestionServiceOptions = {},
+) {
+  const notifyCatalogMutated = () => {
+    opts.onCatalogMutated?.();
+  };
   async function assertSubTopicMatchesCategory(subTopicId: string, category: Category) {
     const [st] = await db
       .select()
@@ -265,6 +276,7 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
       return q.id;
     });
 
+    notifyCatalogMutated();
     return getQuestionDetail(createdId);
   }
 
@@ -362,6 +374,7 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
         return created.id;
       });
 
+      notifyCatalogMutated();
       const detail = await getQuestionDetail(newId);
       return {
         revisionCreated: true,
@@ -403,6 +416,7 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
       );
     });
 
+    notifyCatalogMutated();
     const detail = await getQuestionDetail(existing.id);
     return {
       revisionCreated: false,
@@ -430,6 +444,7 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
       })
       .where(eq(questions.id, questionId));
 
+    notifyCatalogMutated();
     return getQuestionDetail(questionId);
   }
 
@@ -456,6 +471,7 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
       })
       .where(eq(questions.id, questionId));
 
+    notifyCatalogMutated();
     return { id: questionId, status: 'archived', deletedAt: now.toISOString() };
   }
 
@@ -558,6 +574,10 @@ export function createQuestionService(db: AppDatabase, storage: StorageProvider)
       }
       return ids;
     });
+
+    if (importedIds.length > 0) {
+      notifyCatalogMutated();
+    }
 
     return {
       dryRun: false,

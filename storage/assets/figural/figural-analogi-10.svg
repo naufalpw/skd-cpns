@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 374" width="660" height="374" role="img" aria-label="Analogi gambar rotasi separuh lingkaran biru dan panah 90 derajat searah jarum jam serta penambahan 1 titik hitam">
+  <rect width="660" height="374" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Analogi Gambar — Pilih gambar (A–E) yang tepat untuk Gambar 4 (?)</text>
+
+  <g transform="translate(28, 50)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(53, 36) rotate(90)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="46.5" cy="71" r="4.3" fill="#0f172a"/>
+      <circle cx="59.5" cy="71" r="4.3" fill="#0f172a"/>
+    <text x="53" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Gambar 1</text>
+  </g>
+  <g transform="translate(178, 50)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(70, 53) rotate(180)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="35" cy="40" r="4.3" fill="#0f172a"/>
+      <circle cx="35" cy="53" r="4.3" fill="#0f172a"/>
+      <circle cx="35" cy="66" r="4.3" fill="#0f172a"/>
+    <text x="53" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Gambar 2</text>
+  </g>
+  <g transform="translate(376, 50)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="89" y1="53" x2="17" y2="53" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(53, 70) rotate(270)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="53" cy="35" r="4.3" fill="#0f172a"/>
+    <text x="53" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Gambar 3</text>
+  </g>
+  <!-- Arrow 1 -> 2 -->
+  <path d="M144 103 H168 M161 96 L168 103 L161 110" fill="none" stroke="#475569" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Analogy colon :: -->
+  <circle cx="322" cy="94" r="3.8" fill="#475569"/><circle cx="322" cy="112" r="3.8" fill="#475569"/>
+  <circle cx="338" cy="94" r="3.8" fill="#475569"/><circle cx="338" cy="112" r="3.8" fill="#475569"/>
+  <!-- Arrow 3 -> 4 -->
+  <path d="M492 103 H516 M509 96 L516 103 L509 110" fill="none" stroke="#475569" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Question box 4 -->
+  <g transform="translate(526, 50)">
+    <rect width="106" height="106" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="53" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800" fill="#2563eb">?</text>
+    <text x="53" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">Gambar 4</text>
+  </g>
+
+  <line x1="28" y1="194" x2="632" y2="194" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="216" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">PILIHAN GAMBAR (A – E)</text>
+
+  <g transform="translate(28, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="53" y1="89" x2="53" y2="17" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(36, 53) rotate(0)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="71" cy="53" r="4.3" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">A</text>
+  </g>
+  <g transform="translate(152, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(70, 53) rotate(180)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="35" cy="46.5" r="4.3" fill="#0f172a"/>
+      <circle cx="35" cy="59.5" r="4.3" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">B</text>
+  </g>
+  <g transform="translate(276, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="53" y1="89" x2="53" y2="17" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(36, 53) rotate(180)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="71" cy="46.5" r="4.3" fill="#0f172a"/>
+      <circle cx="71" cy="59.5" r="4.3" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">C</text>
+  </g>
+  <g transform="translate(400, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(53, 36) rotate(90)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="46.5" cy="71" r="4.3" fill="#0f172a"/>
+      <circle cx="59.5" cy="71" r="4.3" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">D</text>
+  </g>
+  <g transform="translate(524, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="53" y1="89" x2="53" y2="17" stroke="#0f172a" stroke-width="2"/>
+      <g transform="translate(36, 53) rotate(0)">
+        <line x1="0" y1="8" x2="0" y2="-4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="0,-10 -5.5,-2 5.5,-2" fill="#ffffff"/>
+      </g>
+      <circle cx="71" cy="46.5" r="4.3" fill="#0f172a"/>
+      <circle cx="71" cy="59.5" r="4.3" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">E</text>
+  </g>
+</svg>

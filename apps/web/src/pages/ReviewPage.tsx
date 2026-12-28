@@ -4,6 +4,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import {
   AlertCircle,
   ArrowLeft,
+  BookOpen,
   BookOpenCheck,
   CheckCircle2,
   Flag,
@@ -542,11 +543,20 @@ export function ReviewPage() {
                       <BookOpenCheck className="h-4 w-4 text-indigo-700" />
                       Pembahasan • Jawaban {item.bestDisplayLabel ?? '-'}
                     </div>
-                    <span
-                      className={`rounded-md px-2.5 py-0.5 text-[11px] font-bold ${summaryBadgeClass}`}
-                    >
-                      Pilihanmu: {item.selectedDisplayLabel ?? 'Kosong'}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`rounded-md px-2.5 py-0.5 text-[11px] font-bold ${summaryBadgeClass}`}
+                      >
+                        Pilihanmu: {item.selectedDisplayLabel ?? 'Kosong'}
+                      </span>
+                      <Link
+                        to={`/materi?topic=${encodeURIComponent(item.subTopicCode)}`}
+                        className="skd-tap inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-white px-2 py-0.5 text-[11px] font-bold text-indigo-700 hover:bg-indigo-50"
+                      >
+                        <BookOpen className="h-3 w-3 shrink-0" />
+                        Materi
+                      </Link>
+                    </div>
                   </div>
                   <div className="mt-2.5 text-sm text-slate-800">
                     <RichContent content={item.explanation} />

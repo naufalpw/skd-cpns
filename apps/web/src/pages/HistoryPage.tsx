@@ -398,13 +398,22 @@ export function HistoryPage() {
                     />
                   </div>
 
-                  <Link
-                    to={`/drill?subTopicId=${encodeURIComponent(st.subTopicId)}`}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-indigo-800"
-                  >
-                    Latih Ulang
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link
+                      to={`/drill?subTopicId=${encodeURIComponent(st.subTopicId)}`}
+                      className="skd-tap inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-800"
+                    >
+                      Latih Ulang
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to={`/materi?topic=${encodeURIComponent(st.subTopicCode)}`}
+                      className="skd-tap inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-50"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      Pelajari Materi
+                    </Link>
+                  </div>
                 </div>
               ))
             )}

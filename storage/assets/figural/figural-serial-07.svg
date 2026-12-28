@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 374" width="660" height="374" role="img" aria-label="Serial gambar perpindahan kotak biru dua langkah searah jarum jam dan lingkaran oranye satu langkah berlawanan jarum jam pada tepi kisi 3x3">
+  <rect width="660" height="374" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Serial Gambar — Pilih gambar (A–E) yang tepat untuk melengkapi Pola 5 (?)</text>
+
+  <g transform="translate(24, 50)">
+    <rect width="104" height="104" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <g transform="scale(0.98113)">
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="53" cy="79" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+    <text x="52" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Pola 1</text>
+  </g>
+  <g transform="translate(151, 50)">
+    <rect width="104" height="104" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <g transform="scale(0.98113)">
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="69" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="79" cy="79" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+    <text x="52" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Pola 2</text>
+  </g>
+  <g transform="translate(278, 50)">
+    <rect width="104" height="104" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <g transform="scale(0.98113)">
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="69" y="69" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="79" cy="53" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+    <text x="52" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Pola 3</text>
+  </g>
+  <g transform="translate(405, 50)">
+    <rect width="104" height="104" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <g transform="scale(0.98113)">
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="69" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="79" cy="27" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    </g>
+    <text x="52" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Pola 4</text>
+  </g>
+  <path d="M133.5 102 H145.5 M140.5 97 L145.5 102 L140.5 107" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M260.5 102 H272.5 M267.5 97 L272.5 102 L267.5 107" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M387.5 102 H399.5 M394.5 97 L399.5 102 L394.5 107" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M514.5 102 H526.5 M521.5 97 L526.5 102 L521.5 107" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(532, 50)">
+    <rect width="104" height="104" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="52" y="67" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#2563eb">?</text>
+    <text x="52" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">Pola 5</text>
+  </g>
+
+  <line x1="28" y1="194" x2="632" y2="194" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="216" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">PILIHAN GAMBAR (A – E)</text>
+
+  <g transform="translate(28, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="79" cy="53" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">A</text>
+  </g>
+  <g transform="translate(152, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="69" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="53" cy="27" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">B</text>
+  </g>
+  <g transform="translate(276, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="43" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="53" cy="27" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">C</text>
+  </g>
+  <g transform="translate(400, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="53" cy="27" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">D</text>
+  </g>
+  <g transform="translate(524, 230)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <rect x="14" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="14" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="40" width="26" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="40" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="14" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="40" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="66" y="66" width="26" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+      <rect x="17" y="17" width="20" height="20" rx="3" fill="#2563eb"/>
+      <circle cx="79" cy="27" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">E</text>
+  </g>
+</svg>

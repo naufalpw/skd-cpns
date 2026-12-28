@@ -12,6 +12,7 @@ import {
 import { REPO_ROOT } from '../src/config/env';
 import { loadRemadeSkdRecords } from '../src/db/seed-questions-remade';
 import { loadRemadeHotsRecords } from '../src/db/seed-questions-hots-remade';
+import { loadGapFill2026Questions } from '../src/db/seed-questions-gap-2026';
 import {
   parseImportFile,
   validateImportRows,
@@ -815,5 +816,69 @@ describe('10. Remade HOTS 2026 Bank Integrity & KepmenPANRB 674/2026 Filtering',
     }
 
     expect(numerikCount).toBe(14);
+  });
+});
+
+describe('11. Gap-Fill 2026 Bank & 15 Figural SVGs Integrity', () => {
+  const gapQuestions = loadGapFill2026Questions();
+
+  it('loads 60 original gap-fill questions with balanced answer keys, valid 15 SVG files, tables, and KaTeX', async () => {
+    expect(gapQuestions).toHaveLength(60);
+
+    const keyCounts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+    const subCounts: Record<string, number> = {};
+    const seenKeys = new Set<string>();
+    let svgChecked = 0;
+
+    for (const q of gapQuestions) {
+      expect(q.seedKey).toMatch(/^GF-/);
+      expect(seenKeys.has(q.seedKey)).toBe(false);
+      seenKeys.add(q.seedKey);
+
+      subCounts[q.subTopicCode] = (subCounts[q.subTopicCode] ?? 0) + 1;
+      expect(q.options).toHaveLength(5);
+
+      const weightCheck = validateOptionWeightsForCategory(
+        q.category,
+        q.options.map((o) => o.scoreWeight),
+      );
+      expect(weightCheck.valid, `Invalid weights in ${q.seedKey}`).toBe(true);
+
+      const best = q.options.find((o) => o.scoreWeight === 5);
+      expect(best).toBeTruthy();
+      keyCounts[best!.canonicalLabel]! += 1;
+
+      for (const opt of q.options) {
+        expect(opt.rationale && opt.rationale.trim().length >= 15).toBe(true);
+      }
+
+      if (q.subTopicCode === 'TIU_NUMERIK') {
+        expect(q.explanation).toContain('$');
+        expect(q.stem).toContain('|');
+      }
+
+      if (q.subTopicCode === 'TIU_FIGURAL') {
+        expect(q.shuffleOptions).toBe(false);
+        expect(q.imageUrl).toMatch(/^\/media\/assets\/figural\/figural-.*\.svg$/);
+        const rel = q.imageUrl!.replace(/^\/media\//, '');
+        const fullPath = path.resolve(REPO_ROOT, 'storage', rel);
+        const svgContent = await fs.readFile(fullPath, 'utf8');
+        expect(svgContent).toContain('<svg');
+        expect(svgContent).not.toMatch(/<script/i);
+        svgChecked++;
+      }
+    }
+
+    expect(svgChecked).toBe(15);
+    expect(keyCounts).toEqual({ A: 12, B: 12, C: 12, D: 12, E: 12 });
+    expect(subCounts).toEqual({
+      TIU_FIGURAL: 15,
+      TIU_VERBAL: 12,
+      TIU_NUMERIK: 15,
+      TWK_BAHASA_INDONESIA: 6,
+      TWK_INTEGRITAS: 4,
+      TWK_BELA_NEGARA: 4,
+      TWK_NASIONALISME: 4,
+    });
   });
 });

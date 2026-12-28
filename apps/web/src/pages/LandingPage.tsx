@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
+  BookOpen,
   BookOpenCheck,
   Calendar,
   CheckCircle2,
@@ -355,19 +356,28 @@ export function LandingPage() {
             <div className="flex min-w-0 items-start gap-3">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               <div className="min-w-0">
-                <div className="text-sm font-bold">Latihan per materi</div>
+                <div className="text-sm font-bold">Modul materi & latihan per materi</div>
                 <div className="mt-0.5 text-xs leading-relaxed text-slate-300">
-                  Pilih kategori, materi, dan jumlah soal sendiri.
+                  Pelajari ringkasan SKD (TWK, TIU, TKP), SKB khusus, lalu uji per sub-topik.
                 </div>
               </div>
             </div>
-            <Link
-              to={user ? '/drill' : '/auth?next=%2Fdrill'}
-              className="skd-tap inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-slate-900 hover:bg-indigo-50 sm:w-auto sm:py-2"
-            >
-              Buka Latihan
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row">
+              <Link
+                to="/materi"
+                className="skd-tap inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 sm:w-auto sm:py-2"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                Buka Materi
+              </Link>
+              <Link
+                to={user ? '/drill' : '/auth?next=%2Fdrill'}
+                className="skd-tap inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-slate-900 hover:bg-indigo-50 sm:w-auto sm:py-2"
+              >
+                Buka Latihan
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

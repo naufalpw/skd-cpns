@@ -217,6 +217,22 @@ export const updateReportSchema = z.object({
   adminNote: z.string().trim().max(1500).nullable().optional(),
 });
 
+// --- Study Progress Checklist ---
+const studyItemKeySchema = z
+  .string()
+  .trim()
+  .regex(/^[a-z0-9:_-]{3,120}$/i, 'Format kunci item belajar tidak valid');
+
+export const updateStudyProgressSchema = z.union([
+  z.object({
+    itemKey: studyItemKeySchema,
+    completed: z.boolean(),
+  }),
+  z.object({
+    completedKeys: z.array(studyItemKeySchema).max(250),
+  }),
+]);
+
 // --- Shared DTO Types ---
 export interface RuleSnapshot {
   ruleId: string | null;

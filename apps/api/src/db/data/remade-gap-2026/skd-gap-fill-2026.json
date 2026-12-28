@@ -1,0 +1,2752 @@
+[
+  {
+    "seedKey": "GF-FIG-01",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Amati pola perubahan bentuk bangun, pola isian (penuh, polos, arsir diagonal), serta perpindahan titik jingga di sudut kotak pada matriks 3×3 berikut. Pilih satu gambar (A–E) yang paling tepat melengkapi kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-05.svg",
+    "imageAlt": "Matriks 3x3 pola Latin square bentuk lingkaran persegi segitiga, isi penuh polos arsir diagonal, dan rotasi titik jingga di sudut dengan pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Terdapat tiga aturan konsisten yang bekerja bersamaan pada matriks 3×3:\n• **Bentuk bangun (Latin Square):** setiap baris memuat tepat satu Lingkaran, Persegi, dan Segitiga. Baris 3 sudah memiliki Segitiga dan Lingkaran, maka kotak (?) adalah **Persegi**.\n• **Pola isian (Latin Square):** setiap baris memuat tepat satu isian Penuh, Polos, dan Arsir Diagonal. Baris 3 sudah memiliki Polos dan Arsir Diagonal, maka kotak (?) berisian **Biru Penuh**.\n• **Titik jingga sudut:** berputar $90^\\circ$ searah jarum jam setiap bergeser satu kolom ke kanan. Pada Baris 3: Kanan-Bawah $\\rightarrow$ Kiri-Bawah $\\rightarrow$ **Kiri-Atas**.\nKombinasi yang tepat adalah **Persegi biru penuh dengan titik jingga di sudut kiri-atas**, yaitu **Gambar A**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (persegi biru penuh dengan titik jingga di sudut kiri-atas)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — memenuhi ketiga aturan sekaligus: bentuk persegi, isian biru penuh, dan titik jingga di sudut kiri-atas."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (persegi arsir diagonal dengan titik jingga di sudut kiri-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — isian arsir diagonal sudah muncul pada Baris 3 Kolom 2 (lingkaran arsir)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (persegi biru penuh dengan titik jingga di sudut kanan-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rotasi $90^\\circ$ searah jarum jam dari sudut kiri-bawah adalah sudut kiri-atas, bukan kanan-atas."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (lingkaran biru penuh dengan titik jingga di sudut kiri-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bentuk lingkaran sudah muncul pada Baris 3 Kolom 2 sehingga melanggar aturan Latin square."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (persegi putih polos dengan titik jingga di sudut kanan-bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — isian putih polos dan posisi titik kanan-bawah sudah dipakai pada Baris 3 Kolom 1."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-02",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Amati hubungan garis-garis biru dari Kolom 1 dan Kolom 2 terhadap hasil pada Kolom 3 di setiap baris matriks berikut. Gambar manakah (A–E) yang paling tepat untuk mengisi kotak (?)?",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-06.svg",
+    "imageAlt": "Matriks 3x3 superposisi garis dengan aturan XOR antara kolom 1 dan kolom 2 menghasilkan kolom 3 beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Aturan matriks mengikuti operasi **superposisi XOR** pada setiap baris (Kolom 3 $=$ Kolom 1 $\\oplus$ Kolom 2): garis yang muncul di **kedua** kotak pertama saling menghilangkan, sedangkan garis yang hanya muncul di **salah satu** kotak dipertahankan.\n• Cek Baris 1: garis atas dan mendatar tengah muncul di K1 dan K2 sehingga hilang; tersisa kiri, kanan, tegak tengah, dan diagonal utama.\n• Cek Baris 2: garis bawah dan tegak tengah hilang; tersisa atas, kanan, dan kedua diagonal.\n• Terapkan pada Baris 3:\n  – K1 memuat: sisi atas, sisi kiri, sisi bawah, diagonal miring kanan-atas ke kiri-bawah (`/`).\n  – K2 memuat: sisi kiri, sisi bawah, garis mendatar tengah, diagonal kiri-atas ke kanan-bawah (`\\`).\n  – Garis yang sama (**sisi kiri** dan **sisi bawah**) saling menghilangkan, sehingga tersisa **sisi atas, garis mendatar tengah, dan kedua diagonal menyilang (`X`)**, yaitu **Gambar B**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (sisi atas, kiri, bawah, mendatar tengah, dan kedua diagonal)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini adalah hasil penggabungan (OR) tanpa menghilangkan sisi kiri dan bawah yang beririsan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (sisi atas, garis mendatar tengah, dan kedua diagonal menyilang)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sisi kiri dan sisi bawah yang sama pada K1 dan K2 saling meniadakan (XOR), menyisakan atas, mendatar tengah, dan kedua diagonal."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (hanya sisi kiri dan sisi bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini justru irisan (AND) dari garis yang seharusnya dihilangkan pada operasi XOR."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (sisi atas, garis tegak tengah, dan kedua diagonal menyilang)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pada K2 garis tengah berbentuk mendatar, bukan tegak."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (sisi bawah, garis mendatar tengah, dan kedua diagonal menyilang)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sisi bawah sudah saling meniadakan karena ada di K1 dan K2, sedangkan sisi atas seharusnya tetap ada."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-03",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Perhatikan jumlah segitiga biru (bagian atas) dan lingkaran jingga (bagian bawah) di setiap baris matriks 3×3 berikut. Pilih satu gambar (A–E) yang tepat untuk kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-07.svg",
+    "imageAlt": "Matriks 3x3 aritmetika visual penjumlahan segitiga biru dan pengurangan lingkaran jingga beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Terdapat dua aturan aritmetika visual yang berlaku pada setiap baris dari kiri ke kanan:\n• **Segitiga biru (penjumlahan):** $\\text{Kolom } 3 = \\text{Kolom } 1 + \\text{Kolom } 2$. Baris 1: $1 + 2 = 3$; Baris 2: $2 + 3 = 5$; maka Baris 3: $1 + 3 = 4$ segitiga biru.\n• **Lingkaran jingga (pengurangan):** $\\text{Kolom } 3 = \\text{Kolom } 1 - \\text{Kolom } 2$. Baris 1: $5 - 1 = 4$; Baris 2: $4 - 2 = 2$; maka Baris 3: $5 - 2 = 3$ lingkaran jingga.\nJadi kotak (?) harus berisi **4 segitiga biru dan 3 lingkaran jingga**, yaitu **Gambar C**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (4 segitiga biru dan 2 lingkaran jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah segitiga biru benar $1 + 3 = 4$, tetapi lingkaran jingga seharusnya $5 - 2 = 3$, bukan $2$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (3 segitiga biru dan 3 lingkaran jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah segitiga biru seharusnya $1 + 3 = 4$, bukan $3$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (4 segitiga biru dan 3 lingkaran jingga)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — memenuhi penjumlahan segitiga biru ($1 + 3 = 4$) dan pengurangan lingkaran jingga ($5 - 2 = 3$)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (5 segitiga biru dan 3 lingkaran jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $5$ segitiga biru merupakan hasil Baris 2, bukan Baris 3 ($1 + 3 = 4$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (4 segitiga biru dan 4 lingkaran jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $4$ lingkaran jingga merupakan hasil Baris 1 ($5 - 1 = 4$), sedangkan Baris 3 adalah $5 - 2 = 3$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-04",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Cermati rotasi sektor biru di dalam lingkaran berjari-jari 8 dan perpindahan titik merah di luar lingkaran pada matriks 3×3 berikut. Pilihlah gambar (A–E) yang paling tepat untuk kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-08.svg",
+    "imageAlt": "Matriks 3x3 rotasi ganda sektor biru 45 derajat searah jarum jam dan titik merah 90 derajat berlawanan jarum jam beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Lacak dua pola rotasi yang konsisten baik secara horizontal (per baris) maupun vertikal (per kolom):\n• **Sektor biru:** berputar $45^\\circ$ searah jarum jam (CW) setiap pindah 1 kolom ke kanan (dan $90^\\circ$ CW tiap turun 1 baris). Pada Baris 3: pukul 06.00–07.30 $\\rightarrow$ 07.30–09.00 $\\rightarrow$ **09.00–10.30**.\n• **Titik merah luar:** berputar $90^\\circ$ berlawanan arah jarum jam (CCW) setiap pindah 1 kolom ke kanan (maupun 1 baris ke bawah). Pada Baris 3: Bawah (06.00) $\\rightarrow$ Kanan (03.00) $\\rightarrow$ **Atas (12.00)**.\nJadi jawaban yang tepat adalah sektor biru pada pukul **09.00–10.30** dengan titik merah di **Atas**, yaitu **Gambar D**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (sektor biru pukul 09.00–10.30 dengan titik merah di Bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sektor biru sudah tepat, tetapi titik merah bergerak searah jarum jam ke Bawah alih-alih $90^\\circ$ CCW ke Atas."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (sektor biru pukul 10.30–12.00 dengan titik merah di Atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sektor biru melompat $90^\\circ$ ke 10.30–12.00, padahal tiap kolom hanya bertambah $45^\\circ$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (sektor biru pukul 09.00–10.30 dengan titik merah di Kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — titik merah melompat $180^\\circ$ dari Kanan ke Kiri, seharusnya $90^\\circ$ CCW ke Atas."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (sektor biru pukul 09.00–10.30 dengan titik merah di Atas)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sektor biru maju $45^\\circ$ CW ke pukul 09.00–10.30 dan titik merah maju $90^\\circ$ CCW dari Kanan ke Atas."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (sektor biru pukul 07.30–09.00 dengan titik merah di Atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sektor biru masih tertahan di posisi Baris 3 Kolom 2 (07.30–09.00)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-05",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Amati kombinasi bentuk bingkai luar, jenis garis tepi per baris, serta simbol warna di pusat pada matriks 3×3 berikut. Pilihlah gambar (A–E) yang paling tepat untuk kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-09.svg",
+    "imageAlt": "Matriks 3x3 bentuk luar lingkaran persegi segienam, garis tepi tunggal putus-putus ganda, dan simbol pusat plus segitiga belah ketupat beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Uraikan tiga dimensi pola matriks secara terpisah:\n• **Bentuk bingkai luar (Latin Square):** setiap baris memuat Lingkaran, Persegi, dan Segienam. Baris 3 sudah memiliki Segienam dan Lingkaran, maka kotak (?) berbentuk **Persegi**.\n• **Jenis garis tepi (konsisten per baris):** Baris 1 = garis tunggal, Baris 2 = garis putus-putus, Baris 3 = **garis ganda (double)**.\n• **Simbol pusat (Latin Square):** setiap baris memuat tanda Plus jingga, Segitiga hijau, dan Belah Ketupat biru. Baris 3 sudah memiliki Segitiga dan Belah Ketupat, maka pusat kotak (?) adalah **tanda Plus jingga**.\nHasil akhirnya adalah **Persegi bergaris ganda dengan tanda Plus di tengah**, yaitu **Gambar E**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (persegi bergaris tunggal dengan tanda plus jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — garis tepi tunggal adalah pola Baris 1, sedangkan seluruh Baris 3 memakai garis ganda."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (lingkaran bergaris ganda dengan tanda plus jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bingkai lingkaran sudah muncul pada Baris 3 Kolom 2."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (persegi bergaris ganda dengan belah ketupat biru)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — simbol belah ketupat biru sudah muncul pada Baris 3 Kolom 2."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (persegi bergaris putus-putus dengan tanda plus jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — garis putus-putus adalah pola Baris 2, bukan Baris 3."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (persegi bergaris ganda dengan tanda plus jingga)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — memenuhi bentuk luar persegi, garis ganda Baris 3, dan simbol pusat tanda plus jingga."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-06",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Di dalam setiap kotak terdapat kisi 3×3 berisi satu kotak biru dan satu lingkaran jingga yang berpindah posisi secara teratur. Tentukan gambar (A–E) yang tepat untuk kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-10.svg",
+    "imageAlt": "Matriks 3x3 translasi kotak biru dan lingkaran jingga di dalam kisi 3x3 beserta pilihan gambar A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Lacak perpindahan kedua penanda secara independen di dalam kisi mini 3×3 (baris 1–3, kolom 1–3):\n• **Kotak biru:** bergeser 1 petak ke kanan setiap pindah kolom matriks ke kanan, dan 1 petak ke bawah setiap turun baris matriks. Pada Baris 3: petak $(3,1) \\rightarrow (3,2) \\rightarrow$ **$(3,3)$ (sudut kanan-bawah)**.\n• **Lingkaran jingga:** tetap pada satu kolom kisi per baris matriks (Baris 1 di kolom tengah, Baris 2 di kolom kanan, Baris 3 di kolom kiri) dan turun 1 petak ke bawah secara melingkar (wrap-around) setiap pindah kolom matriks ke kanan. Pada Baris 3 (kolom kiri): petak $(2,1) \\rightarrow (3,1) \\rightarrow$ **$(1,1)$ (sudut kiri-atas)**.\nMaka jawaban yang tepat adalah kotak biru di **kanan-bawah** dan lingkaran jingga di **kiri-atas**, yaitu **Gambar A**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (kotak biru di sudut kanan-bawah, lingkaran jingga di sudut kiri-atas)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — kotak biru mencapai petak $(3,3)$ dan lingkaran jingga melingkar dari $(3,1)$ ke petak $(1,1)$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (kotak biru di sudut kanan-bawah, lingkaran jingga di tengah-kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — posisi tengah-kiri $(2,1)$ sudah ditempati lingkaran jingga pada Baris 3 Kolom 1."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (kotak biru di sudut kanan-atas, lingkaran jingga di sudut kiri-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kotak biru seharusnya tetap di baris bawah $(3,3)$, bukan naik ke $(1,3)$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (kotak biru di sudut kanan-bawah, lingkaran jingga di sudut kanan-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — lingkaran jingga pada Baris 3 selalu bergerak di kolom kiri, bukan berpindah ke kolom kanan."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (kotak biru di sudut kiri-bawah, lingkaran jingga di sudut kiri-atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kotak biru kembali ke kiri-bawah $(3,1)$ alih-alih bergeser ke kanan-bawah $(3,3)$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-07",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Amati transformasi pencerminan dan perubahan warna isian pada ikon bendera serta lingkaran dari Kolom 1 ke Kolom 2 lalu ke Kolom 3 di setiap baris. Pilihlah gambar (A–E) yang tepat untuk kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-11.svg",
+    "imageAlt": "Matriks 3x3 transformasi pencerminan horizontal ke kolom 2 dan pencerminan vertikal disertai inversi warna ke kolom 3 beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Amati dua langkah transformasi baku pada setiap baris:\n• **Kolom 1 $\\rightarrow$ Kolom 2:** dicerminkan secara **horizontal (kiri $\\leftrightarrow$ kanan)** dengan warna isian tetap.\n• **Kolom 2 $\\rightarrow$ Kolom 3:** dicerminkan secara **vertikal (atas $\\leftrightarrow$ bawah)** disertai **inversi isian** (penuh $\\leftrightarrow$ putih bergaris tepi).\nTerapkan langkah kedua pada Baris 3 Kolom 2 (tiang di kanan, bendera biru penuh menghadap kiri di bawah, lingkaran jingga penuh di kiri-atas):\n• Pencerminan vertikal memindahkan bendera ke **kiri-atas** dan lingkaran ke **kiri-bawah** (tiang tetap di kanan).\n• Inversi isian mengubah bendera dan lingkaran dari **penuh menjadi putih bergaris tepi**.\nHasil yang tepat adalah **Gambar B**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (bendera kiri-atas dan lingkaran kiri-bawah berwarna penuh)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — arah pencerminan vertikal sudah tepat, tetapi melupakan inversi warna dari penuh menjadi putih bergaris tepi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (bendera kiri-atas dan lingkaran kiri-bawah berisian putih bergaris tepi)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — merupakan hasil pencerminan vertikal sekaligus inversi isian dari Baris 3 Kolom 2."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (bendera kanan-atas dan lingkaran kanan-bawah berisian putih bergaris tepi)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — posisi tiang dan arah bendera ikut terbalik kiri-kanan (rotasi $180^\\circ$), padahal langkah K2 $\\rightarrow$ K3 hanya cermin vertikal."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (bendera kiri-bawah dan lingkaran kiri-atas berisian putih bergaris tepi)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hanya membalik warna tanpa melakukan pencerminan vertikal."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (bendera kanan-bawah dan lingkaran kanan-atas berisian putih bergaris tepi)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mencerminkan secara horizontal lagi alih-alih vertikal."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-08",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Matriks 3×3] Perhatikan arsiran kuadran lingkaran biru dan simbol kecil di pusat lingkaran pada matriks 3×3 berikut. Pilihlah gambar (A–E) yang paling tepat melengkapi kotak (?)!",
+    "imageUrl": "/media/assets/figural/figural-matriks-3x3-12.svg",
+    "imageAlt": "Matriks 3x3 penggabungan kuadran lingkaran biru kolom 1 dan 2 serta pola simbol pusat lingkaran jingga persegi hijau segitiga hitam beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Terdapat dua aturan serempak pada matriks ini:\n• **Kuadran biru (Gabungan / Union):** kuadran biru pada Kolom 3 merupakan **gabungan** seluruh kuadran biru dari Kolom 1 dan Kolom 2 di baris yang sama.\n  – Baris 1: Kiri-Atas $\\cup$ (Kanan-Atas, Kanan-Bawah) $=$ 3 kuadran.\n  – Baris 2: (Kanan-Bawah, Kiri-Bawah) $\\cup$ Kiri-Atas $=$ 3 kuadran.\n  – Baris 3: Kanan-Atas $\\cup$ Kiri-Bawah $=$ **kuadran Kanan-Atas dan Kiri-Bawah**.\n• **Simbol pusat (Latin Square):** setiap baris memuat Lingkaran jingga, Persegi hijau, dan Segitiga hitam. Baris 3 sudah memuat Segitiga hitam dan Lingkaran jingga, maka pusat kotak (?) adalah **Persegi hijau**.\nKombinasi yang tepat adalah **Gambar C**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (kuadran Kiri-Atas dan Kanan-Bawah biru, pusat persegi hijau)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pasangan kuadran terbalik ke Kiri-Atas dan Kanan-Bawah, padahal Baris 3 berisi Kanan-Atas dan Kiri-Bawah."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (kuadran Kanan-Atas dan Kiri-Bawah biru, pusat lingkaran jingga)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kuadran biru sudah tepat, tetapi simbol lingkaran jingga sudah dipakai pada Baris 3 Kolom 2."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (kuadran Kanan-Atas dan Kiri-Bawah biru, pusat persegi hijau)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menggabungkan kuadran Kanan-Atas (K1) dan Kiri-Bawah (K2) serta melengkapi simbol pusat dengan persegi hijau."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (kuadran Kanan-Atas, Kanan-Bawah, dan Kiri-Bawah biru, pusat persegi hijau)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menambahkan kuadran Kanan-Bawah yang tidak muncul pada Baris 3 Kolom 1 maupun Kolom 2."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (kuadran Kanan-Atas dan Kiri-Bawah biru, pusat segitiga hitam)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — simbol segitiga hitam sudah dipakai pada Baris 3 Kolom 1."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-09",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analogi Gambar] Amati pola perubahan dari Gambar 1 menuju Gambar 2. Terapkan aturan perubahan yang sama persis pada Gambar 3 untuk menentukan Gambar 4 (?) dari pilihan A hingga E!",
+    "imageUrl": "/media/assets/figural/figural-analogi-09.svg",
+    "imageAlt": "Analogi gambar segitiga biru penuh titik kiri-atas menjadi persegi putih titik kanan-bawah, diterapkan ke segilima putih titik kanan-atas dengan pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Identifikasi tiga perubahan serempak dari Gambar 1 ke Gambar 2:\n1. **Jumlah sisi poligon bertambah $+1$:** Segitiga ($3$ sisi) $\\rightarrow$ Persegi ($4$ sisi).\n2. **Inversi warna isian:** biru penuh $\\rightarrow$ putih bergaris tepi biru.\n3. **Titik jingga berpindah $180^\\circ$ ke sudut diagonal seberangnya:** Kiri-Atas $\\rightarrow$ Kanan-Bawah.\nTerapkan pada Gambar 3 (Segilima $5$ sisi, putih bergaris tepi biru, titik jingga di Kanan-Atas):\n• Poligon menjadi **Segienam ($6$ sisi)**.\n• Isian berubah dari putih polos menjadi **biru penuh**.\n• Titik jingga pindah diagonal dari Kanan-Atas ke **Kiri-Bawah**.\nJawaban yang tepat adalah **Gambar D**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (segienam putih bergaris tepi biru dengan titik jingga di kiri-bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah sisi dan posisi titik sudah benar, tetapi warna isian belum dibalik menjadi biru penuh."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (segienam biru penuh dengan titik jingga di kanan-bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — titik jingga hanya bergeser $90^\\circ$ ke kanan-bawah, seharusnya pindah $180^\\circ$ ke kiri-bawah."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (segilima biru penuh dengan titik jingga di kiri-bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah sisi tetap 5 (segilima), padahal harus bertambah $+1$ menjadi segienam."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (segienam biru penuh dengan titik jingga di kiri-bawah)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — memenuhi penambahan $+1$ sisi (5 $\\rightarrow$ 6), inversi warna (putih $\\rightarrow$ biru penuh), dan perpindahan titik $180^\\circ$ ke kiri-bawah."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (persegi biru penuh dengan titik jingga di kiri-bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah sisi justru berkurang menjadi 4 (persegi) alih-alih bertambah menjadi 6."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-10",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analogi Gambar] Perhatikan perubahan posisi belahan biru, arah panah putih, serta jumlah titik hitam dari Gambar 1 ke Gambar 2. Pilihlah gambar (A–E) yang tepat sebagai pasangan analogi bagi Gambar 3!",
+    "imageUrl": "/media/assets/figural/figural-analogi-10.svg",
+    "imageAlt": "Analogi gambar rotasi belahan lingkaran biru dan panah 90 derajat searah jarum jam serta penambahan 1 titik hitam dengan pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Transformasi dari Gambar 1 ke Gambar 2 terdiri dari dua aturan:\n• **Rotasi $90^\\circ$ searah jarum jam (CW) pada lingkaran dan panah:** belahan biru Atas $\\rightarrow$ Kanan, panah putih menghadap Kanan $\\rightarrow$ Bawah.\n• **Penambahan $+1$ titik hitam** pada belahan putih: $2$ titik $\\rightarrow$ $3$ titik.\nTerapkan pada Gambar 3 (belahan biru di Bawah, panah menghadap Kiri, $1$ titik hitam di belahan putih Atas):\n• Rotasi $90^\\circ$ CW membuat belahan biru berpindah ke **Kiri** dan panah putih menghadap **Atas**.\n• Jumlah titik hitam di belahan putih (sisi kanan) bertambah $+1$ menjadi **$2$ titik**.\nJadi jawaban yang tepat adalah **Gambar E**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (belahan kiri biru dengan panah ke atas dan 1 titik hitam di kanan)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rotasi sudah benar $90^\\circ$ CW, tetapi jumlah titik hitam tidak bertambah ($1 + 1 = 2$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (belahan kanan biru dengan panah ke bawah dan 2 titik hitam di kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini adalah hasil rotasi $90^\\circ$ berlawanan arah jarum jam (CCW), bukan searah jarum jam."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (belahan kiri biru dengan panah ke bawah dan 2 titik hitam di kanan)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — arah panah putih berputar berlawanan jarum jam ke bawah, seharusnya menghadap ke atas."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (belahan atas biru dengan panah ke kanan dan 2 titik hitam di bawah)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — memutar gambar sebesar $180^\\circ$, padahal pola analogi hanya $90^\\circ$ CW."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (belahan kiri biru dengan panah ke atas dan 2 titik hitam di kanan)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — belahan biru dan panah berputar $90^\\circ$ CW (Bawah $\\rightarrow$ Kiri, panah Kiri $\\rightarrow$ Atas) disertai penambahan titik ($1 \\rightarrow 2$)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-11",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analogi Gambar] Amati hubungan transformasi antara Gambar 1 dan Gambar 2, lalu pilihlah satu dari lima opsi (A–E) yang paling tepat melengkapi Gambar 4 (?)!",
+    "imageUrl": "/media/assets/figural/figural-analogi-11.svg",
+    "imageAlt": "Analogi gambar pembalikan arah 180 derajat, penggandaan elemen menjadi dua, dan inversi warna bangun beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Dari Gambar 1 (1 segitiga biru penuh menghadap atas + 1 titik jingga di bawah) menjadi Gambar 2 (2 segitiga putih bergaris tepi biru menghadap bawah + 2 titik jingga di atas), berlaku tiga aturan:\n1. **Pembalikan arah $180^\\circ$:** arah bangun utama dan posisi titik jingga berbalik ke sisi berlawanan.\n2. **Penggandaan jumlah ($\\times 2$):** 1 bangun + 1 titik $\\rightarrow$ 2 bangun kecil + 2 titik.\n3. **Inversi warna bangun utama:** biru penuh $\\leftrightarrow$ putih bergaris tepi biru.\nTerapkan pada Gambar 3 (1 panah putih bergaris tepi biru menghadap kiri + 1 titik jingga di kanan):\n• Menjadi **2 panah biru penuh menghadap kanan** dengan **2 titik jingga di sisi kiri**, yaitu **Gambar A**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (2 panah biru penuh menghadap kanan dengan 2 titik jingga di kiri)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — panah berbalik $180^\\circ$ ke kanan, digandakan menjadi 2, warna terbalik menjadi biru penuh, dan 2 titik pindah ke sisi kiri."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (2 panah putih bergaris tepi biru menghadap kanan dengan 2 titik jingga di kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — melupakan inversi warna bangun utama dari putih polos menjadi biru penuh."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (2 panah biru penuh menghadap kiri dengan 2 titik jingga di kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — arah panah tetap menghadap kiri (tidak berbalik $180^\\circ$ ke kanan)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (2 panah biru penuh menghadap kanan dengan 1 titik jingga di kiri)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah titik jingga belum digandakan dari 1 menjadi 2."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (1 panah biru penuh menghadap kanan dengan 2 titik jingga di kanan)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah panah tetap 1 dan posisi titik jingga tidak berpindah ke sisi kiri."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-12",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analogi Gambar] Amati perpindahan posisi dan perubahan isi (penuh vs polos) pada bangun-bangun di dalam kisi 2×2 dari Gambar 1 ke Gambar 2. Tentukan Gambar 4 (?) yang setara untuk Gambar 3!",
+    "imageUrl": "/media/assets/figural/figural-analogi-12.svg",
+    "imageAlt": "Analogi gambar rotasi kisi 2x2 sebesar 90 derajat berlawanan jarum jam disertai inversi isi penuh dan polos beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Dari Gambar 1 ke Gambar 2, seluruh isi kisi 2×2 mengalami dua transformasi serempak:\n• **Rotasi $90^\\circ$ berlawanan arah jarum jam (CCW):** Kiri-Atas $\\rightarrow$ Kiri-Bawah, Kiri-Bawah $\\rightarrow$ Kanan-Bawah, Kanan-Bawah $\\rightarrow$ Kanan-Atas, Kanan-Atas $\\rightarrow$ Kiri-Atas.\n• **Inversi isian setiap bangun:** penuh $\\leftrightarrow$ putih bergaris tepi.\nTerapkan pada Gambar 3 (Kiri-Atas: belah ketupat biru polos; Kanan-Atas: kosong; Kiri-Bawah: segilima hijau penuh; Kanan-Bawah: lingkaran jingga penuh):\n• Kiri-Atas (kosong dari Kanan-Atas lama) $=$ **kosong**.\n• Kanan-Atas (dari Kanan-Bawah lama + inversi) $=$ **lingkaran jingga polos**.\n• Kiri-Bawah (dari Kiri-Atas lama + inversi) $=$ **belah ketupat biru penuh**.\n• Kanan-Bawah (dari Kiri-Bawah lama + inversi) $=$ **segilima hijau polos**.\nSusunan tersebut persis ditunjukkan oleh **Gambar B**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (kiri-atas segilima polos, kanan-atas belah ketupat penuh, kiri-bawah lingkaran polos, kanan-bawah kosong)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini adalah hasil rotasi $90^\\circ$ searah jarum jam (CW), kebalikan dari pola Gambar 1 $\\rightarrow$ 2."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (kiri-atas kosong, kanan-atas lingkaran polos, kiri-bawah belah ketupat penuh, kanan-bawah segilima polos)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — seluruh petak kisi 2×2 berputar $90^\\circ$ CCW dan setiap bangun mengalami inversi isian penuh $\\leftrightarrow$ polos."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (kiri-atas kosong, kanan-atas lingkaran penuh, kiri-bawah belah ketupat polos, kanan-bawah segilima penuh)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — posisi rotasi $90^\\circ$ CCW sudah benar, tetapi isian setiap bangun tidak dibalik."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (kiri-atas kosong, kanan-atas belah ketupat penuh, kiri-bawah lingkaran polos, kanan-bawah segilima polos)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini hasil pencerminan horizontal kiri-kanan, bukan rotasi $90^\\circ$ CCW."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (kiri-atas lingkaran polos, kanan-atas segilima polos, kiri-bawah kosong, kanan-bawah belah ketupat penuh)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ini adalah hasil rotasi $180^\\circ$ disertai inversi isian."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-13",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Serial Gambar] Perhatikan perubahan arah jarum panah biru dan warna pusat lingkaran dari Pola 1 hingga Pola 4 berikut. Pilihlah gambar (A–E) yang paling tepat untuk Pola 5 (?)!",
+    "imageUrl": "/media/assets/figural/figural-serial-06.svg",
+    "imageAlt": "Serial gambar rotasi jarum panah bertingkat 45, 90, 135, 180 derajat searah jarum jam dan lingkaran pusat selang-seling beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Lacak dua pola perubahan secara terpisah dari Pola 1 sampai Pola 4:\n• **Rotasi jarum panah biru (bertingkat $+45^\\circ$ per langkah, searah jarum jam):**\n  – Pola 1 $\\rightarrow$ Pola 2: $0^\\circ \\text{ (Atas)} + 45^\\circ = 45^\\circ \\text{ (Kanan-Atas)}$.\n  – Pola 2 $\\rightarrow$ Pola 3: $45^\\circ + 90^\\circ = 135^\\circ \\text{ (Kanan-Bawah)}$.\n  – Pola 3 $\\rightarrow$ Pola 4: $135^\\circ + 135^\\circ = 270^\\circ \\text{ (Kiri)}$.\n  – Pola 4 $\\rightarrow$ Pola 5: $270^\\circ + 180^\\circ = 450^\\circ \\equiv \\mathbf{90^\\circ\\text{ (Kanan)}}$.\n• **Lingkaran pusat jingga (selang-seling):** Penuh $\\rightarrow$ Polos $\\rightarrow$ Penuh $\\rightarrow$ Polos $\\rightarrow$ **Penuh**.\nJadi Pola 5 menampilkan jarum panah menunjuk **Kanan** dengan pusat **jingga penuh**, yaitu **Gambar C**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (panah menunjuk Kanan dengan pusat putih polos)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — arah panah sudah tepat ke Kanan ($+180^\\circ$), tetapi pusat seharusnya kembali jingga penuh (pola ganjil)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (panah menunjuk Atas dengan pusat jingga penuh)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — panah hanya bertambah $+90^\\circ$ dari Kiri ke Atas, bukan $+180^\\circ$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (panah menunjuk Kanan dengan pusat jingga penuh)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengikuti deret sudut $+45^\\circ, +90^\\circ, +135^\\circ, +180^\\circ$ ($270^\\circ + 180^\\circ \\equiv 90^\\circ$ Kanan) dan pola pusat selang-seling penuh."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (panah menunjuk Kanan-Atas dengan pusat jingga penuh)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — panah hanya berputar $+135^\\circ$ lagi dari Pola 4 alih-alih naik ke $+180^\\circ$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (panah menunjuk Bawah dengan pusat putih polos)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — baik sudut putar ($-90^\\circ$) maupun warna pusat tidak mengikuti pola serial."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-14",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Serial Gambar] Amati pergerakan kotak biru dan lingkaran jingga sepanjang tepi luar kisi 3×3 dari Pola 1 hingga Pola 4 berikut. Pilihlah gambar (A–E) yang tepat untuk Pola 5 (?)!",
+    "imageUrl": "/media/assets/figural/figural-serial-07.svg",
+    "imageAlt": "Serial gambar kotak biru bergerak 2 petak searah jarum jam dan lingkaran jingga 1 petak berlawanan jarum jam pada tepi kisi 3x3 beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Lintasan luar kisi 3×3 memiliki 8 petak melingkar. Lacak dua pergerakan terpisah:\n• **Kotak biru (maju 2 petak searah jarum jam / CW setiap langkah):**\n  Kiri-Atas $\\rightarrow$ Kanan-Atas $\\rightarrow$ Kanan-Bawah $\\rightarrow$ Kiri-Bawah $\\rightarrow$ **Kiri-Atas**.\n• **Lingkaran jingga (maju 1 petak berlawanan arah jarum jam / CCW setiap langkah):**\n  Tengah-Bawah $\\rightarrow$ Kanan-Bawah $\\rightarrow$ Tengah-Kanan $\\rightarrow$ Kanan-Atas $\\rightarrow$ **Tengah-Atas**.\nMaka pada Pola 5, kotak biru kembali ke **Kiri-Atas** dan lingkaran jingga berada di **Tengah-Atas**, yaitu **Gambar D**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (kotak biru di Kiri-Atas, lingkaran jingga di Tengah-Kanan)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — lingkaran jingga justru mundur searah jarum jam ke Tengah-Kanan, seharusnya maju 1 petak CCW ke Tengah-Atas."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (kotak biru di Kanan-Atas, lingkaran jingga di Tengah-Atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kotak biru melompat 4 petak dari Kiri-Bawah ke Kanan-Atas, seharusnya hanya 2 petak CW ke Kiri-Atas."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (kotak biru di Tengah-Kiri, lingkaran jingga di Tengah-Atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kotak biru hanya bergeser 1 petak CW dari Kiri-Bawah ke Tengah-Kiri, padahal kecepatannya 2 petak CW."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (kotak biru di Kiri-Atas, lingkaran jingga di Tengah-Atas)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — kotak biru maju 2 petak CW dari Kiri-Bawah ke Kiri-Atas, dan lingkaran jingga maju 1 petak CCW dari Kanan-Atas ke Tengah-Atas."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (kotak biru di Kiri-Atas, lingkaran jingga di Kanan-Atas)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — lingkaran jingga diam di posisi Pola 4 (Kanan-Atas) tanpa bergeser."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-FIG-15",
+    "category": "TIU",
+    "subTopicCode": "TIU_FIGURAL",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Serial Gambar] Perhatikan pertambahan sektor biru di dalam lingkaran dan perpindahan titik jingga di sisi luar lingkaran dari Pola 1 hingga Pola 4 berikut. Pilihlah gambar (A–E) yang tepat untuk Pola 5 (?)!",
+    "imageUrl": "/media/assets/figural/figural-serial-08.svg",
+    "imageAlt": "Serial gambar penambahan bertahap 1 sektor biru searah jarum jam dan pergeseran titik jingga 45 derajat berlawanan jarum jam beserta pilihan A hingga E",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Lacak dua aturan progresif dari Pola 1 hingga Pola 4:\n• **Jumlah sektor biru terisi:** bertambah $+1$ sektor secara berurutan searah jarum jam mulai dari pukul 12.00 ($1 \\rightarrow 2 \\rightarrow 3 \\rightarrow 4 \\rightarrow$ **5 sektor**, mencakup rentang pukul **12.00 hingga 07.30**).\n• **Posisi titik jingga luar:** bergeser $45^\\circ$ berlawanan arah jarum jam (CCW) setiap langkah: Atas (12.00) $\\rightarrow$ Kiri-Atas (10.30) $\\rightarrow$ Kiri (09.00) $\\rightarrow$ Kiri-Bawah (07.30) $\\rightarrow$ **Bawah (06.00)**.\nJadi Pola 5 menampilkan **5 sektor biru** dengan titik jingga di **Bawah (06.00)**, yaitu **Gambar E**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Gambar A (5 sektor biru dengan titik jingga di Kiri-Bawah / 07.30)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah sektor sudah benar 5, tetapi titik jingga tidak berpindah dari posisi Pola 4."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Gambar B (4 sektor biru dengan titik jingga di Bawah / 06.00)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — posisi titik sudah tepat di Bawah, tetapi jumlah sektor biru masih 4 (belum bertambah $+1$)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Gambar C (5 sektor biru dengan titik jingga di Kanan-Bawah / 04.30)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — titik jingga melompat $90^\\circ$ CCW dari Kiri-Bawah ke Kanan-Bawah, seharusnya hanya $45^\\circ$ CCW ke Bawah."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Gambar D (6 sektor biru dengan titik jingga di Bawah / 06.00)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jumlah sektor biru bertambah $+2$ menjadi 6, padahal setiap langkah hanya bertambah $+1$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Gambar E (5 sektor biru dengan titik jingga di Bawah / 06.00)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sektor biru bertambah dari 4 menjadi 5 (12.00–07.30) dan titik jingga bergeser $45^\\circ$ CCW dari Kiri-Bawah ke Bawah (06.00)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-01",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Dinas Kesehatan mengevaluasi waktu tunggu layanan rawat jalan di lima puskesmas selama tiga bulan setelah penerapan antrean daring:\n• Puskesmas 1 (antrean daring + petugas pemandu lansia): waktu tunggu turun $42\\%$.\n• Puskesmas 2 (antrean daring tanpa petugas pemandu): waktu tunggu turun $14\\%$.\n• Puskesmas 3 (antrean daring + petugas pemandu lansia): waktu tunggu turun $46\\%$.\n• Puskesmas 4 (antrean daring tanpa petugas pemandu): waktu tunggu turun $11\\%$.\n• Puskesmas 5 (tanpa antrean daring, ada petugas pemandu): waktu tunggu turun $9\\%$.\n\nGeneralisasi induktif yang paling kuat berdasarkan hasil observasi tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Bandingkan hasil lintas lima puskesmas: antrean daring saja (Puskesmas 2 & 4) menurunkan waktu tunggu $11\\%$–$14\\%$, petugas pemandu saja (Puskesmas 5) menurunkan $9\\%$, sedangkan kombinasi keduanya (Puskesmas 1 & 3) secara konsisten menghasilkan penurunan tertinggi ($42\\%$–$46\\%$). Generalisasi induktif yang paling tepat merangkum sinergi kedua faktor tanpa klaim absolut di luar data.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Integrasi antrean daring dengan petugas pemandu lansia cenderung jauh lebih efektif memangkas waktu tunggu dibandingkan menerapkan salah satu intervensi secara terpisah",
+        "scoreWeight": 5,
+        "rationale": "Tepat — merangkum secara akurat dan proporsional seluruh perbandingan observasi dari kelima puskesmas."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Penerapan antrean daring di puskesmas tidak bermanfaat jika tidak disertai penambahan dokter spesialis",
+        "scoreWeight": 0,
+        "rationale": "Keliru — data tidak pernah membahas dokter spesialis, dan antrean daring tunggal tetap menurunkan waktu tunggu $11\\%$–$14\\%$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Seluruh puskesmas di Indonesia pasti mengalami penurunan waktu tunggu di atas $40\\%$ apabila menugaskan pemandu lansia",
+        "scoreWeight": 0,
+        "rationale": "Keliru — generalisasi berlebihan (hasty generalization) dan bertentangan dengan Puskesmas 5 yang hanya turun $9\\%$ tanpa antrean daring."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Petugas pemandu lansia berperan lebih besar dibanding antrean daring ketika diterapkan secara mandiri",
+        "scoreWeight": 0,
+        "rationale": "Keliru — berkebalikan dengan fakta bahwa pemandu mandiri (Puskesmas 5: $9\\%$) lebih rendah dibanding antrean daring mandiri (Puskesmas 2 & 4: $11\\%$–$14\\%$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Puskesmas 2 dan Puskesmas 4 memiliki jumlah pasien harian lebih banyak sehingga penurunannya lebih kecil",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak ada data mengenai jumlah pasien harian dalam observasi tersebut."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-02",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Pemerintah Kota B menyatakan bahwa pembangunan jalur sepeda berpembatas beton sepanjang $18\\text{ km}$ di koridor pusat kota menjadi penyebab utama turunnya angka kecelakaan pesepeda sebesar $38\\%$ dalam satu tahun terakhir. Manakah temuan tambahan berikut yang paling **memperkuat** klaim kausal tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Untuk memperkuat klaim kausal (jalur berpembatas beton $\\rightarrow$ turunnya kecelakaan pesepeda), dibutuhkan bukti pembanding yang menyingkirkan faktor alternatif (seperti turunnya jumlah pesepeda atau penurunan kecelakaan di semua jalan). Jika volume pesepeda di koridor tersebut justru meningkat sementara koridor lain tanpa pembatas beton tidak mengalami penurunan berarti, hubungan kausal semakin kokoh.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Penjualan sepeda lipat di seluruh toko olahraga Kota B menurun $40\\%$ pada tahun yang sama",
+        "scoreWeight": 0,
+        "rationale": "Keliru — temuan ini justru melemahkan klaim karena penurunan kecelakaan bisa disebabkan berkurangnya jumlah pesepeda."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Jumlah pesepeda yang melintasi koridor tersebut justru meningkat $25\\%$, sementara koridor jalan serupa tanpa pembatas beton di kota yang sama tidak menunjukkan penurunan kecelakaan berarti",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengeliminasi variabel perancu (penurunan volume pesepeda dan tren umum kota) lewat kelompok pembanding terkontrol."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Biaya pembangunan pembatas beton lebih hemat dibandingkan proyek pelebaran trotoar tahun sebelumnya",
+        "scoreWeight": 0,
+        "rationale": "Keliru — efisiensi biaya proyek tidak relevan untuk membuktikan hubungan sebab-akibat terhadap penurunan kecelakaan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Selama periode yang sama, polisi lalu lintas memasang kamera tilang elektronik di seluruh ruas jalan utama Kota B",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menghadirkan penyebab alternatif (tilang elektronik) yang justru melemahkan klaim bahwa pembatas beton adalah penyebab utama."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Mayoritas warga menyambut positif desain warna hijau pada jalur sepeda tersebut melalui jajak pendapat media sosial",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sentimen estetika di media sosial tidak membuktikan efektivitas keselamatan jalur."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-03",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Sebuah kajian kebijakan menyimpulkan bahwa menaikkan tarif denda parkir liar menjadi tiga kali lipat pada awal Januari terbukti efektif mengurai kemacetan kawasan pasar induk, sebab kecepatan rata-rata kendaraan meningkat dari $14\\text{ km/jam}$ menjadi $26\\text{ km/jam}$ pada Februari. Fakta manakah yang paling **melemahkan** kesimpulan tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Argumen tersebut menyimpulkan bahwa kenaikan denda menyebabkan kemacetan terurai hanya berdasarkan urutan waktu (Januari $\\rightarrow$ Februari). Untuk melemahkannya paling telak, hadirkan **penyebab alternatif dominan** yang terjadi bersamaan pada periode tersebut—misalnya pengalihan seluruh truk logistik besar ke jalur lingkar baru mulai pertengahan Januari—yang menjelaskan naiknya kecepatan kendaraan meskipun pelanggaran parkir liar tidak menurun.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Sebagian pedagang pasar induk mengeluhkan tingginya tarif denda parkir liar yang baru",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keluhan pedagang tidak membantah apakah kebijakan tersebut efektif mengurai kemacetan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Pendapatan daerah dari pos denda tilang parkir meningkat $15\\%$ pada bulan Februari",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kenaikan pendapatan denda bisa terjadi karena tarif naik tiga kali lipat meski jumlah pelanggar berkurang, sehingga belum mematahkan klaim kemacetan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Sejak pertengahan Januari, jalan lingkar luar baru dibuka dan seluruh truk angkutan berat dialihkan dari kawasan pasar induk, sementara jumlah kendaraan parkir liar di bahu jalan hampir tidak berubah",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menghadirkan penyebab alternatif kuat (pengalihan truk berat) sekaligus bukti bahwa parkir liar sendiri tidak berkurang."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Beberapa kota lain juga berencana meniru kebijakan kenaikan tarif denda parkir liar tahun depan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — rencana kota lain tidak membuktikan benar atau salahnya hubungan kausal di pasar induk."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Pengukuran kecepatan kendaraan dilakukan menggunakan sensor otomatis milik Dinas Perhubungan setiap hari kerja",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keandalan alat ukur justru menjaga validitas data kecepatan, bukan melemahkan klaim kausal."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-04",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Untuk menilai kualitas aplikasi layanan pajak daerah yang digunakan oleh $420.000$ wajib pajak di seluruh kabupaten, seorang konsultan mewawancarai $30$ pengguna yang kebetulan berkunjung ke gerai layanan mal pusat kota pada Sabtu sore. Karena $28$ responden menyatakan aplikasi mudah dipakai, konsultan menyimpulkan bahwa masyarakat kabupaten sudah siap beralih penuh ke sistem pajak digital. Kelemahan penalaran induktif yang paling mendasar dalam kesimpulan tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Menarik simpulan untuk seluruh populasi ($420.000$ wajib pajak yang mencakup warga pedesaan, lansia, dan keterbatasan akses internet) dari sampel yang sangat kecil ($30$ orang) dan tidak representatif (hanya pengunjung mal perkotaan di akhir pekan) merupakan sesat pikir **generalisasi tergesa-gesa (*hasty generalization*) akibat sampel bias**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Konsultan seharusnya menggunakan kuesioner daring ketimbang wawancara tatap muka langsung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — metode wawancara tatap muka bukan akar masalah utama; kuesioner daring pun tetap bias jika sampelnya tidak representatif."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Proporsi $28$ dari $30$ responden belum mencapai angka $100\\%$ sehingga tidak dapat dihitung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — dalam inferensi induktif tidak disyaratkan persetujuan $100\\%$; masalah utamanya ada pada ukuran dan keterwakilan sampel."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Evaluasi dilakukan pada hari Sabtu sehingga tidak sah secara administratif pemerintahan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hari pelaksanaan bukan larangan logika; yang bermasalah adalah bias demografis pengunjung mal."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Ukuran sampel terlalu kecil dan bias terhadap kelompok perkotaan melek digital sehingga tidak mewakili keragaman $420.000$ wajib pajak kabupaten",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengidentifikasi inti sesat pikir generalisasi tergesa-gesa (*hasty generalization*) dan sampel tidak representatif."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Aplikasi layanan pajak daerah seharusnya dibandingkan terlebih dahulu dengan aplikasi milik perbankan swasta",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ketiadaan pembanding swasta bukan kelemahan utama dari penarikan generalisasi populasi."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-05",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Data statistik sebuah kota pesisir selama lima tahun menunjukkan bahwa setiap kali penjualan minuman dingin kemasan meningkat tajam pada suatu bulan, jumlah pasien rawat darurat akibat dehidrasi pada bulan yang sama juga melonjak. Seorang penulis artikel menyimpulkan bahwa konsumsi minuman dingin kemasan memicu lonjakan kasus dehidrasi. Kekeliruan penalaran induktif dalam simpulan tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Dua fenomena yang bergerak seiring (korelasi positif) tidak serta-merta berarti fenomena pertama menyebabkan fenomena kedua (*false cause / correlation does not imply causation*). Dalam kasus ini terdapat **variabel perancu bersama (*confounding variable*)**, yakni gelombang suhu udara panas/musim kemarau yang secara bersamaan mendorong warga membeli minuman dingin sekaligus meningkatkan risiko dehidrasi.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Menggunakan rentang data lima tahun yang terlalu singkat untuk analisis kesehatan masyarakat",
+        "scoreWeight": 0,
+        "rationale": "Keliru — data seri waktu lima tahun cukup panjang untuk melihat pola musiman; cacat utamanya bersifat logika kausal."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mengabaikan perbedaan harga minuman dingin antar toko ritel di wilayah pesisir",
+        "scoreWeight": 0,
+        "rationale": "Keliru — variasi harga tidak menjelaskan kesalahan penyimpulan sebab-akibat antar dua variabel tersebut."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menyimpulkan hubungan terbalik karena seharusnya pasien dehidrasi dilarang minum air dingin",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak membahas akar kekeliruan logika korelasi versus kausalitas maupun faktor ketiga."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Melakukan penarikan deduktif dari premis umum ke kasus khusus tanpa silogisme formal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kasus ini merupakan penalaran induktif berbasis korelasi empiris, bukan silogisme deduktif."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menyamakan korelasi dengan hubungan sebab-akibat padahal kedua lonjakan sangat mungkin dipicu oleh faktor ketiga bersama seperti kenaikan suhu udara",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengidentifikasi secara presisi sesat pikir *false cause* (korelasi tidak berarti kausalitas) dan keberadaan variabel perancu (*common cause*)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-06",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Dinas Pendidikan membandingkan empat SD negeri berlatar belakang sosial-ekonomi siswa dan kualitas guru yang relatif setara untuk mencari penyebab lonjakan skor literasi membaca:\n• SD 1: Perpustakaan baru (Ya), Jam baca $15$ menit terstruktur tiap pagi (Ya), Kelas ber-AC (Ya) $\\rightarrow$ Skor naik $24$ poin.\n• SD 2: Perpustakaan baru (Ya), Jam baca $15$ menit terstruktur tiap pagi (Tidak), Kelas ber-AC (Ya) $\\rightarrow$ Skor naik $3$ poin.\n• SD 3: Perpustakaan baru (Tidak), Jam baca $15$ menit terstruktur tiap pagi (Ya), Kelas ber-AC (Tidak) $\\rightarrow$ Skor naik $22$ poin.\n• SD 4: Perpustakaan baru (Ya), Jam baca $15$ menit terstruktur tiap pagi (Tidak), Kelas ber-AC (Tidak) $\\rightarrow$ Skor naik $2$ poin.\n\nBerdasarkan Metode Perbedaan (induksi eliminatif), faktor yang paling kuat menjelaskan lonjakan skor literasi adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Gunakan Metode Kesamaan dan Perbedaan Mill: sekolah yang mengalami lonjakan tinggi (SD 1: $+24$ poin dan SD 3: $+22$ poin) hanya memiliki satu faktor program yang selalu hadir bersama keduanya dan selalu absen pada sekolah berlonjakan kecil (SD 2: $+3$ poin dan SD 4: $+2$ poin), yakni **jam baca $15$ menit terstruktur setiap pagi**. Perpustakaan baru dan kelas ber-AC hadir di SD 2 tetapi tidak menghasilkan lonjakan besar, dan absen di SD 3 namun skornya tetap melonjak.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pembiasaan jam baca $15$ menit terstruktur setiap pagi yang konsisten hadir di kedua sekolah berlonjakan skor tinggi",
+        "scoreWeight": 5,
+        "rationale": "Tepat — satu-satunya faktor yang selalu muncul saat skor melonjak tinggi (SD 1 & SD 3) dan absen saat kenaikan rendah (SD 2 & SD 4)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Ketersediaan gedung perpustakaan baru sebagai prasarana utama penggerak minat baca",
+        "scoreWeight": 0,
+        "rationale": "Keliru — SD 2 dan SD 4 memiliki perpustakaan baru namun skor hanya naik $2$–$3$ poin, sedangkan SD 3 tanpa perpustakaan baru naik $22$ poin."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pemasangan pendingin ruangan (AC) di ruang kelas agar siswa lebih nyaman berkonsentrasi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — SD 2 ber-AC hanya naik $3$ poin, sedangkan SD 3 tanpa AC naik $22$ poin."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kombinasi mutlak antara perpustakaan baru dan kelas ber-AC tanpa memerlukan jadwal baca harian",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tepat terbantahkan oleh data SD 2 yang memenuhi keduanya tetapi hanya naik $3$ poin."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Perbedaan latar belakang sosial-ekonomi orang tua siswa antar keempat sekolah dasar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — premis soal secara eksplisit menyatakan latar belakang sosial-ekonomi keempat SD relatif setara."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-07",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Catatan pengelola Daerah Aliran Sungai (DAS) selama enam tahun terakhir menunjukkan bahwa setiap peningkatan $5\\%$ alih fungsi hutan hulu menjadi lahan terbuka selalu diikuti penurunan debit air waduk pada musim kemarau sebesar $7\\%$ hingga $10\\%$, meskipun curah hujan tahunan relatif stabil. Proyeksi induktif yang paling masuk akal dan terukur apabila alih fungsi lahan hulu tidak dikendalikan dalam tiga tahun ke depan adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Proyeksi induktif yang baik memperluas pola konsisten dari data historis secara hati-hati (menggunakan modalitas probabilistik seperti *berisiko tinggi / cenderung*) serta tetap berada dalam batas hubungan variabel yang diamati, tanpa melompat ke klaim ekstrem atau mutlak (seperti *pasti kering total*).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Waduk dipastikan akan kering total $100\\%$ dan tidak dapat menampung air hujan lagi tepat tiga tahun mendatang",
+        "scoreWeight": 0,
+        "rationale": "Keliru — klaim ekstrem dan absolut (*kering total 100%*) melampaui dukungan pola data historis."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Cadangan debit air waduk pada musim kemarau berisiko tinggi terus menyusut secara signifikan meski curah hujan tahunan tidak banyak berubah",
+        "scoreWeight": 5,
+        "rationale": "Tepat — proyeksi induktif yang logis, proporsional, dan selaras langsung dengan tren empiris enam tahun terakhir."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Curah hujan tahunan di wilayah hulu akan berhenti turun akibat berkurangnya pohon peneduh",
+        "scoreWeight": 0,
+        "rationale": "Keliru — data menyatakan curah hujan tahunan justru relatif stabil selama enam tahun alih fungsi terjadi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pengendalian alih fungsi lahan tidak diperlukan karena pembangunan waduk baru otomatis menggantikan fungsi hutan hulu",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bertentangan dengan bukti data tentang pengaruh daya serap hulu dan tidak didukung informasi soal."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Penurunan debit air waduk selama enam tahun terakhir semata-mata disebabkan oleh kebocoran pipa irigasi petani",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengabaikan pola korelasi kuat dengan alih fungsi hutan hulu dan mengarang penyebab tanpa bukti."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-08",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Kepala Bagian Umum mengusulkan pemindahan seluruh arsip fisik instansi ke sistem penyimpanan awan (*cloud*) berbayar dengan argumen: *\"Karena anggaran pembelian kertas, tinta, dan lemari arsip tahunan kita mencapai Rp600 juta, peralihan ke sistem digital pasti menghemat anggaran operasional pengelolaan arsip lebih dari separuhnya mulai tahun pertama.\"* Asumsi tersembunyi yang **harus benar** agar argumen tersebut tetap kokoh adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Argumen hanya membandingkan penghematan belanja kertas/lemari (Rp600 juta) tanpa menyebut komponen biaya baru dari sistem *cloud* (biaya langganan tahunan, pemindaian arsip lama, pengamanan siber, dan pelatihan SDM). Agar penghematan bersih tetap melebihi separuhnya (lebih dari Rp300 juta) pada tahun pertama, total biaya implementasi dan operasional digital tahun pertama harus jauh lebih kecil dari Rp300 juta.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Seluruh pegawai instansi sudah memiliki komputer pribadi terbaru di rumah masing-masing",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pengelolaan arsip kantor menggunakan perangkat instansi, bukan kepemilikan komputer pribadi pegawai di rumah."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Harga kertas dan lemari besi di pasar nasional akan terus naik setiap bulan sepanjang tahun depan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski harga kertas tetap stabil, penghematan tetap bergantung pada perbandingan biaya sistem digital terhadap Rp600 juta."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Total biaya berlangganan awan, digitalisasi arsip lama, keamanan data, dan pelatihan pegawai pada tahun pertama kurang dari Rp300 juta",
+        "scoreWeight": 5,
+        "rationale": "Tepat — agar penghematan bersih tahun pertama melebihi separuh Rp600 juta, biaya pengganti digital wajib di bawah Rp300 juta."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Instansi pemerintah lain di provinsi yang sama belum pernah menggunakan sistem penyimpanan awan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — adopsi oleh instansi lain tidak menentukan tercapainya penghematan internal instansi ini."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Semua arsip fisik yang telah dipindai harus segera dimusnahkan dalam waktu satu pekan setelah peluncuran",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jadwal retensi pemusnahan arsip diatur kaidah kearsipan dan bukan syarat utama hitungan penghematan belanja."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-09",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Dalam dua tahun terakhir, Pemerintah Provinsi X meningkatkan anggaran perbaikan jalan kabupaten sebesar $40\\%$ dan audit independen mengonfirmasi persentase jalan berkondisi mantap naik dari $68\\%$ menjadi $81\\%$. Namun pada periode yang sama, jumlah aduan warga tentang jalan rusak di kanal pengaduan resmi justru melonjak $65\\%$. Hipotesis manakah yang paling logis untuk menjelaskan kedua fakta tersebut secara bersamaan?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Ini adalah soal pemecahan paradoks (*resolving a paradox*): kedua fakta sama-sama benar (jalan membaik secara objektif, TETAPI jumlah laporan masuk naik drastis). Penjelasan paling logis harus menautkan kenaikan jumlah **laporan** dengan meningkatnya kemudahan akses pelaporan dan kepercayaan publik bahwa aduan akan ditindaklanjuti—bukan karena jalan bertambah rusak.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Hasil audit independen mengenai kondisi jalan mantap pasti keliru karena seluruh jalan justru semakin rusak parah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menolak salah satu premis fakta yang diberikan soal, padahal tugas kita menjelaskan keduanya secara konsisten."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Sebagian besar dana perbaikan jalan belum dicairkan dari kas daerah hingga akhir tahun kedua",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bertentangan dengan fakta bahwa persentase jalan mantap sudah terbukti naik dari $68\\%$ ke $81\\%$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Penduduk Provinsi X mengalami penurunan drastis akibat migrasi keluar sehingga ruas jalan menjadi lebih sepi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penurunan penduduk justru cenderung menurunkan jumlah pengaduan, bukan meningkatkannya hingga $65\\%$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pemerintah meluncurkan fitur pelaporan cepat berbasis foto lewat ponsel dan merespons laporan lebih sigap sehingga warga yang sebelumnya apatis kini aktif melapor",
+        "scoreWeight": 5,
+        "rationale": "Tepat — merukunkan kedua fakta: kondisi fisik jalan memang membaik, sementara lonjakan aduan dipicu kemudahan akses dan meningkatnya partisipasi warga."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Tarif pajak kendaraan bermotor dinaikkan sebesar $10\\%$ sehingga pemilik mobil memilih menggunakan transportasi umum",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak menjelaskan mengapa aduan kerusakan jalan di kanal resmi melonjak $65\\%$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-10",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Seorang perencana transportasi berpendapat: *\"Kota Metropolitan M berhasil mengurangi penggunaan mobil pribadi sebesar $30\\%$ melalui tarif tiket terintegrasi antara kereta komuter, MRT, dan bus kota. Oleh karena itu, Kabupaten Kepulauan K sebaiknya segera menerapkan kebijakan tarif tiket terintegrasi serupa agar penggunaan kendaraan pribadi di wilayahnya turun $30\\%$.\"* Pertanyaan evaluatif manakah yang paling menentukan kuat atau lemahnya analogi induktif tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Kekuatan argumen analogi induktif ditentukan oleh **kesamaan sifat yang relevan terhadap sebab-akibat** antara dua objek yang dibandingkan. Keberhasilan tarif terintegrasi di Kota M bergantung pada ketersediaan jaringan angkutan umum yang padat, terjadwal, dan saling terhubung; oleh karena itu relevansi terpenting adalah apakah Kabupaten Kepulauan K sudah memiliki prasarana serta keterhubungan moda angkutan umum (darat–laut) yang memadai.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Apakah warna seragam petugas loket di Kabupaten Kepulauan K sama dengan petugas di Kota Metropolitan M?",
+        "scoreWeight": 0,
+        "rationale": "Keliru — seragam petugas adalah atribut superfisial yang tidak relevan dengan efektivitas pengurangan kendaraan pribadi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Apakah hari jadi Kota Metropolitan M dan Kabupaten Kepulauan K jatuh pada bulan yang sama?",
+        "scoreWeight": 0,
+        "rationale": "Keliru — faktor historis tanggal berdiri tidak berkaitan dengan pola mobilitas penduduk."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Apakah rata-rata usia kendaraan pribadi di Kabupaten Kepulauan K lebih tua dua tahun dibanding Kota M?",
+        "scoreWeight": 0,
+        "rationale": "Keliru — usia rata-rata kendaraan bukan syarat struktural utama keberhasilan sistem tiket terintegrasi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Apakah bahasa daerah yang digunakan penduduk Kabupaten Kepulauan K berbeda dari Kota M?",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perbedaan bahasa daerah tidak menentukan efektivitas integrasi tarif transportasi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Apakah Kabupaten Kepulauan K memiliki ketersediaan, frekuensi, dan konektivitas moda angkutan umum antarpulau serta darat yang memadai sebagai alternatif kendaraan pribadi?",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menguji kesesuaian prasyarat struktural paling relevan yang menentukan keberhasilan transfer kebijakan dalam analogi induktif."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-11",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Tim evaluasi program kredit lunak UMKM mewawancarai seluruh $120$ pelaku usaha penerima kredit tahun 2022 yang usahanya masih aktif beroperasi pada tahun 2025. Karena $108$ di antaranya ($90\\%$) melaporkan peningkatan pendapatan, tim menyimpulkan bahwa program kredit lunak memiliki tingkat keberhasilan $90\\%$. Cacat penalaran induktif yang paling serius dalam evaluasi tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Mengevaluasi keberhasilan program hanya dari peserta yang masih bertahan (*surviving businesses*) sambil mengabaikan penerima kredit tahun 2022 yang gulung tikar sebelum tahun 2025 merupakan **bias kesintasan (*survivorship bias*)** yang menggelembungkan angka keberhasilan secara artifisial.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Tim evaluasi seharusnya hanya menghitung kenaikan laba bersih setelah pajak, bukan pendapatan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski indikator laba penting, cacat metodologis paling fatal adalah hilangnya data seluruh penerima kredit yang bangkrut."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Rentang waktu tiga tahun terlalu lama untuk mengukur kinerja usaha mikro dan kecil",
+        "scoreWeight": 0,
+        "rationale": "Keliru — horizon tiga tahun justru wajar untuk evaluasi keberlanjutan usaha."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Mengabaikan penerima kredit tahun 2022 yang sudah tutup atau bangkrut sebelum 2025 (*survivorship bias*) sehingga tingkat keberhasilan tampak jauh lebih tinggi dari kenyataan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — secara presisi mengidentifikasi *survivorship bias* karena pembilang dan penyebut hanya menghitung usaha yang masih bertahan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Jumlah $120$ responden terlalu besar sehingga menyulitkan pengolahan data kualitatif",
+        "scoreWeight": 0,
+        "rationale": "Keliru — ukuran sampel yang lebih besar tidak merusak validitas; masalahnya adalah eksklusi kelompok gagal."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Program kredit lunak seharusnya tidak perlu dievaluasi setelah dana selesai disalurkan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bertentangan dengan prinsip akuntabilitas dan tidak membahas cacat penalaran induktif."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-VER-12",
+    "category": "TIU",
+    "subTopicCode": "TIU_VERBAL",
+    "applicableEditions": [
+      "2026"
+    ],
+    "stem": "[Penalaran Induktif] Puskesmas Kecamatan Maju mencatat cakupan kehadiran balita di empat posyandu wilayah industri selama enam bulan:\n• Posyandu A (buka hari kerja pagi, pengingat WhatsApp): kehadiran $54\\%$.\n• Posyandu B (buka Sabtu pagi, pengingat WhatsApp): kehadiran $89\\%$.\n• Posyandu C (buka hari kerja pagi, tanpa pengingat WhatsApp): kehadiran $48\\%$.\n• Posyandu D (buka Sabtu pagi, tanpa pengingat WhatsApp): kehadiran $82\\%$.\n\nKesimpulan induktif yang paling didukung oleh pola data tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Bandingkan dua variabel secara terkontrol:\n• Pengaruh jadwal Sabtu pagi vs hari kerja pagi: dengan pengingat WA ($89\\%$ vs $54\\%$, selisih $+35$ poin) dan tanpa pengingat WA ($82\\%$ vs $48\\%$, selisih $+34$ poin).\n• Pengaruh pengingat WA: hari kerja ($54\\%$ vs $48\\%$, $+6$ poin) dan Sabtu ($89\\%$ vs $82\\%$, $+7$ poin).\nJadi penjadwalan pada akhir pekan (Sabtu pagi) berdampak paling dominan di wilayah industri tersebut, sementara pengingat WhatsApp memberi tambahan peningkatan moderat namun konsisten.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pengingat WhatsApp tidak berpengaruh sama sekali terhadap kehadiran balita di posyandu",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pengingat WhatsApp tetap konsisten menaikkan kehadiran sebesar $6$–$7$ poin persen pada jadwal yang sama."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Pengingat WhatsApp merupakan faktor paling menentukan dibandingkan pemilihan hari layanan posyandu",
+        "scoreWeight": 0,
+        "rationale": "Keliru — berkebalikan dengan data: selisih jadwal Sabtu pagi ($+34$ hingga $+35$ poin) jauh lebih besar daripada selisih pengingat WA ($+6$ hingga $+7$ poin)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Seluruh orang tua di Kecamatan Maju tidak memiliki aplikasi pesan instan di telepon genggamnya",
+        "scoreWeight": 0,
+        "rationale": "Keliru — justru adanya kenaikan kehadiran saat memakai pengingat WhatsApp menunjukkan sebagian warga mengaksesnya."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Posyandu C memiliki tenaga kesehatan yang kurang ramah dibandingkan Posyandu B",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak ada informasi mengenai keramahan tenaga kesehatan dalam observasi."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Penjadwalan layanan pada Sabtu pagi merupakan faktor yang paling kuat meningkatkan kehadiran balita di wilayah industri tersebut, dan hasilnya semakin baik bila dipadukan dengan pengingat WhatsApp",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mencerminkan besarnya efek jadwal Sabtu pagi ($+34$ s.d. $+35$ poin) sekaligus efek tambahan positif pengingat WhatsApp ($+6$ s.d. $+7$ poin)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-01",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut menampilkan hasil Uji Kompetensi Teknis pada lima Unit Pelaksana Teknis (UPT):\n\n| Unit Kerja | Peserta Hadir | Peserta Lulus | Peserta Tidak Lulus |\n| :--- | ---: | ---: | ---: |\n| UPT Alpha | $80$ | $60$ | $20$ |\n| UPT Beta | $120$ | $99$ | $21$ |\n| UPT Gamma | $75$ | $63$ | $12$ |\n| UPT Delta | $150$ | $123$ | $27$ |\n| UPT Epsilon | $90$ | $72$ | $18$ |\n\nUnit kerja manakah yang mencatat **persentase kelulusan tertinggi**?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hitung persentase kelulusan masing-masing unit dengan rumus $\\dfrac{\\text{Peserta Lulus}}{\\text{Peserta Hadir}} \\times 100\\%$:\n• UPT Alpha: $\\dfrac{60}{80} \\times 100\\% = 75\\%$\n• UPT Beta: $\\dfrac{99}{120} \\times 100\\% = \\dfrac{33}{40} \\times 100\\% = 82,5\\%$\n• UPT Gamma: $\\dfrac{63}{75} \\times 100\\% = \\dfrac{21}{25} \\times 100\\% = \\mathbf{84\\%}$\n• UPT Delta: $\\dfrac{123}{150} \\times 100\\% = \\dfrac{41}{50} \\times 100\\% = 82\\%$\n• UPT Epsilon: $\\dfrac{72}{90} \\times 100\\% = \\dfrac{4}{5} \\times 100\\% = 80\\%$\nJadi persentase kelulusan tertinggi diraih oleh **UPT Gamma** ($84\\%$).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "UPT Gamma",
+        "scoreWeight": 5,
+        "rationale": "Tepat — persentase kelulusan UPT Gamma adalah $\\frac{63}{75} \\times 100\\% = 84\\%$, tertinggi di antara kelima unit."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "UPT Beta",
+        "scoreWeight": 0,
+        "rationale": "Keliru — persentase kelulusan UPT Beta sebesar $\\frac{99}{120} = 82,5\\%$, masih di bawah UPT Gamma ($84\\%$)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "UPT Delta",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meskipun jumlah lulus terbanyak ($123$ orang), persentase UPT Delta hanya $\\frac{123}{150} = 82\\%$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "UPT Epsilon",
+        "scoreWeight": 0,
+        "rationale": "Keliru — persentase kelulusan UPT Epsilon adalah $\\frac{72}{90} = 80\\%$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "UPT Alpha",
+        "scoreWeight": 0,
+        "rationale": "Keliru — persentase kelulusan UPT Alpha justru terendah, yaitu $\\frac{60}{80} = 75\\%$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-02",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut menyajikan realisasi anggaran dan jumlah berkas yang diselesaikan oleh lima Kantor Layanan Terpadu pada Triwulan I:\n\n| Kantor | Realisasi Anggaran (Juta Rp) | Jumlah Berkas Selesai | Rata-rata Waktu (Hari) |\n| :--- | ---: | ---: | ---: |\n| Kantor K | $180$ | $4.500$ | $3$ |\n| Kantor L | $210$ | $6.000$ | $2$ |\n| Kantor M | $152$ | $4.000$ | $4$ |\n| Kantor N | $260$ | $6.500$ | $3$ |\n| Kantor P | $162$ | $4.500$ | $2$ |\n\nApabila efisiensi anggaran diukur berdasarkan **biaya rata-rata terkecil per berkas** yang diselesaikan, kantor manakah yang paling efisien?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hitung biaya rata-rata per berkas $= \\dfrac{\\text{Realisasi Anggaran}}{\\text{Jumlah Berkas Selesai}}$:\n• Kantor K: $\\dfrac{180.000.000}{4.500} = \\text{Rp}40.000$/berkas\n• Kantor L: $\\dfrac{210.000.000}{6.000} = \\mathbf{\\text{Rp}35.000}$/berkas\n• Kantor M: $\\dfrac{152.000.000}{4.000} = \\text{Rp}38.000$/berkas\n• Kantor N: $\\dfrac{260.000.000}{6.500} = \\text{Rp}40.000$/berkas\n• Kantor P: $\\dfrac{162.000.000}{4.500} = \\text{Rp}36.000$/berkas\nBiaya rata-rata terendah per berkas dicapai oleh **Kantor L** (Rp35.000/berkas).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kantor M",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meskipun realisasi totalnya terkecil (Rp152 juta), biaya per berkas Kantor M sebesar Rp38.000."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kantor L",
+        "scoreWeight": 5,
+        "rationale": "Tepat — biaya rata-rata Kantor L adalah $\\frac{210\\text{ juta}}{6.000} = \\text{Rp}35.000$ per berkas, paling rendah di antara seluruh kantor."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kantor P",
+        "scoreWeight": 0,
+        "rationale": "Keliru — biaya per berkas Kantor P sebesar $\\frac{162\\text{ juta}}{4.500} = \\text{Rp}36.000$, masih lebih tinggi Rp1.000 dari Kantor L."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kantor N",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski volume berkasnya terbanyak ($6.500$), biaya per berkas Kantor N mencapai Rp40.000."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kantor K",
+        "scoreWeight": 0,
+        "rationale": "Keliru — biaya per berkas Kantor K sebesar $\\frac{180\\text{ juta}}{4.500} = \\text{Rp}40.000$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-03",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut memuat jumlah pengguna aktif portal layanan kependudukan (dalam ribuan orang) di lima kabupaten pada tahun 2024 dan 2025:\n\n| Kabupaten | Pengguna 2024 (Ribu) | Pengguna 2025 (Ribu) | Target 2025 (Ribu) |\n| :--- | ---: | ---: | ---: |\n| Kab. Melati | $40$ | $52$ | $50$ |\n| Kab. Kenanga | $60$ | $75$ | $80$ |\n| Kab. Cempaka | $50$ | $68$ | $65$ |\n| Kab. Teratai | $80$ | $104$ | $100$ |\n| Kab. Flamboyan | $45$ | $54$ | $55$ |\n\nKabupaten manakah yang mengalami **persentase pertumbuhan pengguna aktif tertinggi** dari tahun 2024 ke 2025?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Gunakan rumus persentase pertumbuhan $= \\dfrac{\\text{Pengguna 2025} - \\text{Pengguna 2024}}{\\text{Pengguna 2024}} \\times 100\\%$:\n• Kab. Melati: $\\dfrac{52 - 40}{40} \\times 100\\% = \\dfrac{12}{40} \\times 100\\% = 30\\%$\n• Kab. Kenanga: $\\dfrac{75 - 60}{60} \\times 100\\% = \\dfrac{15}{60} \\times 100\\% = 25\\%$\n• Kab. Cempaka: $\\dfrac{68 - 50}{50} \\times 100\\% = \\dfrac{18}{50} \\times 100\\% = \\mathbf{36\\%}$\n• Kab. Teratai: $\\dfrac{104 - 80}{80} \\times 100\\% = \\dfrac{24}{80} \\times 100\\% = 30\\%$\n• Kab. Flamboyan: $\\dfrac{54 - 45}{45} \\times 100\\% = \\dfrac{9}{45} \\times 100\\% = 20\\%$\nJadi persentase pertumbuhan tertinggi dicapai oleh **Kab. Cempaka** ($36\\%$).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kab. Melati",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pertumbuhan Kab. Melati adalah $\\frac{12}{40} = 30\\%$, di bawah Kab. Cempaka ($36\\%$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kab. Teratai",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski penambahan absolutnya terbesar ($+24$ ribu), persentase pertumbuhannya hanya $\\frac{24}{80} = 30\\%$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kab. Cempaka",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pertumbuhan Kab. Cempaka sebesar $\\frac{68 - 50}{50} \\times 100\\% = 36\\%$, paling tinggi di antara lima kabupaten."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kab. Kenanga",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pertumbuhan Kab. Kenanga sebesar $\\frac{15}{60} = 25\\%$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kab. Flamboyan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pertumbuhan Kab. Flamboyan paling rendah, yakni $\\frac{9}{45} = 20\\%$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-04",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut menyajikan hasil evaluasi kinerja pegawai pada empat bidang di sebuah dinas daerah:\n\n| Bidang | Jumlah Pegawai ($n$) | Rata-rata Skor ($\\bar{x}$) | Skor Minimum |\n| :--- | ---: | ---: | ---: |\n| Perencanaan | $12$ | $85$ | $76$ |\n| Operasional | $20$ | $78$ | $70$ |\n| Pengawasan | $8$ | $90$ | $82$ |\n| Administrasi | $10$ | $80$ | $72$ |\n\nBerapakah **rata-rata skor gabungan** seluruh pegawai pada dinas tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Hitung rata-rata gabungan tertimbang dengan rumus $\\bar{x}_{\\text{gab}} = \\dfrac{\\sum (n_i \\cdot \\bar{x}_i)}{\\sum n_i}$:\n• Total jumlah pegawai: $12 + 20 + 8 + 10 = 50$ orang.\n• Jumlah nilai tiap bidang:\n  – Perencanaan: $12 \\times 85 = 1.020$\n  – Operasional: $20 \\times 78 = 1.560$\n  – Pengawasan: $8 \\times 90 = 720$\n  – Administrasi: $10 \\times 80 = 800$\n• Total seluruh skor: $1.020 + 1.560 + 720 + 800 = 4.100$.\n$$\\bar{x}_{\\text{gab}} = \\frac{4.100}{50} = 82,0$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$80,5$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terlalu rendah karena total skor $4.100$ dibagi $50$ menghasilkan $82,0$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$81,2$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $81,2 \\times 50 = 4.060$, tidak sesuai dengan total skor $4.100$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$82,0$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — $\\frac{1.020 + 1.560 + 720 + 800}{50} = \\frac{4.100}{50} = 82,0$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$83,25$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jebakan merata-ratakan empat angka tanpa bobot jumlah pegawai ($\\frac{85+78+90+80}{4} = 83,25$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "$84,0$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — total skor $4.100$ dibagi $50$ adalah $82,0$, bukan $84,0$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-05",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut menunjukkan volume penyaluran cadangan pangan (dalam ton) oleh empat gudang logistik pada Kuartal I dan Kuartal II:\n\n| Gudang Logistik | Kuartal I (Ton) | Kuartal II (Ton) | Kapasitas Maks (Ton) |\n| :--- | ---: | ---: | ---: |\n| Gudang Utara | $145$ | $175$ | $250$ |\n| Gudang Selatan | $160$ | $185$ | $240$ |\n| Gudang Timur | $120$ | $165$ | $200$ |\n| Gudang Barat | $175$ | $195$ | $260$ |\n\nBerapakah **persentase kenaikan total volume penyaluran** keempat gudang dari Kuartal I ke Kuartal II?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Jumlahkan total penyaluran seluruh gudang pada masing-masing kuartal:\n• Total Kuartal I $= 145 + 160 + 120 + 175 = 600$ ton.\n• Total Kuartal II $= 175 + 185 + 165 + 195 = 720$ ton.\n• Selisih kenaikan $= 720 - 600 = 120$ ton.\nHitung persentase kenaikan terhadap total Kuartal I:\n$$\\%\\text{ Kenaikan} = \\frac{120}{600} \\times 100\\% = 20\\%$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$15\\%$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $15\\%$ dari $600$ ton hanya $90$ ton, sedangkan kenaikan sesungguhnya $120$ ton."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$16,67\\%$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — jebakan membagi selisih dengan total Kuartal II ($\\frac{120}{720} = 16,67\\%$), seharusnya dibagi nilai awal Kuartal I ($600$)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$18\\%$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $18\\%$ dari $600$ ton adalah $108$ ton, bukan $120$ ton."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$20\\%$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — $\\frac{720 - 600}{600} \\times 100\\% = \\frac{120}{600} \\times 100\\% = 20\\%$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "$25\\%$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $25\\%$ dari $600$ ton adalah $150$ ton, melebihi kenaikan aktual $120$ ton."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-06",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut menyajikan target tahunan dan realisasi Semester I penerimaan retribusi daerah dari empat sektor (dalam miliar rupiah):\n\n| Sektor Retribusi | Target Tahunan (Miliar Rp) | Realisasi Semester I (Miliar Rp) | Wajib Retribusi |\n| :--- | ---: | ---: | ---: |\n| Pasar Rakyat | $24$ | $15$ | $1.200$ |\n| Parkir Tepian | $16$ | $10$ | $850$ |\n| Terminal Angkutan | $20$ | $11$ | $400$ |\n| Wisata Daerah | $40$ | $26$ | $650$ |\n\nJika pemerintah daerah menargetkan total penerimaan akhir tahun mencapai **$105\\%$ dari total target tahunan**, berapa miliar rupiah penerimaan yang masih harus dikumpulkan pada Semester II?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Hitung total target dan total realisasi Semester I terlebih dahulu:\n• Total Target Tahunan $= 24 + 16 + 20 + 40 = 100$ miliar rupiah.\n• Sasaran akhir tahun ($105\\%$) $= 105\\% \\times 100 = 105$ miliar rupiah.\n• Total Realisasi Semester I $= 15 + 10 + 11 + 26 = 62$ miliar rupiah.\n• Sisa yang harus dikumpulkan pada Semester II:\n$$105 - 62 = 43\\text{ miliar rupiah}$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Rp38 miliar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Rp38 miliar hanya mencukupi $100\\%$ target ($100 - 62$), belum memasukkan tambahan sasaran $+5\\%$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Rp40 miliar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $62 + 40 = 102$ miliar, masih kurang Rp3 miliar dari sasaran Rp105 miliar."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Rp41 miliar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $62 + 41 = 103$ miliar, belum mencapai $105\\%$ dari Rp100 miliar."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Rp43 miliar",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sasaran akhir tahun Rp105 miliar dikurangi realisasi Semester I Rp62 miliar menyisakan Rp43 miliar."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Rp45 miliar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $62 + 45 = 107$ miliar, melebihi sasaran Rp105 miliar."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-07",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Tabel berikut mencatat jumlah petugas loket dan banyaknya berkas layanan yang diproses per hari pada lima kecamatan:\n\n| Kecamatan | Jumlah Petugas | Berkas Diproses/Hari | Jam Operasional |\n| :--- | ---: | ---: | ---: |\n| Kec. Sukamaju | $6$ | $168$ | $7$ |\n| Kec. Harapan | $8$ | $256$ | $8$ |\n| Kec. Makmur | $5$ | $175$ | $7$ |\n| Kec. Sejahtera | $9$ | $216$ | $6$ |\n| Kec. Sentosa | $7$ | $210$ | $6$ |\n\nBerapakah **selisih rata-rata jumlah berkas yang diproses per petugas per hari** antara kecamatan dengan produktivitas tertinggi dan kecamatan dengan produktivitas terendah?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Hitung produktivitas per petugas per hari $= \\dfrac{\\text{Berkas Diproses/Hari}}{\\text{Jumlah Petugas}}$:\n• Kec. Sukamaju: $\\dfrac{168}{6} = 28$ berkas/petugas\n• Kec. Harapan: $\\dfrac{256}{8} = 32$ berkas/petugas\n• Kec. Makmur: $\\dfrac{175}{5} = \\mathbf{35}$ berkas/petugas (Tertinggi)\n• Kec. Sejahtera: $\\dfrac{216}{9} = \\mathbf{24}$ berkas/petugas (Terendah)\n• Kec. Sentosa: $\\dfrac{210}{7} = 30$ berkas/petugas\nSelisih produktivitas tertinggi dan terendah:\n$$35 - 24 = 11\\text{ berkas per petugas per hari}$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$7$ berkas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $35 - 28 = 7$ hanya membandingkan Kec. Makmur dengan Kec. Sukamaju, padahal terendah adalah Kec. Sejahtera ($24$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$8$ berkas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $32 - 24 = 8$ membandingkan Kec. Harapan ($32$) dengan Kec. Sejahtera ($24$), bukan tertinggi ($35$)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$9$ berkas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — selisih antara $35$ dan $24$ adalah $11$, bukan $9$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$10$ berkas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kurang $1$ berkas dari selisih sebenarnya ($35 - 24 = 11$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "$11$ berkas",
+        "scoreWeight": 5,
+        "rationale": "Tepat — produktivitas tertinggi Kec. Makmur ($35$) dikurangi terendah Kec. Sejahtera ($24$) menghasilkan $11$ berkas."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-08",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Analisis Data Tabel] Lima kandidat inovasi pelayanan publik dinilai berdasarkan tiga kriteria dengan bobot **Dampak ($50\\%$)**, **Keberlanjutan ($30\\%$)**, dan **Efisiensi Biaya ($20\\%$)** sebagaimana disajikan pada tabel berikut:\n\n| Kandidat | Dampak ($50\\%$) | Keberlanjutan ($30\\%$) | Efisiensi Biaya ($20\\%$) |\n| :--- | ---: | ---: | ---: |\n| Inovasi A | $82$ | $80$ | $90$ |\n| Inovasi B | $80$ | $90$ | $85$ |\n| Inovasi C | $86$ | $80$ | $75$ |\n| Inovasi D | $82$ | $85$ | $85$ |\n| Inovasi E | $88$ | $80$ | $85$ |\n\nKandidat inovasi manakah yang meraih **nilai akhir tertimbang tertinggi**?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Hitung nilai akhir tertimbang dengan rumus $S = 0,5(\\text{Dampak}) + 0,3(\\text{Keberlanjutan}) + 0,2(\\text{Efisiensi})$:\n• Inovasi A: $0,5(82) + 0,3(80) + 0,2(90) = 41 + 24 + 18 = 83,0$\n• Inovasi B: $0,5(80) + 0,3(90) + 0,2(85) = 40 + 27 + 17 = 84,0$\n• Inovasi C: $0,5(86) + 0,3(80) + 0,2(75) = 43 + 24 + 15 = 82,0$\n• Inovasi D: $0,5(82) + 0,3(85) + 0,2(85) = 41 + 25,5 + 17 = 83,5$\n• Inovasi E: $0,5(88) + 0,3(80) + 0,2(85) = 44 + 24 + 17 = \\mathbf{85,0}$\nJadi peraih nilai tertimbang tertinggi adalah **Inovasi E** ($85,0$).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Inovasi A",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai tertimbang Inovasi A adalah $83,0$, lebih rendah dari Inovasi E ($85,0$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Inovasi B",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski jumlah mentahnya terbesar ($255$), skor tertimbang Inovasi B hanya $84,0$ karena bobot Dampak ($50\\%$) lebih besar."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Inovasi C",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai tertimbang Inovasi C justru terendah ($82,0$)."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Inovasi D",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai tertimbang Inovasi D sebesar $83,5$, masih di bawah Inovasi E ($85,0$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Inovasi E",
+        "scoreWeight": 5,
+        "rationale": "Tepat — skor tertimbang Inovasi E mencapai $44 + 24 + 17 = 85,0$, tertinggi di antara kelima kandidat."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-09",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Perhatikan nilai besaran $X$ dan $Y$ pada tabel berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| $35\\% \\times 240 - \\sqrt{169}$ | $\\dfrac{5}{7} \\times 84 + 2^3$ |\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "easy",
+    "explanation": "Hitung nilai $X$ dan $Y$ secara terpisah:\n$$X = \\frac{35}{100} \\times 240 - 13 = 84 - 13 = 71$$\n$$Y = \\frac{5}{7} \\times 84 + 8 = 60 + 8 = 68$$\nKarena $71 > 68$, maka hubungan yang benar adalah **$X > Y$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — nilai $X = 71$ lebih besar daripada nilai $Y = 68$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $71$ lebih besar, bukan lebih kecil daripada $68$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kedua besaran memiliki selisih $X - Y = 3$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$X = 2Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $2Y = 136$, sedangkan $X = 71$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — baik $X$ maupun $Y$ bernilai konstan yang dapat dibandingkan secara pasti."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-10",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Diketahui $a$ dan $b$ adalah bilangan riil positif yang memenuhi $a > b > 0$. Perhatikan tabel berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| $\\dfrac{a^2 - b^2}{a + b}$ | $\\dfrac{a^2 + 2ab + b^2}{a + b}$ |\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Sederhanakan kedua bentuk aljabar dengan pemfaktoran (karena $a + b > 0$):\n$$X = \\frac{(a - b)(a + b)}{a + b} = a - b$$\n$$Y = \\frac{(a + b)^2}{a + b} = a + b$$\nHitung selisihnya: $Y - X = (a + b) - (a - b) = 2b$. Karena diketahui $b > 0$, maka $2b > 0$ sehingga pasti **$X < Y$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — untuk $b > 0$, selisih $a - b$ selalu lebih kecil daripada jumlah $a + b$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — $X = a - b$ dan $Y = a + b$; karena $b > 0$, maka $X < Y$ selalu berlaku."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $X = Y$ hanya terjadi jika $b = 0$, padahal diketahui $b > 0$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$2X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $2(a - b) = a + b$ hanya berlaku khusus saat $a = 3b$, tidak berlaku umum untuk semua $a > b > 0$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — syarat $b > 0$ sudah cukup memastikan $a - b < a + b$."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-11",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Sebuah paket audit dapat diselesaikan oleh $12$ analis dalam waktu $15$ hari. Perhatikan besaran $X$ dan $Y$ berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| Lama waktu (dalam hari) yang dibutuhkan $18$ analis berkecepatan sama untuk menyelesaikan paket audit tersebut | Jarak tempuh (dalam km) seorang kurir yang berkendara selama $25$ menit dengan kecepatan tetap $24\\text{ km/jam}$ |\n\nManakah hubungan yang benar antara nilai numerik $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Hitung kedua nilai numerik secara terpisah:\n• **Perbandingan berbalik nilai untuk $X$:**\n$$18 \\cdot X = 12 \\times 15 \\implies X = \\frac{180}{18} = 10$$\n• **Rumus jarak untuk $Y$** ($25\\text{ menit} = \\dfrac{25}{60}\\text{ jam} = \\dfrac{5}{12}\\text{ jam}$):\n$$Y = 24 \\times \\frac{5}{12} = 10$$\nKarena $X = 10$ dan $Y = 10$, maka hubungan yang benar adalah **$X = Y$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keduanya sama-sama bernilai $10$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai $X = 10$ tidak lebih kecil daripada $Y = 10$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — diperoleh $X = \\frac{12 \\times 15}{18} = 10$ dan $Y = 24 \\times \\frac{25}{60} = 10$, sehingga $X = Y$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$X = 2Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $2Y = 20$, sedangkan $X = 10$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kedua besaran bernilai pasti dan dapat dibandingkan langsung."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-12",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Harga awal satu set modul pelatihan sebelum diskon adalah Rp160.000,00. Perhatikan tabel kuantitas $X$ dan $Y$ berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| Total potongan harga (dalam ribuan rupiah) jika modul mendapat diskon bertingkat $25\\%$ lalu tambahan diskon $20\\%$ | Nilai dari $\\dfrac{8^3}{4}$ |\n\nManakah pernyataan hubungan antara $X$ dan $Y$ yang paling tepat?",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Hitung $X$ (potongan harga diskon bertingkat, bukan penjumlahan langsung $25\\% + 20\\%$):\n• Harga akhir $= 160 \\times (1 - 0,25) \\times (1 - 0,20) = 160 \\times 0,75 \\times 0,80 = 160 \\times 0,60 = 96$ ribu rupiah.\n• Total potongan harga $X = 160 - 96 = 64$ (ribu rupiah).\nHitung $Y$:\n$$Y = \\frac{8^3}{4} = \\frac{512}{4} = 128$$\nKarena $X = 64$ dan $Y = 128$, hubungan eksak yang tepat adalah **$2X = Y$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nilai $X = 64$ lebih kecil daripada $Y = 128$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $64$ tidak sama dengan $128$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = 2Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $2Y = 256$, terbalik arah perbandingannya dengan $2X = Y$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$2X = Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — $X = 64$ dan $Y = 128$, sehingga $2(64) = 128$ ($2X = Y$)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kedua kuantitas bernilai pasti sehingga hubungannya dapat ditentukan eksak."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-13",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Diketahui $p$ dan $q$ adalah bilangan riil yang memenuhi persamaan $p^2 = 16$ dan $q = 3$. Perhatikan tabel berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| $2p + 1$ | $2q + 1$ |\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Dari persamaan $p^2 = 16$, terdapat dua kemungkinan nilai $p$ pada himpunan bilangan riil, yaitu $p = 4$ atau $p = -4$, sedangkan $Y = 2(3) + 1 = 7$:\n• Jika $p = 4$, maka $X = 2(4) + 1 = 9$, sehingga $X > Y$.\n• Jika $p = -4$, maka $X = 2(-4) + 1 = -7$, sehingga $X < Y$.\nKarena hubungan dapat bernilai $X > Y$ maupun $X < Y$, maka **hubungan $X$ dan $Y$ tidak dapat ditentukan**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hanya benar jika $p = 4$, tetapi gagal saat $p = -4$ ($X = -7 < 7$)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hanya benar jika $p = -4$, tetapi gagal saat $p = 4$ ($X = 9 > 7$)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — baik untuk $p = 4$ ($X = 9$) maupun $p = -4$ ($X = -7$), nilai $X$ tidak sama dengan $7$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$X + Y = 16$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — hanya berlaku saat $p = 4$ ($9 + 7 = 16$), sedangkan saat $p = -4$ diperoleh $-7 + 7 = 0$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — karena $p = \\pm 4$ menghasilkan $X = 9 > Y$ atau $X = -7 < Y$, sehingga tidak ada satu relasi tunggal yang pasti."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-14",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Sebuah kolam ikan berbentuk persegi panjang berukuran panjang $15\\text{ m}$ dan lebar $8\\text{ m}$, sedangkan sebuah taman berbentuk lingkaran memiliki jari-jari $6\\text{ m}$ (gunakan $\\pi = 3,14$). Perhatikan tabel berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| Luas permukaan kolam persegi panjang ($\\text{m}^2$) | Luas taman lingkaran ($\\text{m}^2$) |\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "medium",
+    "explanation": "Hitung luas kedua bangun datar:\n• Luas persegi panjang:\n$$X = p \\times l = 15 \\times 8 = 120\\text{ m}^2$$\n• Luas lingkaran:\n$$Y = \\pi r^2 = 3,14 \\times 6^2 = 3,14 \\times 36 = 113,04\\text{ m}^2$$\nKarena $120 > 113,04$, maka hubungan yang tepat adalah **$X > Y$**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — luas kolam $X = 120\\text{ m}^2$ lebih besar daripada luas taman $Y = 113,04\\text{ m}^2$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $120$ lebih besar daripada $113,04$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — keduanya berselisih $6,96\\text{ m}^2$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$X = 2Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — $2Y = 226,08\\text{ m}^2$, jauh lebih besar daripada $X = 120\\text{ m}^2$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — semua ukuran serta nilai $\\pi = 3,14$ sudah diketahui pasti."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-NUM-15",
+    "category": "TIU",
+    "subTopicCode": "TIU_NUMERIK",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Perbandingan Kuantitatif] Diketahui $m$ dan $n$ adalah bilangan riil yang memenuhi syarat $0 < m < 1$ dan $n > 1$. Perhatikan tabel berikut:\n\n| $X$ | $Y$ |\n| :---: | :---: |\n| $m^2 + \\dfrac{1}{n}$ | $m + n$ |\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+    "shuffleOptions": false,
+    "difficulty": "hard",
+    "explanation": "Bandingkan suku per suku berdasarkan rentang nilai $m$ dan $n$:\n• Karena $0 < m < 1$, mengalikan kedua ruas $m < 1$ dengan bilangan positif $m$ menghasilkan $m^2 < m$.\n• Karena $n > 1$, maka $\\dfrac{1}{n} < 1 < n$, sehingga pasti $\\dfrac{1}{n} < n$.\nJumlahkan kedua pertidaksamaan searah tersebut:\n$$m^2 + \\frac{1}{n} < m + n \\implies X < Y$$",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "$X > Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — justru setiap suku pada $X$ lebih kecil daripada suku padanannya pada $Y$."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "$X < Y$",
+        "scoreWeight": 5,
+        "rationale": "Tepat — karena $m^2 < m$ (untuk $0 < m < 1$) dan $\\frac{1}{n} < n$ (untuk $n > 1$), jumlahnya pasti memenuhi $X < Y$."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "$X = Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pertidaksamaan bersifat ketat ($<$), sehingga $X$ tidak pernah sama dengan $Y$."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "$X = 2Y$",
+        "scoreWeight": 0,
+        "rationale": "Keliru — karena $Y > 1$ dan $X < 2$, mustahil $X = 2Y$."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — batasan $0 < m < 1$ dan $n > 1$ sudah menjamin $X < Y$ secara mutlak."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-01",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — EYD V] Seorang pranata humas menyunting kalimat untuk siaran pers kementerian mengenai tata kelola layanan kesehatan daerah. Manakah kalimat berikut yang seluruh ejaan kata baku dan huruf kapitalnya **paling sesuai** dengan kaidah EYD Edisi V?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Menurut EYD Edisi V dan KBBI VI:\n• Kata baku yang benar adalah **analisis** (bukan *analisa*), **risiko** (bukan *resiko*), **sistem** (bukan *sistim*), **apotek** (bukan *apotik*), dan **jadwal** (bukan *jadual*).\n• Nama jenis yang tidak diikuti nama geografi spesifik ditulis dengan huruf kecil (mis. *gubernur*, *apotek*), sedangkan unsur nama diri geografi ditulis kapital (mis. *Provinsi Kalimantan Barat*, *Sungai Kapuas*).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Hasil analisis risiko menunjukkan bahwa sistem distribusi obat ke seluruh apotek di Provinsi Kalimantan Barat telah berjalan sesuai jadwal.",
+        "scoreWeight": 5,
+        "rationale": "Tepat — seluruh kata baku (*analisis, risiko, sistem, apotek, jadwal*) dan kapitalisasi nama diri (*Provinsi Kalimantan Barat*) taat kaidah EYD V."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Hasil analisa resiko menunjukkan bahwa sistim distribusi obat ke seluruh apotik di Provinsi Kalimantan Barat telah berjalan sesuai jadual.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — memuat lima bentuk tidak baku (*analisa, resiko, sistim, apotik, jadual*)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Hasil analisis risiko menunjukkan bahwa sistem distribusi obat ke seluruh Apotek di provinsi Kalimantan Barat telah berjalan sesuai jadwal.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kata *apotek* bukan nama diri sehingga tidak dikapitalkan, sedangkan *Provinsi* sebagai bagian nama diri wajib diawali huruf kapital."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Hasil analisis resiko menunjukkan bahwa sistem distribusi obat ke seluruh apotek di Provinsi Kalimantan Barat telah berjalan sesuai jadual.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — masih mengandung bentuk tidak baku *resiko* (seharusnya *risiko*) dan *jadual* (seharusnya *jadwal*)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Hasil analisa risiko menunjukkan bahwa sistem distribusi obat ke seluruh apotik di Provinsi Kalimantan barat telah berjalan sesuai jadwal.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — terdapat kata tidak baku (*analisa, apotik*) dan *Barat* dalam nama provinsi harus diawali huruf kapital."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-02",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — Kalimat Efektif] Perhatikan kalimat tidak efektif dalam draf laporan rapat dinas berikut:\n*\"Dalam rapat koordinasi tersebut membahas mengenai langkah-langkah konkret agar supaya para peserta-peserta mampu merencanakan, pelaksanaan, dan mengevaluasi anggaran secara akuntabel.\"*\n\nPerbaikan kalimat yang paling **efektif, hemat, dan sejajar** sesuai kaidah bahasa Indonesia baku adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Kalimat asal memiliki empat cacat efektivitas: (1) ketiadaan subjek karena preposisi *Dalam* di awal kalimat, (2) pleonasme ganda (*membahas mengenai*, *agar supaya*, *para peserta-peserta*), dan (3) ketidaksejajaran (*merencanakan* [verba], *pelaksanaan* [nomina], *mengevaluasi* [verba]). Perbaikan tepat menghilangkan preposisi pengganggu subjek, menghapus kata mubazir, dan menyamakan bentuk verba aktif *merencanakan, melaksanakan, dan mengevaluasi*.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Dalam rapat koordinasi tersebut membahas langkah konkret agar para peserta mampu merencanakan, melaksanakan, dan mengevaluasi anggaran secara akuntabel.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — preposisi *Dalam* di awal kalimat masih menghilangkan fungsi subjek (*rapat koordinasi* menjadi keterangan)."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Rapat koordinasi tersebut membahas langkah konkret agar para peserta mampu merencanakan, melaksanakan, dan mengevaluasi anggaran secara akuntabel.",
+        "scoreWeight": 5,
+        "rationale": "Tepat — memiliki subjek-predikat jelas, bebas pleonasme, dan ketiga verba (*merencanakan, melaksanakan, mengevaluasi*) paralel."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Rapat koordinasi tersebut membahas mengenai langkah konkret supaya para peserta mampu merencanakan, melaksanakan, dan pengevaluasian anggaran secara akuntabel.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — masih terdapat pleonasme *membahas mengenai* serta ketidaksejajaran pada kata nomina *pengevaluasian*."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Rapat koordinasi tersebut membahas langkah-langkah konkret agar supaya peserta mampu merencanakan, melaksanakan, dan mengevaluasi anggaran secara akuntabel.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penggunaan konjungsi ganda *agar supaya* merupakan pleonasme yang tidak hemat."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Di rapat koordinasi tersebut dibahas mengenai langkah konkret agar para peserta-peserta mampu merencanakan, pelaksanaan, dan mengevaluasi anggaran secara akuntabel.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — masih mengandung pleonasme (*para peserta-peserta*, *dibahas mengenai*) dan ketidaksejajaran (*pelaksanaan*)."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-03",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — Tanda Baca EYD V] Manakah di antara kalimat laporan kedinasan berikut yang menerapkan **tanda baca koma (`,`) dan titik koma (`;`)** secara paling tepat berdasarkan EYD Edisi V?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Menurut EYD Edisi V:\n• Tanda koma dipakai **sebelum** konjungsi intrakalimat pertentangan seperti *tetapi*, *melainkan*, dan *sedangkan*.\n• Tanda koma dipakai **di belakang** ungkapan penghubung antarkalimat di awal kalimat seperti *Oleh karena itu,* dan *Meskipun demikian,*.\n• Tanda koma **tidak** dipakai untuk memisahkan induk kalimat yang mendahului anak kalimat (mis. sebelum *karena* atau *bahwa*).\n• Tanda titik koma dapat memisahkan unsur perincian setara yang sudah mengandung tanda koma.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pelayanan tetap dibuka pada hari libur nasional, karena permohonan warga meningkat tajam; namun petugas bekerja secara bergiliran.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tanda koma tidak digunakan sebelum *karena* bila induk kalimat mendahului anak kalimat, dan *namun* adalah penghubung antarkalimat."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Oleh karena itu instansi perlu mempercepat digitalisasi arsip, agar pelayanan publik semakin transparan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — wajib ada tanda koma setelah penghubung antarkalimat *Oleh karena itu,*, dan tidak perlu koma sebelum *agar*."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Program ini bukan sekadar memenuhi target administratif, melainkan memperkuat kepercayaan publik. Oleh karena itu, setiap unit wajib melaporkan capaiannya secara berkala.",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menempatkan koma sebelum konjungsi *melainkan* serta di belakang penghubung antarkalimat *Oleh karena itu,* sesuai EYD V."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kepala Dinas menyatakan, bahwa anggaran pemeliharaan gedung tidak dipotong melainkan dialihkan ke layanan kesehatan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak boleh memakai koma sebelum *bahwa*, sedangkan sebelum *melainkan* justru wajib diberi tanda koma."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Meskipun demikian; seluruh pegawai tetap diwajibkan mengisi daftar hadir elektronik, sebelum pukul 07.30 WIB.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — setelah *Meskipun demikian* seharusnya tanda koma (bukan titik koma), dan tidak perlu koma sebelum *sebelum pukul 07.30*."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-04",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — Gagasan Utama Wacana] Bacalah paragraf berikut dengan saksama!\n\n*\"Penerapan Sistem Pemerintahan Berbasis Elektronik (SPBE) di berbagai kementerian dan pemerintah daerah sering kali terhambat bukan karena ketiadaan perangkat lunak, melainkan akibat ego sektoral yang membuat ribuan aplikasi tidak saling terhubung. Ketika data kependudukan, kesehatan, dan bantuan sosial tersimpan di pangkalan data terpisah tanpa standar pertukaran baku, warga tetap dipaksa mengunggah berkas identik berulang kali di tiap instansi. Kondisi ini menunjukkan bahwa keberhasilan transformasi digital birokrasi sangat ditentukan oleh interoperabilitas data lintas instansi, bukan sekadar banyaknya aplikasi baru yang diluncurkan.\"*\n\nGagasan utama paragraf tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Paragraf berpola induktif/campuran yang mengerucut pada simpulan di kalimat terakhir: hambatan ego sektoral dan duplikasi pengunggahan berkas oleh warga merupakan penjelasan pendukung untuk menegaskan gagasan pokok bahwa **keberhasilan transformasi digital birokrasi ditentukan oleh interoperabilitas data lintas instansi, bukan sekadar kuantitas aplikasi**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kementerian dan pemerintah daerah kekurangan anggaran untuk membeli perangkat lunak mutakhir",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bertentangan langsung dengan kalimat pertama yang menyatakan hambatan bukan karena ketiadaan perangkat lunak."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Warga Indonesia enggan mengunggah dokumen kependudukan melalui portal layanan daring",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pengunggahan berkas berulang hanyalah dampak (kalimat penjelas), bukan keengganan warga."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pemerintah perlu menghapus seluruh aplikasi kesehatan dan bantuan sosial yang sudah ada",
+        "scoreWeight": 0,
+        "rationale": "Keliru — teks menekankan keterhubungan (interoperabilitas) data, bukan penghapusan total layanan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Keberhasilan transformasi digital birokrasi sangat ditentukan oleh interoperabilitas data lintas instansi, bukan sekadar banyaknya aplikasi",
+        "scoreWeight": 5,
+        "rationale": "Tepat — merangkum inti keseluruhan wacana secara menyeluruh sesuai simpulan utama paragraf."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Peluncuran ribuan aplikasi baru telah berhasil memangkas birokrasi pelayanan publik secara otomatis",
+        "scoreWeight": 0,
+        "rationale": "Keliru — berkebalikan langsung dengan kritik utama dalam teks."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-05",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — Koherensi Paragraf] Bacalah paragraf laporan reformasi birokrasi berikut!\n\n(1) Pembangunan Zona Integritas menuju Wilayah Bebas dari Korupsi menuntut perubahan budaya kerja di seluruh lini pelayanan. (2) Setiap loket layanan wajib menampilkan standar waktu penyelesaian, rincian biaya resmi, serta mekanisme pengaduan yang mudah diakses pemohon. (3) Selain itu, evaluasi survei kepuasan masyarakat dilaksanakan secara berkala untuk mendeteksi celah maladministrasi sejak dini. (4) Gedung arsip di halaman belakang kantor baru saja dicat ulang menggunakan warna krem agar serasi dengan taman kota. (5) Dengan keterbukaan informasi dan pengawasan berkelanjutan tersebut, potensi pungutan liar dapat ditekan secara sistematis.\n\nKalimat manakah yang **merusak koherensi (kalimat sumbang)** dalam paragraf tersebut?",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Paragraf membahas upaya konkret pembangunan Zona Integritas (WBK) melalui transparansi standar layanan, survei kepuasan masyarakat, dan pencegahan pungutan liar (kalimat 1, 2, 3, dan 5). Kalimat (4) membicarakan pengecatan ulang gedung arsip agar serasi dengan taman kota, yang menyimpang dari gagasan utama sehingga merusak kesatuan dan koherensi paragraf.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kalimat (1)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kalimat (1) adalah kalimat topik yang memperkenalkan fokus utama Zona Integritas."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kalimat (2)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kalimat (2) menjelaskan implementasi transparansi pelayanan yang mendukung kalimat (1)."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kalimat (3)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kalimat (3) melanjutkan uraian instrumen pengawasan maladministrasi secara kohesif."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kalimat (5)",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kalimat (5) berfungsi sebagai penegas/simpulan yang mengikat kalimat (1)–(3)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kalimat (4)",
+        "scoreWeight": 5,
+        "rationale": "Tepat — topik warna cat gedung arsip dan keserasian taman kota tidak berkaitan dengan pencegahan korupsi maupun transparansi layanan."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-06",
+    "category": "TWK",
+    "subTopicCode": "TWK_BAHASA_INDONESIA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bahasa Indonesia — Penulisan Preposisi, Bentuk Terikat, dan Partikel EYD V] Manakah kalimat naskah dinas berikut yang menerapkan penulisan kata depan (`di`, `ke`), bentuk terikat (`antar-`, `pasca-`, `non-`), dan partikel (`pun`) secara **paling benar** menurut EYD Edisi V?",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Menurut EYD Edisi V:\n• Kata depan penunjuk tempat (*di kantor*, *ke daerah*) ditulis **terpisah**, sedangkan awalan pasif (*diarsipkan*, *dikelola*) ditulis **serangkai**.\n• Bentuk terikat (*antarinstansi*, *pascabencana*, *nonaktif*, *nontunai*) ditulis **serangkai** dengan kata dasar biasa, dan memakai tanda hubung hanya bila diikuti kata berhuruf kapital (mis. *non-ASN*, *antar-RT*).\n• Partikel *pun* ditulis **terpisah** (mis. *siapa pun*, *apa pun*), kecuali pada kata penghubung yang sudah lazim serangkai (*meskipun*, *walaupun*, *adapun*, *bagaimanapun*).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Koordinasi antarinstansi pada tahap pascabencana di wilayah pesisir tetap melibatkan tenaga non-ASN, dan siapa pun wajib mematuhi prosedur pelaporan.",
+        "scoreWeight": 5,
+        "rationale": "Tepat — *antarinstansi* dan *pascabencana* serangkai, *di wilayah* terpisah, *non-ASN* bertanda hubung sebelum kapital, dan *siapa pun* terpisah sesuai EYD V."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Koordinasi antar instansi pada tahap pasca bencana diwilayah pesisir tetap melibatkan tenaga non ASN, dan siapapun wajib mematuhi prosedur pelaporan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — *antarinstansi* dan *pascabencana* seharusnya serangkai, *di wilayah* terpisah, *non-ASN* memakai tanda hubung, dan *siapa pun* terpisah."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Koordinasi antarinstansi pada tahap pascabencana di wilayah pesisir tetap melibatkan tenaga nonASN, dan siapapun wajib mematuhi prosedur pelaporan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — *non-ASN* wajib memakai tanda hubung sebelum huruf kapital, dan *siapa pun* harus ditulis terpisah."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Koordinasi antar-instansi pada tahap pasca-bencana di wilayah pesisir tetap melibatkan tenaga non-ASN, dan siapa pun wajib mematuhi prosedur pelaporan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — bentuk terikat *antar-* dan *pasca-* tidak menggunakan tanda hubung bila diikuti kata nonkapital (*antarinstansi*, *pascabencana*)."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Koordinasi antarinstansi pada tahap pascabencana diwilayah pesisir tetap melibatkan tenaga non-ASN, dan siapa pun wajib di berikan prosedur pelaporan.",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kata depan *di wilayah* seharusnya terpisah, sedangkan awalan pasif *diberikan* seharusnya serangkai."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-07",
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Integritas — 9 Nilai Integritas KPK] Seorang auditor muda di Inspektorat Daerah menemukan ketidaksesuaian mutu beton pada proyek jembatan desa yang berisiko membahayakan keselamatan warga. Menjelang finalisasi laporan hasil pemeriksaan, seorang pejabat senior menghubunginya secara informal dan menyarankan agar temuan tersebut \"diperhalus\" karena rekanan proyek merupakan kerabat tokoh berpengaruh setempat. Auditor tersebut tetap mencantumkan seluruh temuan faktual beserta rekomendasi perbaikan tuntas dalam laporan resmi. Sikap auditor tersebut paling menonjol mencerminkan nilai integritas KPK berupa...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Dari **9 Nilai Integritas KPK** (Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, Adil), tetap melaporkan kebenaran faktual meskipun menghadapi tekanan kekuasaan, risiko intimidasi, atau ketidaknyamanan karier merupakan wujud nyata nilai **Keberanian** (berani menegakkan kebenaran di bawah tekanan) yang dipadukan dengan **Kejujuran** (menyampaikan data apa adanya tanpa manipulasi).",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Kesederhanaan dan kerja keras dalam menuntaskan jadwal pemeriksaan tepat waktu",
+        "scoreWeight": 0,
+        "rationale": "Keliru — fokus dilema bukan gaya hidup hemat ataupun durasi bekerja keras, melainkan keteguhan menghadapi tekanan kekuasaan."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Keberanian dan kejujuran dalam menegakkan kebenaran faktual meski menghadapi tekanan informal dari pihak berpengaruh",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menolak manipulasi laporan di bawah tekanan atasan/senior merupakan ekspresi puncak nilai Keberanian dan Kejujuran."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Kedisiplinan administratif semata agar format berkas inspektorat seragam dengan tahun lalu",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menyempitkan sikap etis berisiko tinggi menjadi sekadar kepatuhan format administratif."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kepatuhan hierarkis yang mengutamakan hubungan harmonis bersama pejabat senior di lingkungan kerja",
+        "scoreWeight": 0,
+        "rationale": "Keliru — justru auditor menolak kompromi hierarkis yang menyimpang demi kepentingan keselamatan publik."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kesederhanaan dan sikap kompromistis agar konflik kepentingan tidak mencuat ke publik",
+        "scoreWeight": 0,
+        "rationale": "Keliru — auditor tidak bersikap kompromistis; ia tegas menulis temuan apa adanya dalam laporan resmi."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-08",
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Integritas — Konflik Kepentingan] Anda ditunjuk sebagai anggota Kelompok Kerja (Pokja) Pemilihan pengadaan perangkat server senilai Rp2,4 miliar. Saat membuka dokumen penawaran, Anda mengetahui bahwa salah satu perusahaan peserta dimiliki dan dipimpin oleh adik ipar Anda sendiri, dan harga penawarannya kebetulan paling rendah. Mengacu pada prinsip pencegahan konflik kepentingan (UU Administrasi Pemerintahan dan etika ASN), tindakan paling berintegritas yang wajib Anda ambil adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Menurut Pasal 42–43 UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan dan prinsip tata kelola pengadaan bersih, pejabat yang memiliki potensi benturan kepentingan (termasuk hubungan keluarga/semenda dengan peserta tender) **dilarang menetapkan dan/atau melakukan keputusan/tindakan**, serta wajib segera mendeklarasikannya secara tertulis kepada atasan dan mengundurkan diri dari tim penilai paket tersebut agar objektivitas dan kepercayaan publik tetap terjaga—sekalipun penawaran tersebut tampak paling murah.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Tetap menilai seluruh peserta seperti biasa dan langsung memenangkan perusahaan adik ipar karena harganya paling rendah sehingga menghemat uang negara",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meski harga terendah, keterlibatan kerabat dalam penilaian langsung melanggar aturan konflik kepentingan dan merusak legitimasi tender."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Tetap menjadi anggota Pokja tetapi sengaja menggugurkan perusahaan adik ipar tanpa alasan teknis agar Anda tidak dituduh nepotisme",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mendiskualifikasi peserta secara sepihak tanpa dasar objektif justru melanggar keadilan dan menimbulkan maladministrasi."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menyatakan secara tertulis adanya potensi benturan kepentingan kepada atasan/ketua Pokja dan mengundurkan diri dari proses evaluasi paket pengadaan tersebut",
+        "scoreWeight": 5,
+        "rationale": "Tepat — deklarasi terbuka dan pengunduran diri menjaga objektivitas keputusan, mematuhi UU Administrasi Pemerintahan, serta tetap memberi kesempatan adil bagi seluruh peserta."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Merahasiakan hubungan keluarga tersebut dari rekan Pokja sambil berjanji dalam hati untuk menilai secara netral dan profesional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — konflik kepentingan tidak cukup ditangani dengan niat baik pribadi; keterbukaan dan pelepasan kewenangan wajib dilakukan secara prosedural."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Membatalkan seluruh lelang proyek server secara sepihak dan mengusulkan penunjukan langsung kepada perusahaan lain",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pembatalan tender tanpa dasar hukum merugikan kepentingan instansi dan peserta lain yang beritikad baik."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-09",
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Integritas — Gratifikasi Terselubung] Seorang kepala bidang perizinan lingkungan menerima undangan \"lokakarya ramah lingkungan\" di Singapura dari sebuah asosiasi industri yang izin usahanya sedang dalam proses verifikasi di unitnya. Seluruh tiket pesawat kelas bisnis, hotel berbintang lima, serta akomodasi wisata bagi pasangan dan anaknya ditanggung penuh oleh asosiasi tersebut. Apabila ia menolak fasilitas tersebut, alasan hukum dan nilai integritas yang paling tepat mendasarinya adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Berdasarkan Pasal 12B UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001 (UU Tipikor), pemberian fasilitas perjalanan, penginapan, dan wisata yang berhubungan dengan jabatan serta berlawanan dengan kewajiban termasuk **gratifikasi yang dianggap suap** jika tidak ditolak atau tidak dilaporkan ke KPK dalam 30 hari kerja (Pasal 12C). Menolaknya menegakkan **kemandirian** dan **keadilan** dalam menerbitkan izin tanpa ikatan budi.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Fasilitas tersebut sah diterima sepanjang tidak berbentuk uang tunai, sehingga penolakan hanya soal etika kesopanan pribadi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — Penjelasan Pasal 12B UU Tipikor secara tegas mencakup tiket perjalanan, penginapan, dan fasilitas wisata sebagai objek gratifikasi."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Fasilitas tersebut boleh diterima dahulu asalkan izin usaha asosiasi industri ditunda selama satu bulan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menunda proses izin tidak menghapus sifat gratifikasi terlarang yang berkaitan langsung dengan kewenangan jabatan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Penolakan hanya diperlukan bila nilai fasilitas melebihi Rp50 juta dan diliput oleh media massa",
+        "scoreWeight": 0,
+        "rationale": "Keliru — larangan gratifikasi terkait jabatan berlaku tanpa menunggu sorotan media dan tidak memiliki ambang aman Rp50 juta."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pemberian fasilitas perjalanan dan wisata dari pihak yang sedang mengurus perizinan merupakan gratifikasi terlarang yang mencederai kemandirian serta keadilan keputusan jabatan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengaitkan definisi gratifikasi dalam UU Tipikor dengan nilai integritas kemandirian dan keadilan pejabat publik."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Pegawai negeri dilarang mengikuti seluruh bentuk seminar atau lokakarya di luar negeri meskipun dibiayai APBN secara resmi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — perjalanan dinas resmi yang dibiayai negara dan sesuai penugasan diperbolehkan; yang dilarang adalah pembiayaan berkepentingan dari pemohon izin."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-10",
+    "category": "TWK",
+    "subTopicCode": "TWK_INTEGRITAS",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Integritas — Akuntabilitas Fasilitas Negara] Seorang pejabat eselon III menggunakan mobil dinas operasional berpelat merah untuk liburan keluarga ke luar provinsi selama libur panjang. Ketika ditegur pengawas internal, ia berdalih tidak merugikan negara karena seluruh biaya bahan bakar dan tol dibayar memakai uang pribadinya. Analisis integritas yang paling tepat terhadap pembelaan tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Aset negara (kendaraan dinas operasional) dibeli, dirawat, diasuransikan, dan mengalami penyusutan nilai menggunakan anggaran publik khusus untuk menunjang tugas kedinasan. Memakainya untuk keperluan pribadi—sekalipun BBM dibayar sendiri—tetap merupakan **penyalahgunaan wewenang dan fasilitas negara** serta bertentangan dengan nilai integritas **tanggung jawab**, **kedisiplinan**, dan **kesederhanaan** ASN.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Dalih tersebut dapat dibenarkan selama pejabat tidak mengajukan klaim kuitansi perjalanan dinas ke bendahara kantor",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak mengajukan klaim BBM tidak menghapus penyalahgunaan barang milik negara untuk kepentingan privat."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Penggunaan mobil dinas untuk liburan keluarga diperbolehkan asalkan pelat merah diganti sementara dengan pelat hitam pribadi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengganti pelat nomor justru menambah pelanggaran hukum lalu lintas sekaligus menandakan itikad menyembunyikan penyimpangan."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Tindakan tersebut wajar sebagai bentuk kompensasi moral atas beban lembur pejabat struktural pada hari kerja",
+        "scoreWeight": 0,
+        "rationale": "Keliru — aset negara bukan imbalan pribadi; kompensasi pegawai telah diatur secara sah melalui tunjangan kinerja/gaji."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Kesalahan hanya terjadi apabila kendaraan mengalami kecelakaan lalu lintas selama perjalanan liburan berlangsung",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pelanggaran integritas dan tata kelola BMN sudah terjadi sejak aset dinas dipakai di luar peruntukan tugas."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Dalih tersebut keliru karena kendaraan dinas merupakan barang milik negara yang peruntukan, penyusutan, dan pemeliharaannya dibiayai publik sehingga pemakaian pribadi tetap melanggar tanggung jawab serta etika jabatan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menegaskan batas tegas antara aset publik dan kepentingan pribadi serta nilai tanggung jawab, kedisiplinan, dan kesederhanaan ASN."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-11",
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bela Negara — 5 Nilai Dasar Bela Negara] Ketika wabah penyakit menular melanda beberapa distrik terpencil di wilayah perbatasan, seorang dokter ASN dengan sukarela mengajukan diri menjadi bagian tim medis tanggap darurat meski harus meninggalkan kenyamanan keluarga di kota dan menghadapi keterbatasan logistik lapangan selama berbulan-bulan. Tindakan tersebut paling tepat merepresentasikan salah satu dari lima nilai dasar Bela Negara (UU No. 23 Tahun 2019 jo. UU No. 3 Tahun 2002), yaitu...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Lima Nilai Dasar Bela Negara meliputi: (1) Cinta Tanah Air, (2) Sadar Berbangsa dan Bernegara, (3) Setia pada Pancasila sebagai Ideologi Negara, (4) **Rela Berkorban untuk Bangsa dan Negara**, dan (5) Kemampuan Awal Bela Negara. Kesediaan mendahulukan keselamatan masyarakat perbatasan di atas kenyamanan dan kepentingan pribadi secara langsung mencerminkan nilai **Rela Berkorban untuk Bangsa dan Negara**.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Rela berkorban untuk bangsa dan negara dengan mendahulukan keselamatan rakyat di atas kenyamanan pribadi",
+        "scoreWeight": 5,
+        "rationale": "Tepat — pengorbanan waktu, tenaga, dan kenyamanan pribadi demi kemaslahatan warga perbatasan adalah inti nilai rela berkorban."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kemampuan awal bela negara dalam bentuk kesiapan mengikuti pelatihan baris-berbaris dan persenjataan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kasus menyoroti pengabdian medis kemanusiaan yang mengorbankan kenyamanan pribadi, bukan pelatihan kemiliteran."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pemenuhan syarat kenaikan pangkat cepat melalui penugasan sementara di luar kota",
+        "scoreWeight": 0,
+        "rationale": "Keliru — motivasi oportunistis untuk pangkat bukan merupakan nilai dasar bela negara."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Sikap cinta tanah air yang semata-mata diwujudkan lewat kebanggaan terhadap kekayaan wisata alam perbatasan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak menangkap esensi pengorbanan nyata dokter menghadapi risiko wabah demi keselamatan masyarakat."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Kepatuhan formal pada surat perintah atasan karena takut menerima sanksi disiplin kepegawaian",
+        "scoreWeight": 0,
+        "rationale": "Keliru — dokter tersebut mengajukan diri secara sukarela, bukan karena paksaan atau ketakutan sanksi."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-12",
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bela Negara — Ancaman Siber Non-Militer] Sebagai pranata komputer di Dinas Kependudukan, Anda menerima surel mendesak mengatasnamakan \"Pusat Kepegawaian Nasional\" dari alamat domain tidak resmi yang meminta Anda segera memasukkan nama pengguna, kata sandi, serta kode OTP portal basis data kependudukan pada tautan terlampir agar akun tidak diblokir. Langkah nyata **bela negara sesuai profesi ASN** menghadapi ancaman siber tersebut adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Ancaman siber (*phishing*, peretasan data strategis kependudukan) merupakan **ancaman non-militer** yang berpotensi mengganggu kedaulatan digital dan keamanan nasional. Wujud bela negara ASN meliputi kewaspadaan menjaga kerahasiaan kredensial negara, memverifikasi keabsahan informasi via saluran resmi, melaporkan indikasi serangan ke tim tanggap insiden siber (CSIRT/unit TI/BSSN), serta memperingatkan rekan kerja agar tidak menjadi korban.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Segera mengisi kredensial melalui tautan tersebut agar layanan pencetakan dokumen warga tidak terhenti akibat pemblokiran akun",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengeklik tautan *phishing* dan menyerahkan kredensial justru membuka kebocoran data strategis negara."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Tidak mengeklik tautan, memverifikasi lewat kanal resmi instansi, melaporkan indikasi *phishing* ke tim keamanan siber (CSIRT), serta mengingatkan rekan kerja agar waspada",
+        "scoreWeight": 5,
+        "rationale": "Tepat — langkah preventif, koordinatif, dan protektif sesuai standar keamanan informasi serta bela negara profesi menghadapi ancaman non-militer."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Meneruskan surel tersebut beserta tautannya ke grup percakapan seluruh pegawai daerah untuk menanyakan siapa yang sudah mengisinya",
+        "scoreWeight": 0,
+        "rationale": "Keliru — meneruskan tautan berbahaya secara mentah justru berisiko membuat pegawai lain tidak sengaja mengekliknya."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menghapus surel secara diam-diam tanpa memberi tahu unit TI karena merasa akun pribadi Anda sendiri sudah aman",
+        "scoreWeight": 0,
+        "rationale": "Keliru — sikap individualistis membuat rekan kerja lain tetap rentan terkena serangan yang sama."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Membalas surel pengirim dengan kata-kata keras menggunakan alamat surel resmi dinas agar pelaku jera",
+        "scoreWeight": 0,
+        "rationale": "Keliru — membalas surel *phishing* mengonfirmasi keaktifan alamat surel resmi kepada penyerang dan tidak menghentikan ancaman sistemik."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-13",
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bela Negara — Ancaman Disinformasi & Perang Informasi] Menjelang penyaluran bantuan sosial di kabupaten multietnis, beredar luas video rekayasa kecerdasan buatan (*deepfake*) di grup pesan warga yang memalsukan suara pejabat daerah seolah-olah hanya kelompok etnis tertentu yang berhak menerima bantuan. Ketegangan sosial mulai meningkat di beberapa kecamatan. Sebagai ASN bidang komunikasi publik, tindakan bela negara non-militer yang paling tepat adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Disinformasi bernuansa SARA berbasis rekayasa digital adalah ancaman non-militer yang menyasar persatuan bangsa (aspek ideologi dan sosial budaya). Respons bela negara ASN yang terukur mencakup verifikasi cepat bersama tim teknis, penerbitan klarifikasi terbuka berbasis data penyaluran yang transparan melalui kanal resmi dan tokoh masyarakat lintas kelompok, serta pelaporan penyebaran konten manipulatif kepada aparat berwenang sesuai hukum.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Membiarkan isu tersebut mereda sendiri karena klarifikasi resmi justru dikhawatirkan membuat video semakin terkenal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pembiaran di tengah eskalasi ketegangan SARA berisiko memicu konflik horizontal nyata di masyarakat."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Menunda penyaluran bantuan sosial di seluruh kecamatan tanpa batas waktu hingga seluruh warganet berhenti membicarakannya",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menghentikan layanan publik justru merugikan warga miskin yang berhak dan memperparah ketidakpercayaan sosial."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Membuat akun media sosial anonim untuk berdebat langsung dengan para penyebar video di kolom komentar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — debat emosional lewat akun anonim tidak memiliki otoritas faktual dan melanggar etika komunikasi ASN."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Segera memverifikasi keaslian video, menyiarkan klarifikasi faktual disertai data penerima bantuan yang transparan bersama tokoh lintas etnis, serta melaporkannya kepada otoritas penegak hukum",
+        "scoreWeight": 5,
+        "rationale": "Tepat — meredam konflik sosial secara proaktif, transparan, kolaboratif, dan taat koridor hukum demi menjaga keutuhan persatuan bangsa."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Meminta seluruh warga mematikan sambungan internet di kecamatan selama satu pekan penuh",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tidak realistis, melampaui kewenangan ASN daerah, dan tidak menjawab kebutuhan klarifikasi data publik."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-14",
+    "category": "TWK",
+    "subTopicCode": "TWK_BELA_NEGARA",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Bela Negara — Pengabdian Sesuai Profesi] Seorang penyuluh pertanian ASN yang bertugas di kecamatan perbatasan darat mendampingi kelompok tani mengembangkan varietas padi lokal tahan kekeringan serta membangun lumbung pangan desa. Berkat inisiatif tersebut, pasokan beras lokal tercukupi sehingga warga perbatasan tidak lagi bergantung pada beras selundupan dari negara tetangga. Berdasarkan Pasal 9 ayat (2) UU No. 3 Tahun 2002 tentang Pertahanan Negara, tindakan penyuluh tersebut merupakan wujud bela negara melalui...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Pasal 9 ayat (2) UU No. 3 Tahun 2002 menetapkan empat jalur keikutsertaan warga negara dalam upaya bela negara: (1) pendidikan kewarganegaraan, (2) pelatihan dasar kemiliteran secara wajib, (3) pengabdian sebagai prajurit TNI, dan (4) **pengabdian sesuai dengan profesi**. Upaya penyuluh pertanian memperkuat kemandirian pangan wilayah perbatasan adalah wujud konkret pengabdian sesuai profesi yang menopang ketahanan nasional bidang ekonomi-pangan.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Pengabdian sesuai dengan profesi yang secara langsung memperkuat ketahanan pangan dan kemandirian ekonomi wilayah perbatasan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — sesuai langsung dengan jalur *pengabdian sesuai dengan profesi* pada Pasal 9 ayat (2) huruf d UU No. 3 Tahun 2002."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Pelatihan dasar kemiliteran wajib bagi aparatur sipil di kawasan terluar",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kegiatan pendampingan varietas padi dan lumbung pangan bukan merupakan pelatihan kemiliteran."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Operasi militer selain perang yang hanya boleh dijalankan oleh prajurit aktif TNI",
+        "scoreWeight": 0,
+        "rationale": "Keliru — peran tersebut dijalankan oleh ASN penyuluh pertanian dalam kerangka bela negara sipil sesuai profesi."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pendidikan kewarganegaraan formal di lingkungan perguruan tinggi negeri",
+        "scoreWeight": 0,
+        "rationale": "Keliru — inisiatif berlangsung melalui praktik pendampingan profesi di lapangan, bukan perkuliahan formal."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Tindakan proteksionisme sempit yang melanggar seluruh perjanjian perdagangan lintas batas",
+        "scoreWeight": 0,
+        "rationale": "Keliru — memberdayakan petani lokal dan mengurangi ketergantungan pada barang selundupan justru memperkuat kedaulatan ekonomi sah."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-15",
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Nasionalisme — Pengutamaan Produk Dalam Negeri] Dalam pengadaan alat kesehatan dasar untuk 20 puskesmas, Pejabat Pembuat Komitmen (PPK) dihadapkan pada dua penawaran yang sama-sama lolos uji mutu klinis Kementerian Kesehatan: produk impor berharga Rp960 juta dan produk industri dalam negeri bersertifikat Tingkat Komponen Dalam Negeri (TKDN) $58\\%$ berharga Rp1 miliar (masih di bawah pagu HPS). Mengacu pada semangat nasionalisme ekonomi dan kebijakan P3DN, keputusan yang paling tepat adalah...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Nasionalisme dalam pengelolaan APBN/APBD diwujudkan melalui keberpihakan terukur pada kemandirian industri nasional (kebijakan Peningkatan Penggunaan Produk Dalam Negeri / P3DN dan preferensi harga TKDN dalam Perpres PBJ). Ketika produk dalam negeri bersertifikat TKDN tinggi telah memenuhi standar mutu klinis dan masih dalam batas HPS serta margin preferensi wajar ($4,2\\%$), memilihnya mendorong penciptaan lapangan kerja dan kedaulatan ekonomi nasional tanpa mengorbankan keselamatan pasien.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Memilih produk impor semata-mata karena selisih harga Rp40 juta lebih rendah tanpa mempertimbangkan kewajiban penggunaan produk dalam negeri",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mengabaikan amanat kebijakan P3DN dan ketentuan preferensi harga untuk produk ber-TKDN tinggi yang telah lolos uji mutu."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Memilih produk dalam negeri bersertifikat TKDN $58\\%$ sesuai ketentuan preferensi harga P3DN karena telah memenuhi standar mutu klinis dan menggerakkan kemandirian industri nasional",
+        "scoreWeight": 5,
+        "rationale": "Tepat — menyelaraskan akuntabilitas mutu, kepatuhan aturan pengadaan/P3DN, dan penguatan ekonomi nasional."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Membeli produk lokal tanpa memperhatikan sertifikat uji mutu klinis asalkan dibuat oleh perusahaan domestik",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nasionalisme ekonomi tetap wajib menjunjung standar keselamatan dan mutu layanan kesehatan masyarakat."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Membagi paket secara informal tanpa prosedur tender agar kedua penyedia sama-sama memperoleh keuntungan",
+        "scoreWeight": 0,
+        "rationale": "Keliru — memecah paket secara informal melanggar prinsip persaingan sehat dan akuntabilitas pengadaan barang/jasa."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Menunda pengadaan alat kesehatan puskesmas hingga tahun anggaran berikutnya sampai produk lokal lebih murah dari seluruh barang impor",
+        "scoreWeight": 0,
+        "rationale": "Keliru — penundaan merugikan pelayanan kesehatan masyarakat padahal produk ber-TKDN sudah tersedia dan berada di bawah HPS."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-16",
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Nasionalisme — Nasionalisme Inklusif vs Chauvinisme] Dalam forum kerja sama riset maritim kawasan ASEAN, seorang delegasi muda mengusulkan agar Indonesia menolak seluruh transfer teknologi dari negara mitra dan memboikot tim peneliti asing dengan alasan bangsa Indonesia jauh lebih unggul dari bangsa mana pun. Ditinjau dari konsepsi nasionalisme Pancasila, pandangan tersebut keliru karena...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Nasionalisme Indonesia berlandaskan Sila Persatuan Indonesia yang bersenyawa dengan Sila Kemanusiaan yang Adil dan Beradab: **cinta tanah air yang inklusif, bermartabat, dan tetap terbuka pada kerja sama setara antarbangsa**. Mengagung-agungkan bangsa sendiri secara sempit sambil merendahkan atau menolak bangsa lain bukan nasionalisme Pancasila, melainkan **chauvinisme** yang justru merugikan kepentingan kemajuan nasional.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Nasionalisme mewajibkan Indonesia menyerahkan pengelolaan seluruh sumber daya maritim kepada konsorsium internasional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — kerja sama setara tetap menjunjung kedaulatan nasional, bukan menyerahkan pengelolaan kekayaan negara."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Kerja sama riset internasional hanya diperbolehkan apabila seluruh biayanya ditanggung oleh negara mitra",
+        "scoreWeight": 0,
+        "rationale": "Keliru — prinsip kemitraan setara tidak diukur dari ketergantungan pembiayaan sepihak."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Sikap mengagungkan bangsa sendiri secara sempit dan merendahkan bangsa lain merupakan chauvinisme yang bertentangan dengan nasionalisme Pancasila yang inklusif dan menjunjung kemanusiaan",
+        "scoreWeight": 5,
+        "rationale": "Tepat — membedakan secara jernih antara nasionalisme Pancasila (terbuka, bermartabat, saling menghormati) dan chauvinisme yang sempit."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Semangat nasionalisme sudah tidak relevan lagi diterapkan dalam era globalisasi dan perdagangan bebas modern",
+        "scoreWeight": 0,
+        "rationale": "Keliru — nasionalisme justru tetap vital menjaga kepentingan nasional di era globalisasi, namun bukan dalam bentuk chauvinisme."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Delegasi muda seharusnya mengutamakan kepentingan negara mitra di atas kedaulatan riset nasional Indonesia",
+        "scoreWeight": 0,
+        "rationale": "Keliru — menolak chauvinisme tidak berarti mengorbankan kedaulatan dan kepentingan strategis bangsa sendiri."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-17",
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Nasionalisme — Identitas Nasional & Kebudayaan Daerah] Dinas Kebudayaan bersama Dinas Pendidikan di sebuah kabupaten mengembangkan kamus digital bahasa daerah yang terancam punah, mengintegrasikan seni tenun lokal ke muatan lokal sekolah, serta memfasilitasi pendaftaran indikasi geografis motif tenun tersebut di tingkat nasional. Langkah kolaboratif ini memperkuat nasionalisme Indonesia terutama dalam dimensi...",
+    "shuffleOptions": true,
+    "difficulty": "medium",
+    "explanation": "Pasal 32 ayat (1) dan (2) UUD NRI Tahun 1945 menegaskan bahwa negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia serta menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional. Pelestarian bahasa daerah dan perlindungan hukum kekayaan intelektual (indikasi geografis) kriya lokal memperkokoh **identitas nasional berbasis kebhinnekaan** sekaligus mencegah klaim/kepunahan warisan budaya bangsa.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Penyeragaman seluruh bahasa daerah menjadi satu dialek tunggal agar komunikasi administratif lebih cepat",
+        "scoreWeight": 0,
+        "rationale": "Keliru — justru program ini merawat keberagaman bahasa daerah agar tidak punah, bukan menyeragamkannya."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Penguatan sentimen etnosentrisme agar masyarakat daerah tidak lagi mempelajari bahasa Indonesia baku",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pelestarian bahasa daerah berjalan berdampingan dengan bahasa Indonesia sebagai bahasa persatuan, bukan menggantikannya."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Pembatasan akses produk budaya lokal agar tidak pernah dikenal oleh masyarakat luar provinsi",
+        "scoreWeight": 0,
+        "rationale": "Keliru — pendaftaran indikasi geografis dan digitalisasi justru melindungi sekaligus mempromosikan warisan budaya secara sah."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Pelestarian jati diri dan kekayaan budaya daerah sebagai fondasi identitas nasional serta perlindungan hukum warisan bangsa dalam bingkai Bhinneka Tunggal Ika",
+        "scoreWeight": 5,
+        "rationale": "Tepat — selaras dengan Pasal 32 UUD NRI 1945 bahwa puncak-puncak kebudayaan dan bahasa daerah merupakan fondasi kebudayaan nasional."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Penggantian seluruh mata pelajaran sains dan teknologi di sekolah dengan pelatihan kerajinan tradisional",
+        "scoreWeight": 0,
+        "rationale": "Keliru — seni tenun hanya diintegrasikan ke muatan lokal, bukan menggantikan kurikulum sains dan teknologi."
+      }
+    ]
+  },
+  {
+    "seedKey": "GF-TWK-18",
+    "category": "TWK",
+    "subTopicCode": "TWK_NASIONALISME",
+    "applicableEditions": [
+      "2026",
+      "2024",
+      "2019"
+    ],
+    "stem": "[Nasionalisme — Pengutamaan Kepentingan Bangsa di Atas Ego Kedaerahan] Saat gempa bumi besar memutus jalur logistik di Provinsi S, cadangan beras di gudang logistik Provinsi T masih surplus dan cukup untuk kebutuhan lokal selama tujuh bulan ke depan. Sebagian kelompok kepentingan di Provinsi T mendesak pemerintah daerah melarang seluruh pengiriman stok pangan keluar wilayah provinsi dengan alasan \"daerah sendiri harus didahulukan secara mutlak\". Sikap kebijakan yang paling mencerminkan semangat nasionalisme dan keutuhan NKRI adalah...",
+    "shuffleOptions": true,
+    "difficulty": "hard",
+    "explanation": "Nasionalisme dalam negara kesatuan (NKRI) menuntut **pengutamaan keselamatan dan kepentingan bangsa di atas ego kedaerahan (*provinsialisme*)**. Selama ketahanan pangan lokal tetap terjaga secara terukur, menyalurkan sebagian surplus cadangan pangan secara terkoordinasi untuk membantu warga terdampak bencana di provinsi tetangga merupakan wujud solidaritas kebangsaan, sila ketiga Persatuan Indonesia, dan keadilan sosial.",
+    "options": [
+      {
+        "canonicalLabel": "A",
+        "optionText": "Mengikuti desakan larangan pengiriman total agar popularitas pemerintah daerah meningkat di kalangan warga lokal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — mencerminkan ego kedaerahan sempit (*provinsialisme*) yang mencederai solidaritas kebangsaan dalam NKRI."
+      },
+      {
+        "canonicalLabel": "B",
+        "optionText": "Mengirimkan seluruh $100\\%$ cadangan pangan Provinsi T tanpa perhitungan stok pengaman hingga memicu kelangkaan lokal",
+        "scoreWeight": 0,
+        "rationale": "Keliru — tindakan tanpa kalkulasi logistik justru menciptakan krisis baru; kebijakan publik harus terukur dan bertanggung jawab."
+      },
+      {
+        "canonicalLabel": "C",
+        "optionText": "Menjual kelebihan stok beras kepada provinsi terdampak bencana dengan harga jauh di atas pasar untuk menambah PAD",
+        "scoreWeight": 0,
+        "rationale": "Keliru — memanfaatkan musibah saudara sebangsa untuk mengambil keuntungan berlebihan bertentangan dengan nilai kemanusiaan dan persatuan."
+      },
+      {
+        "canonicalLabel": "D",
+        "optionText": "Menolak berkoordinasi dengan pemerintah pusat karena urusan cadangan pangan sepenuhnya hak otonomi tertutup daerah",
+        "scoreWeight": 0,
+        "rationale": "Keliru — otonomi daerah berjalan dalam kerangka NKRI dan sinergi penanganan darurat bencana nasional."
+      },
+      {
+        "canonicalLabel": "E",
+        "optionText": "Berkoordinasi dengan pemerintah pusat dan provinsi terdampak untuk menyalurkan sebagian surplus pangan secara terukur sambil tetap menjaga stok pengaman daerah",
+        "scoreWeight": 5,
+        "rationale": "Tepat — mengutamakan solidaritas kebangsaan dan keselamatan rakyat lintas provinsi secara terencana tanpa mengabaikan ketahanan lokal."
+      }
+    ]
+  }
+]

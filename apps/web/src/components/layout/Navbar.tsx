@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Award,
   BarChart3,
+  BookOpen,
   BookOpenCheck,
   ClipboardCheck,
   LogIn,
@@ -29,6 +30,7 @@ export function Navbar() {
 
   const navLinks = [
     { to: '/', label: 'Beranda', icon: Award, matchPrefix: '/' },
+    { to: '/materi', label: 'Materi', icon: BookOpen, matchPrefix: '/materi' },
     {
       to: '/briefing/full_cat',
       label: 'Simulasi',

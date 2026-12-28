@@ -15,6 +15,13 @@
       "when": 1797842355831,
       "tag": "0001_wide_marvel_apes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798443780235,
+      "tag": "0002_short_iron_monger",
+      "breakpoints": true
     }
   ]
 }

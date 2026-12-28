@@ -1055,8 +1055,8 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     }
   });
 
-  it('12. Seeds all 1,303 questions idempotently, exposes official Empat Konsensus Kebangsaan name, and enforces KepmenPANRB 674/2026 isolation', async () => {
-    // 1. All-editions taxonomy exposes >= 1,303 published questions and official 2026 TWK sub-topic name
+  it('12. Seeds all 1,363 questions idempotently, exposes official Empat Konsensus Kebangsaan name, and enforces KepmenPANRB 674/2026 isolation', async () => {
+    // 1. All-editions taxonomy exposes >= 1,363 published questions and official 2026 TWK sub-topic name
     const taxAllRes = await app.inject({ method: 'GET', url: '/api/v1/taxonomy' });
     expect(taxAllRes.statusCode).toBe(200);
     const taxAll = taxAllRes.json() as {
@@ -1064,28 +1064,28 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
       categoryTotals: { TWK: number; TIU: number; TKP: number };
       subTopics: Array<{ code: string; name: string; publishedCount: number }>;
     };
-    expect(taxAll.totalPublished).toBeGreaterThanOrEqual(1303);
-    expect(taxAll.categoryTotals.TWK).toBeGreaterThanOrEqual(363);
-    expect(taxAll.categoryTotals.TIU).toBeGreaterThanOrEqual(420);
+    expect(taxAll.totalPublished).toBeGreaterThanOrEqual(1363);
+    expect(taxAll.categoryTotals.TWK).toBeGreaterThanOrEqual(381);
+    expect(taxAll.categoryTotals.TIU).toBeGreaterThanOrEqual(462);
     expect(taxAll.categoryTotals.TKP).toBeGreaterThanOrEqual(520);
     const empatKonsensus = taxAll.subTopics.find((s) => s.code === 'TWK_PILAR_NEGARA');
     expect(empatKonsensus?.name).toBe('Empat Konsensus Kebangsaan');
 
-    // 2. Per-edition taxonomy counts reflect KepmenPANRB 674/2026 (1,015 remade + 57 HOTS + curated 2026) vs 2024 vs 2019
+    // 2. Per-edition taxonomy counts reflect KepmenPANRB 674/2026 (including +60 gap-fill questions)
     const tax2026Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2026' });
     expect(tax2026Res.statusCode).toBe(200);
     const tax2026 = tax2026Res.json() as {
       totalPublished: number;
       categoryTotals: { TWK: number; TIU: number; TKP: number };
     };
-    expect(tax2026.totalPublished).toBeGreaterThanOrEqual(1196);
-    expect(tax2026.categoryTotals.TWK).toBeGreaterThanOrEqual(324);
-    expect(tax2026.categoryTotals.TIU).toBeGreaterThanOrEqual(354);
+    expect(tax2026.totalPublished).toBeGreaterThanOrEqual(1256);
+    expect(tax2026.categoryTotals.TWK).toBeGreaterThanOrEqual(342);
+    expect(tax2026.categoryTotals.TIU).toBeGreaterThanOrEqual(396);
     expect(tax2026.categoryTotals.TKP).toBeGreaterThanOrEqual(517);
 
     const tax2024Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2024' });
     expect(tax2024Res.statusCode).toBe(200);
-    expect(tax2024Res.json().totalPublished).toBeGreaterThanOrEqual(1292);
+    expect(tax2024Res.json().totalPublished).toBeGreaterThanOrEqual(1332);
 
     const tax2019Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2019' });
     expect(tax2019Res.statusCode).toBe(200);
@@ -1093,7 +1093,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
       totalPublished: number;
       subTopics: Array<{ code: string; publishedCount: number }>;
     };
-    expect(tax2019.totalPublished).toBeGreaterThanOrEqual(1193);
+    expect(tax2019.totalPublished).toBeGreaterThanOrEqual(1233);
     expect(tax2019.subTopics.find((s) => s.code === 'TKP_ANTI_RADIKALISME')?.publishedCount).toBe(0);
 
     // 3. DB-level verification: ZERO non-2026 remade or HOTS questions carry '2026'
@@ -1121,5 +1121,67 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     // 4. Re-running runSeed() on an already-seeded DB is 100% idempotent (inserts 0 duplicates)
     const reseedSummary = await runSeed(dbConn.db);
     expect(reseedSummary.questionsInserted).toBe(0);
+  });
+
+  it('13. Study Progress Checklist Sync API enforces RBAC and supports idempotent toggle and guest batch merge', async () => {
+    // 1. Guest rejected with 401
+    const unauthGet = await app.inject({ method: 'GET', url: '/api/v1/me/study-progress' });
+    expect(unauthGet.statusCode).toBe(401);
+    const unauthPut = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      payload: { itemKey: 'skd:twk_integritas:9nilai', completed: true },
+    });
+    expect(unauthPut.statusCode).toBe(401);
+
+    const userCookie = await loginAs(env.SEED_USER_EMAIL, env.SEED_USER_PASSWORD);
+
+    // 2. Initial empty state
+    const initial = await app.inject({
+      method: 'GET',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+    });
+    expect(initial.statusCode).toBe(200);
+    expect(initial.json()).toEqual({ completedKeys: [] });
+
+    // 3. Batch merge (simulating guest localStorage merge upon login)
+    const merged = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+      payload: {
+        completedKeys: [
+          'skd:twk_integritas:9nilai',
+          'skb:koperasi:shu',
+          'skd:twk_integritas:9nilai', // duplicate handled idempotently
+        ],
+      },
+    });
+    expect(merged.statusCode).toBe(200);
+    expect(merged.json()).toEqual({
+      completedKeys: ['skb:koperasi:shu', 'skd:twk_integritas:9nilai'],
+    });
+
+    // 4. Single toggle off + toggle on
+    const toggledOff = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+      payload: { itemKey: 'skb:koperasi:shu', completed: false },
+    });
+    expect(toggledOff.statusCode).toBe(200);
+    expect(toggledOff.json()).toEqual({ completedKeys: ['skd:twk_integritas:9nilai'] });
+
+    const toggledOn = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+      payload: { itemKey: 'skb:kemenkum:uu12', completed: true },
+    });
+    expect(toggledOn.statusCode).toBe(200);
+    expect(toggledOn.json()).toEqual({
+      completedKeys: ['skb:kemenkum:uu12', 'skd:twk_integritas:9nilai'],
+    });
   });
 });

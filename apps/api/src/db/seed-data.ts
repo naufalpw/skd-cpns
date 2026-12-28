@@ -8,6 +8,7 @@ import { TKP_EXTRA_SEED_QUESTIONS } from './seed-questions-tkp-extra';
 import { LEGACY_EDITION_SEED_QUESTIONS } from './seed-questions-legacy-editions';
 import { loadRemadeSkdQuestions } from './seed-questions-remade';
 import { loadRemadeHotsQuestions } from './seed-questions-hots-remade';
+import { loadGapFill2026Questions } from './seed-questions-gap-2026';
 
 export interface SeedSubTopic {
   category: Category;
@@ -469,4 +470,5 @@ export const SEED_QUESTIONS: SeedQuestion[] = [
   ...LEGACY_EDITION_SEED_QUESTIONS,
   ...loadRemadeSkdQuestions(),
   ...loadRemadeHotsQuestions(),
+  ...loadGapFill2026Questions(),
 ];

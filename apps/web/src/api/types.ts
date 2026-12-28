@@ -343,3 +343,7 @@ export interface AdminReportItem {
     subTopicName: string;
   };
 }
+
+export interface StudyProgressResponse {
+  completedKeys: string[];
+}

@@ -13,6 +13,7 @@ import { HistoryPage } from './pages/HistoryPage';
 import { LandingPage } from './pages/LandingPage';
 import { ResultPage } from './pages/ResultPage';
 import { ReviewPage } from './pages/ReviewPage';
+import { StudyHubPage } from './pages/StudyHubPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminImportPage } from './pages/admin/AdminImportPage';
 import { AdminLayout } from './pages/admin/AdminLayout';
@@ -50,6 +51,7 @@ function AnimatedRoutes() {
     <PageTransition key={routeKey}>
       <Routes location={location}>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/materi" element={<StudyHubPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/briefing/:mode" element={<BriefingPage />} />
         <Route path="/drill" element={<DrillSetupPage />} />

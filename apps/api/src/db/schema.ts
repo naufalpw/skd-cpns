@@ -319,3 +319,20 @@ export const questionReports = pgTable(
     index('idx_question_reports_question_id').on(table.questionId),
   ],
 );
+
+// --- Study Hub Checklist Progress (Cross-Device Sync for Authenticated Users) ---
+export const userStudyProgress = pgTable(
+  'user_study_progress',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    itemKey: varchar('item_key', { length: 120 }).notNull(),
+    completed: boolean('completed').notNull().default(true),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.itemKey] }),
+    index('idx_user_study_progress_user').on(table.userId),
+  ],
+);

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 590" width="660" height="590" role="img" aria-label="Matriks 3x3 penggabungan kuadran lingkaran biru dan pola Latin square simbol pusat">
+  <rect width="660" height="590" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Penalaran Matriks 3×3 — Pilih satu gambar (A–E) untuk melengkapi kotak (?)</text>
+
+  <g transform="translate(150, 44)">
+    <g transform="translate(0, 0)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="6.5" fill="#ea580c"/>
+    </g>
+    <g transform="translate(127, 0)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <rect x="47" y="47" width="12" height="12" rx="1.5" fill="#16a34a"/>
+    </g>
+    <g transform="translate(254, 0)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="53,46 60.5,59 45.5,59" fill="#0f172a"/>
+    </g>
+    <g transform="translate(0, 120)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <rect x="47" y="47" width="12" height="12" rx="1.5" fill="#16a34a"/>
+    </g>
+    <g transform="translate(127, 120)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="53,46 60.5,59 45.5,59" fill="#0f172a"/>
+    </g>
+    <g transform="translate(254, 120)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="6.5" fill="#ea580c"/>
+    </g>
+    <g transform="translate(0, 240)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="53,46 60.5,59 45.5,59" fill="#0f172a"/>
+    </g>
+    <g transform="translate(127, 240)">
+      <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="6.5" fill="#ea580c"/>
+    </g>
+    <g transform="translate(254, 240)">
+      <rect width="106" height="106" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <text x="53" y="68" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800" fill="#2563eb">?</text>
+    </g>
+  </g>
+
+  <line x1="28" y1="412" x2="632" y2="412" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="330" y="434" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">PILIHAN GAMBAR (A – E)</text>
+
+  <g transform="translate(28, 448)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 17 53 A 36 36 0 0 1 53 17 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <rect x="47" y="47" width="12" height="12" rx="1.5" fill="#16a34a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">A</text>
+  </g>
+  <g transform="translate(152, 448)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="6.5" fill="#ea580c"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">B</text>
+  </g>
+  <g transform="translate(276, 448)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <rect x="47" y="47" width="12" height="12" rx="1.5" fill="#16a34a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">C</text>
+  </g>
+  <g transform="translate(400, 448)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 89 53 A 36 36 0 0 1 53 89 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <rect x="47" y="47" width="12" height="12" rx="1.5" fill="#16a34a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">D</text>
+  </g>
+  <g transform="translate(524, 448)">
+    <rect width="106" height="106" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+      <circle cx="53" cy="53" r="36" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M 53 53 L 53 17 A 36 36 0 0 1 89 53 Z" fill="#2563eb"/>
+      <path d="M 53 53 L 53 89 A 36 36 0 0 1 17 53 Z" fill="#2563eb"/>
+      <line x1="17" y1="53" x2="89" y2="53" stroke="#0f172a" stroke-width="1.8"/>
+      <line x1="53" y1="17" x2="53" y2="89" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="53" cy="53" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="53,46 60.5,59 45.5,59" fill="#0f172a"/>
+    <text x="53" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" fill="#0f172a">E</text>
+  </g>
+</svg>

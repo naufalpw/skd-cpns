@@ -8,6 +8,7 @@ import {
   Calendar,
   Clock,
   Info,
+  Layers,
   Maximize2,
   Play,
   ShieldAlert,
@@ -16,7 +17,7 @@ import {
 } from 'lucide-react';
 import { CATEGORY_LABELS, type Category } from '@skd/shared';
 import { apiFetch, getFriendlyErrorMessage } from '../api/client';
-import type { ActiveRulesResponse } from '../api/types';
+import type { ActiveRulesResponse, TryoutPackagesResponse } from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
@@ -31,6 +32,8 @@ export function BriefingPage() {
   const [wantFullscreen, setWantFullscreen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const requestedPackageId = resolvedMode === 'full_cat' ? searchParams.get('package') : null;
+
   const {
     data,
     isLoading,
@@ -42,10 +45,24 @@ export function BriefingPage() {
     queryFn: () => apiFetch<ActiveRulesResponse>('/api/v1/rules/active'),
   });
 
+  const { data: tryoutData } = useQuery({
+    queryKey: ['tryout-packages', user?.id ?? 'guest'],
+    queryFn: () => apiFetch<TryoutPackagesResponse>('/api/v1/tryout-packages'),
+    enabled: resolvedMode === 'full_cat',
+  });
+
+  const selectedPackage =
+    resolvedMode === 'full_cat' && tryoutData?.packages.length
+      ? (tryoutData.packages.find((p) => p.id === requestedPackageId || p.code === requestedPackageId) ??
+          tryoutData.packages[0] ??
+          null)
+      : null;
+
   const editions = data?.editions ?? [];
   const requestedEdition = searchParams.get('edition');
-  const selectedEditionCode =
-    requestedEdition && editions.some((e) => e.editionCode === requestedEdition)
+  const selectedEditionCode = selectedPackage
+    ? selectedPackage.editionCode
+    : requestedEdition && editions.some((e) => e.editionCode === requestedEdition)
       ? requestedEdition
       : (data?.defaultEditionCode ?? requestedEdition ?? '2026');
 
@@ -63,11 +80,17 @@ export function BriefingPage() {
     mutationFn: () =>
       apiFetch<{ sessionId: string }>('/api/v1/sessions', {
         method: 'POST',
-        json: {
-          mode: resolvedMode,
-          examRuleId: rule?.id,
-          editionCode: selectedEditionCode,
-        },
+        json:
+          resolvedMode === 'full_cat' && selectedPackage
+            ? {
+                mode: 'full_cat',
+                tryoutPackageId: selectedPackage.id,
+              }
+            : {
+                mode: resolvedMode,
+                examRuleId: rule?.id,
+                editionCode: selectedEditionCode,
+              },
       }),
     onSuccess: async (res) => {
       if (wantFullscreen && document.documentElement.requestFullscreen) {
@@ -80,51 +103,47 @@ export function BriefingPage() {
       navigate(`/exam/${res.sessionId}`);
     },
     onError: (err) => {
-      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi ujian.'));
+      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi ujian. Silakan coba lagi.'));
     },
   });
 
   if (resolvedMode === 'full_cat' && authLoading) {
     return (
       <div className="mx-auto max-w-4xl px-3.5 py-6 sm:px-6 sm:py-10">
-        <SkeletonBlock className="h-4 w-20" />
+        <SkeletonBlock className="h-4 w-24" />
         <div className="mt-4 space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row">
-            <div className="space-y-2.5">
-              <SkeletonBlock className="h-6 w-36" />
-              <SkeletonBlock className="h-7 w-56" />
-              <SkeletonBlock className="h-4 w-44" />
-            </div>
-            <SkeletonBlock className="h-20 w-full rounded-xl sm:w-44" />
-          </div>
+          <SkeletonBlock className="h-24 w-full rounded-xl" />
           <SkeletonBlock className="h-28 w-full rounded-2xl" />
-          <SkeletonBlock className="h-44 w-full rounded-xl" />
+          <SkeletonBlock className="h-36 w-full rounded-xl" />
         </div>
       </div>
     );
   }
 
   if (resolvedMode === 'full_cat' && !user) {
+    const returnUrl = selectedPackage
+      ? `/briefing/full_cat?package=${encodeURIComponent(selectedPackage.id)}`
+      : `/briefing/full_cat?edition=${encodeURIComponent(selectedEditionCode)}`;
     return (
       <div className="mx-auto max-w-xl px-4 py-12 text-center sm:py-16">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <ShieldAlert className="mx-auto h-10 w-10 text-indigo-600" />
-          <h1 className="mt-4 text-xl font-bold text-slate-900">Perlu Masuk</h1>
+          <h1 className="mt-4 text-xl font-bold text-slate-900">Perlu Masuk Akun</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk mengikuti simulasi penuh dan menyimpan riwayat.
+            Masuk untuk mengerjakan {selectedPackage ? selectedPackage.title : 'Simulasi Penuh SKD'} dan menyimpan riwayat skor.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3">
             <Link
-              to={`/auth?next=${encodeURIComponent(`/briefing/full_cat?edition=${selectedEditionCode}`)}`}
+              to={`/auth?next=${encodeURIComponent(returnUrl)}`}
               className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-800"
             >
               Masuk
             </Link>
             <Link
-              to={`/briefing/mini_tryout?edition=${encodeURIComponent(selectedEditionCode)}`}
+              to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
-              Mini-Tryout
+              Coba Simulasi Singkat
             </Link>
           </div>
         </div>
@@ -132,10 +151,12 @@ export function BriefingPage() {
     );
   }
 
-  const totalTarget = rule?.totalQuestions ?? 0;
-  const totalAvailable =
-    selectedEdition?.totalAvailableQuestions ?? data?.totalAvailableQuestions ?? 0;
-  const isBankSmallerThanTarget = rule ? totalAvailable < totalTarget : false;
+  const totalTarget = selectedPackage?.totalQuestions ?? rule?.totalQuestions ?? 0;
+  const totalAvailable = selectedPackage
+    ? selectedPackage.totalQuestions
+    : (selectedEdition?.totalAvailableQuestions ?? data?.totalAvailableQuestions ?? 0);
+  const isBankSmallerThanTarget = !selectedPackage && rule ? totalAvailable < totalTarget : false;
+  const displayDuration = selectedPackage?.durationMinutes ?? rule?.durationMinutes ?? 0;
 
   const categoryRows = rule
     ? (() => {
@@ -153,19 +174,28 @@ export function BriefingPage() {
   return (
     <div className="mx-auto max-w-4xl px-3.5 py-6 sm:px-6 sm:py-10">
       <Link
-        to="/"
+        to={resolvedMode === 'full_cat' ? '/simulasi' : '/'}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-700"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Kembali
+        {resolvedMode === 'full_cat' ? 'Kembali ke Daftar Tryout' : 'Kembali'}
       </Link>
 
       <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
         <div className="flex flex-col items-stretch justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-start sm:pb-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
-                {resolvedMode === 'full_cat' ? 'Simulasi Penuh' : 'Mini-Tryout'}
+              <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
+                {selectedPackage ? (
+                  <>
+                    <Layers className="h-3 w-3 shrink-0" />
+                    {selectedPackage.title}
+                  </>
+                ) : resolvedMode === 'full_cat' ? (
+                  'Simulasi Penuh SKD'
+                ) : (
+                  'Simulasi Singkat SKD'
+                )}
               </span>
               {selectedEdition && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">
@@ -173,24 +203,26 @@ export function BriefingPage() {
                   {selectedEdition.editionLabel}
                 </span>
               )}
+              {resolvedMode === 'mini_tryout' && !user && (
+                <span className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                  Tanpa Akun
+                </span>
+              )}
             </div>
             <h1 className="mt-2.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
-              Persiapan Ujian
+              {selectedPackage ? `Persiapan ${selectedPackage.title}` : 'Persiapan Ujian SKD'}
             </h1>
             <p className="mt-1 break-words text-sm text-slate-600">
-              {isLoading ? 'Memuat aturan...' : rule?.name}
+              {isLoading
+                ? 'Memuat aturan...'
+                : (selectedPackage?.description ?? rule?.name ?? 'Simulasi SKD berbasis CAT.')}
             </p>
-            {rule?.effectivePeriod && (
-              <p className="mt-0.5 break-words text-xs text-slate-500">{rule.effectivePeriod}</p>
-            )}
           </div>
 
           {rule && (
             <div className="flex w-full shrink-0 items-center justify-around gap-4 rounded-xl bg-slate-900 px-5 py-3 text-white sm:w-auto">
               <div className="text-center">
-                <div className="font-mono-timer text-2xl font-extrabold">
-                  {rule.durationMinutes}
-                </div>
+                <div className="font-mono-timer text-2xl font-extrabold">{displayDuration}</div>
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                   Menit
                 </div>
@@ -198,7 +230,7 @@ export function BriefingPage() {
               <div className="h-8 w-px bg-slate-700" />
               <div className="text-center">
                 <div className="font-mono-timer text-2xl font-extrabold">
-                  {rule.totalQuestions}
+                  {isBankSmallerThanTarget ? totalAvailable : totalTarget}
                 </div>
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                   Soal
@@ -208,16 +240,11 @@ export function BriefingPage() {
           )}
         </div>
 
-        {/* Loading Skeleton while active rules load */}
+        {/* Loading / Error State */}
         {isLoading && !data && (
-          <div className="mt-6 space-y-5">
-            <SkeletonBlock className="h-28 w-full rounded-2xl" />
-            <div className="space-y-2.5">
-              <SkeletonBlock className="h-4 w-44" />
-              <SkeletonBlock className="h-16 w-full rounded-xl" />
-              <SkeletonBlock className="h-16 w-full rounded-xl" />
-              <SkeletonBlock className="h-16 w-full rounded-xl" />
-            </div>
+          <div className="mt-6 space-y-4">
+            <SkeletonBlock className="h-24 w-full rounded-xl" />
+            <SkeletonBlock className="h-24 w-full rounded-xl" />
           </div>
         )}
 
@@ -231,10 +258,73 @@ export function BriefingPage() {
           />
         )}
 
-        {/* Multi-Year CPNS Edition Switcher */}
-        {editions.length > 0 && (
-          <div className="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-3.5 sm:mt-6 sm:p-4">
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-950">
+        {/* Single Prominent Primary Action Card */}
+        {rule && (
+          <div className="mt-5 space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
+            <p className="text-sm text-slate-700">
+              Jawaban tersimpan otomatis. Kumpulkan setelah semua soal terjawab, atau sistem mengumpulkan otomatis saat waktu habis.
+            </p>
+
+            {isBankSmallerThanTarget && (
+              <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <span>
+                  Tersedia {totalAvailable} dari {totalTarget} soal. Sesi ini akan menggunakan seluruh soal yang tersedia.
+                </span>
+              </div>
+            )}
+
+            {error && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-800"
+              >
+                <span>{error}</span>
+                <button
+                  type="button"
+                  onClick={() => startMutation.mutate()}
+                  className="rounded-lg bg-rose-700 px-3 py-1 text-xs font-bold text-white hover:bg-rose-800"
+                >
+                  Coba Lagi
+                </button>
+              </div>
+            )}
+
+            <div className="flex flex-col items-stretch justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={wantFullscreen}
+                  onChange={(e) => setWantFullscreen(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                <Maximize2 className="h-4 w-4 text-slate-500" />
+                Mulai layar penuh
+              </label>
+
+              <button
+                type="button"
+                disabled={isLoading || startMutation.isPending}
+                onClick={() => startMutation.mutate()}
+                className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-7 py-3 text-sm font-bold text-white shadow-md shadow-indigo-700/20 hover:bg-indigo-800 disabled:opacity-60 sm:w-auto"
+              >
+                {startMutation.isPending ? (
+                  'Menyiapkan...'
+                ) : (
+                  <>
+                    <Play className="h-4 w-4 fill-current" />
+                    Mulai Ujian
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Edition Switcher (only for Mini-Tryout or non-packaged fallback) */}
+        {!selectedPackage && editions.length > 0 && (
+          <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 sm:p-4">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-700">
               <Calendar className="h-4 w-4 shrink-0 text-indigo-600" />
               Edisi Tahun
             </div>
@@ -254,7 +344,7 @@ export function BriefingPage() {
                     className={`skd-tap relative isolate rounded-xl border px-3.5 py-2.5 text-left ${
                       active
                         ? 'border-indigo-600 text-indigo-950'
-                        : 'border-slate-200 bg-white/70 text-slate-700 hover:border-indigo-300 hover:bg-white'
+                        : 'border-slate-200 bg-white/80 text-slate-700 hover:border-indigo-300 hover:bg-white'
                     }`}
                   >
                     {active && (
@@ -272,19 +362,10 @@ export function BriefingPage() {
                           </span>
                         )}
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[11px] text-slate-500">
-                        {edRule ? (
-                          <>
-                            <span className="whitespace-nowrap">
-                              {edRule.totalQuestions} soal • {edRule.durationMinutes} mnt
-                            </span>
-                            <span className="whitespace-nowrap font-medium text-indigo-700">
-                              {ed.totalAvailableQuestions} stok
-                            </span>
-                          </>
-                        ) : (
-                          <span>{ed.totalAvailableQuestions} soal tersedia</span>
-                        )}
+                      <div className="mt-1 text-[11px] text-slate-500">
+                        {edRule
+                          ? `${edRule.totalQuestions} soal • ${edRule.durationMinutes} menit`
+                          : `${ed.totalAvailableQuestions} soal tersedia`}
                       </div>
                     </div>
                   </button>
@@ -298,16 +379,16 @@ export function BriefingPage() {
                 initial={{ opacity: 0.35 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.14, ease: EASE_OUT }}
-                className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-indigo-100 pt-3"
+                className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-200/70 pt-3"
               >
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-800">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                   Cakupan:
                 </span>
                 {selectedEdition.editionHighlights.map((hl) => (
                   <span
                     key={hl}
-                    className="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 ring-1 ring-indigo-100"
+                    className="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200"
                   >
                     {hl}
                   </span>
@@ -317,185 +398,136 @@ export function BriefingPage() {
           </div>
         )}
 
-        {/* Composition & Passing Grade */}
+        {/* Collapsible Exam Rules (Composition & Passing Grade) */}
         {rule && (
-          <motion.div
-            key={`${resolvedMode}-${selectedEditionCode}`}
-            initial={{ opacity: 0.35, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16, ease: EASE_OUT }}
-            className="mt-6"
-          >
-            <h2 className="text-sm font-bold text-slate-900">Komposisi & Batas Lulus</h2>
+          <details className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+            <summary className="cursor-pointer text-sm font-bold text-indigo-700 hover:underline">
+              Lihat aturan ujian (komposisi soal, penilaian, dan batas lulus)
+            </summary>
 
-            {/* Mobile Card Layout (0 horizontal scroll) */}
-            <div className="mt-3 space-y-2.5 md:hidden">
-              {categoryRows.map(({ cat, cfg, startNo, endNo }) => (
-                <div
-                  key={cat}
-                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-extrabold text-slate-900">{cat}</span>
-                      {cfg.count > 0 && (
-                        <span className="whitespace-nowrap rounded bg-white px-1.5 py-0.5 font-mono-timer text-[11px] font-bold text-slate-600 ring-1 ring-slate-200">
-                          No. {startNo}–{endNo}
-                        </span>
-                      )}
+            <motion.div
+              key={`${resolvedMode}-${selectedEditionCode}`}
+              initial={{ opacity: 0.35, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: EASE_OUT }}
+              className="mt-4 space-y-4"
+            >
+              {/* Mobile Cards */}
+              <div className="space-y-2.5 md:hidden">
+                {categoryRows.map(({ cat, cfg, startNo, endNo }) => (
+                  <div
+                    key={cat}
+                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-extrabold text-slate-900">{cat}</span>
+                        {cfg.count > 0 && (
+                          <span className="whitespace-nowrap rounded bg-white px-1.5 py-0.5 font-mono-timer text-[11px] font-bold text-slate-600 ring-1 ring-slate-200">
+                            No. {startNo}–{endNo}
+                          </span>
+                        )}
+                      </div>
+                      <span className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/70">
+                        Batas Lulus: {cfg.passingGrade}
+                      </span>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/70">
-                      Batas Lulus: {cfg.passingGrade}
-                    </span>
+                    <div className="mt-1 text-xs text-slate-500">{CATEGORY_LABELS[cat]}</div>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2 text-xs">
+                      <strong className="text-slate-900">{cfg.count} soal</strong>
+                      <span className="text-[11px] text-slate-600">
+                        {cat === 'TKP' ? 'Skala 1–5, kosong 0' : '+5 benar, salah/kosong 0'}
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">{CATEGORY_LABELS[cat]}</div>
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-slate-200/70 pt-2 text-xs">
-                    <span className="text-slate-700">
-                      <strong className="font-bold text-slate-900">{cfg.count} soal</strong>{' '}
-                      <span className="text-slate-500">({availableByCat[cat]} tersedia)</span>
-                    </span>
-                    <span className="whitespace-nowrap text-[11px] font-medium text-slate-600">
-                      {cat === 'TKP' ? 'Skala 1–5, 0 kosong' : '+5 benar, 0 salah'}
-                    </span>
+                ))}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden overflow-hidden rounded-xl border border-slate-200 md:block">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
+                    <tr>
+                      <th className="px-4 py-3">Kategori</th>
+                      <th className="px-4 py-3">Jumlah</th>
+                      <th className="px-4 py-3">Skema Nilai</th>
+                      <th className="px-4 py-3">Batas Lulus</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {categoryRows.map(({ cat, cfg, startNo, endNo }) => (
+                      <tr key={cat}>
+                        <td className="px-4 py-3 font-semibold text-slate-900">
+                          <div className="flex items-center gap-2">
+                            <span>{cat}</span>
+                            {cfg.count > 0 && (
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono-timer text-[11px] font-bold text-slate-600">
+                                No. {startNo}–{endNo}
+                              </span>
+                            )}
+                          </div>
+                          <span className="block text-xs font-normal text-slate-500">
+                            {CATEGORY_LABELS[cat]}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 font-bold text-slate-900">
+                          {cfg.count} soal
+                        </td>
+                        <td className="px-4 py-3 text-xs text-slate-700">
+                          {cat === 'TKP' ? 'Skala 1–5 per pilihan, kosong 0' : '+5 benar, salah/kosong 0'}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <span className="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
+                            {cfg.passingGrade}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 text-xs text-sky-950">
+                  <Wifi className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+                  <div>
+                    <div className="font-bold">Simpan Otomatis</div>
+                    <p className="mt-0.5 text-sky-900/80">
+                      Jawaban disimpan otomatis di perangkat & server sehingga aman bila muat ulang atau jaringan putus.
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Tablet & Desktop Table */}
-            <div className="mt-3 hidden overflow-hidden rounded-xl border border-slate-200 md:block">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-600">
-                  <tr>
-                    <th className="px-4 py-3">Kategori</th>
-                    <th className="px-4 py-3">Jumlah</th>
-                    <th className="px-4 py-3">Nilai</th>
-                    <th className="px-4 py-3">Batas Lulus</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {categoryRows.map(({ cat, cfg, startNo, endNo }) => (
-                    <tr key={cat}>
-                      <td className="px-4 py-3 font-semibold text-slate-900">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span>{cat}</span>
-                          {cfg.count > 0 && (
-                            <span className="whitespace-nowrap rounded bg-slate-100 px-1.5 py-0.5 font-mono-timer text-[11px] font-bold text-slate-600">
-                              No. {startNo}–{endNo}
-                            </span>
-                          )}
-                        </div>
-                        <span className="block text-xs font-normal text-slate-500">
-                          {CATEGORY_LABELS[cat]}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="font-bold text-slate-900">{cfg.count} soal</span>
-                        <span className="block text-xs text-slate-500">
-                          Tersedia: {availableByCat[cat]}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-slate-700">
-                        {cat === 'TKP' ? '1–5 per pilihan, 0 kosong' : '+5 benar, 0 salah'}
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                          {cfg.passingGrade}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
+                <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                  <div>
+                    <div className="font-bold">Pengumpulan & Pembahasan</div>
+                    <p className="mt-0.5">
+                      Pembahasan baru terbuka setelah sesi dikumpulkan. Pintasan keyboard: A–E, ←/→, dan R (ragu).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </details>
         )}
 
-        {isBankSmallerThanTarget && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div>
-              Tersedia <strong>{totalAvailable}</strong> dari <strong>{totalTarget} soal</strong>.
-              Sesi menggunakan seluruh soal tersedia.
-            </div>
-          </div>
-        )}
-
-        {/* Integrity & Auto-Save Info */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-sky-950">
-            <Wifi className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
-            <div>
-              <div className="font-bold">Simpan Otomatis</div>
-              <p className="mt-1 text-sky-900/80">
-                Jawaban tersimpan otomatis. Aman jika halaman dimuat ulang.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
-            <div>
-              <div className="font-bold">Syarat Kumpulkan</div>
-              <p className="mt-1">
-                Aktif saat semua soal terisi, atau otomatis terkumpul saat waktu habis.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 hidden items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600 md:flex">
+        <div className="mt-4 hidden items-center gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-xs text-slate-600 md:flex">
           <Info className="h-4 w-4 shrink-0 text-slate-500" />
           <span>
-            Pintasan:{' '}
+            Pintasan keyboard:{' '}
             <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
               A–E
             </kbd>{' '}
-            pilih •{' '}
+            pilih ·{' '}
             <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
               ←/→
             </kbd>{' '}
-            pindah •{' '}
+            pindah ·{' '}
             <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
               R
             </kbd>{' '}
             ragu
           </span>
-        </div>
-
-        {error && (
-          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
-            {error}
-          </div>
-        )}
-
-        {/* Action Row */}
-        <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-slate-100 pt-5 sm:mt-7 sm:flex-row sm:items-center sm:gap-4 sm:pt-6">
-          <label className="inline-flex cursor-pointer items-center gap-2.5 py-1 text-sm font-medium text-slate-700">
-            <input
-              type="checkbox"
-              checked={wantFullscreen}
-              onChange={(e) => setWantFullscreen(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-            />
-            <Maximize2 className="h-4 w-4 text-slate-500" />
-            Layar penuh
-          </label>
-
-          <button
-            type="button"
-            disabled={isLoading || !rule || startMutation.isPending}
-            onClick={() => startMutation.mutate()}
-            className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-indigo-700/20 hover:bg-indigo-800 disabled:opacity-60 sm:w-auto"
-          >
-            {startMutation.isPending ? (
-              'Menyiapkan...'
-            ) : (
-              <>
-                <Play className="h-4 w-4 fill-current" />
-                Mulai Ujian
-              </>
-            )}
-          </button>
         </div>
       </div>
     </div>

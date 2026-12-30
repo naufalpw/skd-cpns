@@ -4,6 +4,7 @@ import type {
   Category,
   Difficulty,
   ExamRuleMode,
+  PracticeAnswerValue,
   QuestionStatus,
   ReportReason,
   ReportStatus,
@@ -11,6 +12,8 @@ import type {
   SessionMetricsSnapshot,
   SessionMode,
   SessionStatus,
+  SkbAgencyId,
+  SkbResolvedSource,
   UserRole,
 } from '@skd/shared';
 
@@ -222,6 +225,9 @@ export interface UserHistoryResponse {
     ruleName: string;
     editionCode: string | null;
     editionLabel: string | null;
+    tryoutPackageId?: string | null;
+    tryoutPackageCode?: string | null;
+    tryoutPackageTitle?: string | null;
     totalQuestions: number;
     scoreTwk: number | null;
     scoreTiu: number | null;
@@ -346,4 +352,234 @@ export interface AdminReportItem {
 
 export interface StudyProgressResponse {
   completedKeys: string[];
+}
+
+export interface PracticeProgressResponse {
+  scopes: Record<
+    string,
+    {
+      answers: Record<string, PracticeAnswerValue>;
+      updatedAt: string;
+    }
+  >;
+}
+
+// --- Structured Tryout Packages (SKD) ---
+export interface TryoutPackageUserProgressDto {
+  activeSessionId: string | null;
+  activeExpiresAt: string | null;
+  attemptCount: number;
+  bestScore: number | null;
+  passedBest: boolean | null;
+  lastSessionId: string | null;
+  lastStatus: SessionStatus | null;
+  lastSubmittedAt: string | null;
+  lastScoreTotal: number | null;
+  lastPassedOverall: boolean | null;
+}
+
+export interface TryoutPackageItemDto {
+  id: string;
+  code: string;
+  packageNumber: number;
+  title: string;
+  description: string | null;
+  editionCode: string;
+  editionLabel: string;
+  examRuleId: string | null;
+  totalQuestions: number;
+  durationMinutes: number;
+  composition: Record<Category, { count: number; passingGrade: number }>;
+  userProgress: TryoutPackageUserProgressDto | null;
+}
+
+export interface TryoutPackagesResponse {
+  editionCode: string;
+  editionLabel: string;
+  packages: TryoutPackageItemDto[];
+}
+
+// --- Server-Authoritative SKB Simulation DTOs ---
+export interface SkbPackageUserProgressDto {
+  activeSessionId: string | null;
+  activeExpiresAt: string | null;
+  attemptCount: number;
+  bestCorrect: number | null;
+  bestPercent: number | null;
+  lastSessionId: string | null;
+  lastStatus: SessionStatus | null;
+  lastSubmittedAt: string | null;
+}
+
+export interface SkbPackageItemDto {
+  code: string;
+  packageNumber: number;
+  title: string;
+  themeLabel: string;
+  description: string;
+  totalQuestions: number;
+  durationMinutes: number;
+  durationNote: string;
+  userProgress: SkbPackageUserProgressDto | null;
+}
+
+export interface SkbCatalogPositionDto {
+  id: string;
+  positionLabel: string;
+  overview: string;
+  mandatoryStatusBanner: string;
+  asOf: string;
+  sources: SkbResolvedSource[];
+  packages: SkbPackageItemDto[];
+}
+
+export interface SkbCatalogAgencyDto {
+  id: SkbAgencyId;
+  shortName: string;
+  fullName: string;
+  positions: SkbCatalogPositionDto[];
+}
+
+export interface SkbActiveSessionBannerDto {
+  sessionId: string;
+  agencyId: SkbAgencyId;
+  agencyName: string;
+  positionId: string;
+  positionLabel: string;
+  packageCode: string;
+  packageTitle: string;
+  totalQuestions: number;
+  expiresAt: string;
+  remainingSeconds: number;
+}
+
+export interface SkbPackagesResponse {
+  serverNow: string;
+  catalogVersion: string;
+  asOf: string;
+  durationNote: string;
+  activeSessions: SkbActiveSessionBannerDto[];
+  agencies: SkbCatalogAgencyDto[];
+}
+
+export interface SkbExamOptionDto {
+  originalIndex: number;
+  displayLabel: CanonicalLabel;
+  text: string;
+}
+
+export interface SkbExamItemDto {
+  questionId: string;
+  questionOrder: number;
+  moduleId: string;
+  moduleTitle: string;
+  syllabusGroup: string;
+  stem: string;
+  options: SkbExamOptionDto[];
+  selectedOriginalIndex: number | null;
+  isDoubtful: boolean;
+  clientSeq: number;
+}
+
+export interface SkbExamSessionResponse {
+  sessionId: string;
+  agencyId: SkbAgencyId;
+  agencyName: string;
+  positionId: string;
+  positionLabel: string;
+  packageCode: string;
+  packageNumber: number;
+  packageTitle: string;
+  status: SessionStatus;
+  totalQuestions: number;
+  durationSeconds: number;
+  durationNote: string;
+  sourceBanner: string;
+  currentIndex: number;
+  startedAt: string;
+  expiresAt: string;
+  submittedAt: string | null;
+  serverNow: string;
+  remainingSeconds: number;
+  items: SkbExamItemDto[];
+}
+
+export interface SkbSessionSummaryDto {
+  sessionId: string;
+  agencyId: SkbAgencyId;
+  agencyName: string;
+  positionId: string;
+  positionLabel: string;
+  packageCode: string;
+  packageNumber: number;
+  packageTitle: string;
+  status: SessionStatus;
+  totalQuestions: number;
+  durationSeconds: number;
+  durationNote: string;
+  sourceBanner: string;
+  catalogVersion: string;
+  startedAt: string;
+  expiresAt: string;
+  submittedAt: string | null;
+  correctCount: number | null;
+  wrongCount: number | null;
+  emptyCount: number | null;
+  scorePercent: number | null;
+  scoreLabel: string;
+  remainingSeconds?: number;
+}
+
+export interface SkbModuleBreakdownDto {
+  moduleId: string;
+  moduleTitle: string;
+  syllabusGroup: string;
+  total: number;
+  correct: number;
+  wrong: number;
+  empty: number;
+  accuracyPercent: number;
+}
+
+export interface SkbResultResponse extends SkbSessionSummaryDto {
+  doubtfulCount: number;
+  moduleBreakdown: SkbModuleBreakdownDto[];
+}
+
+export interface SkbReviewItemDto {
+  questionId: string;
+  questionOrder: number;
+  moduleId: string;
+  moduleTitle: string;
+  syllabusGroup: string;
+  stem: string;
+  options: SkbExamOptionDto[];
+  selectedOriginalIndex: number | null;
+  selectedDisplayLabel: CanonicalLabel | null;
+  correctOriginalIndex: number;
+  correctDisplayLabel: CanonicalLabel;
+  explanation: string;
+  isDoubtful: boolean;
+  isEmpty: boolean;
+  isCorrect: boolean;
+  isWrong: boolean;
+}
+
+export interface SkbReviewResponse {
+  session: SkbResultResponse;
+  counts: {
+    all: number;
+    correct: number;
+    wrong: number;
+    empty: number;
+    doubtful: number;
+  };
+  items: SkbReviewItemDto[];
+}
+
+export interface UserSkbHistoryResponse {
+  page: number;
+  pageSize: number;
+  total: number;
+  items: SkbSessionSummaryDto[];
 }

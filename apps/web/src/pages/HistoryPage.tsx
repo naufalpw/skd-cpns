@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -7,14 +7,21 @@ import {
   Award,
   BarChart3,
   BookOpen,
+  Briefcase,
   CheckCircle2,
+  Clock,
+  Play,
   ShieldAlert,
   Target,
   TrendingUp,
   XCircle,
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
-import type { UserAnalyticsResponse, UserHistoryResponse } from '../api/types';
+import type {
+  UserAnalyticsResponse,
+  UserHistoryResponse,
+  UserSkbHistoryResponse,
+} from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
@@ -23,9 +30,19 @@ type TrendMetric = 'scoreTotal' | 'scoreTwk' | 'scoreTiu' | 'scoreTkp';
 
 export function HistoryPage() {
   const { user, isLoading: authLoading } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get('tab') === 'skb' ? 'skb' : 'skd';
   const [page, setPage] = useState(1);
+  const [skbPage, setSkbPage] = useState(1);
   const [metric, setMetric] = useState<TrendMetric>('scoreTotal');
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+
+  const setHistoryTab = (tab: 'skd' | 'skb') => {
+    const next = new URLSearchParams(searchParams);
+    if (tab === 'skd') next.delete('tab');
+    else next.set('tab', 'skb');
+    setSearchParams(next, { replace: true });
+  };
 
   const {
     data: analytics,
@@ -48,6 +65,20 @@ export function HistoryPage() {
   } = useQuery({
     queryKey: ['me', 'sessions', page],
     queryFn: () => apiFetch<UserHistoryResponse>(`/api/v1/me/sessions?page=${page}&pageSize=10`),
+    enabled: Boolean(user),
+    placeholderData: keepPreviousData,
+  });
+
+  const {
+    data: skbHistory,
+    isLoading: loadingSkbHistory,
+    isFetching: fetchingSkbHistory,
+    error: skbHistoryError,
+    refetch: refetchSkbHistory,
+  } = useQuery({
+    queryKey: ['me', 'skb-sessions', skbPage],
+    queryFn: () =>
+      apiFetch<UserSkbHistoryResponse>(`/api/v1/me/skb-sessions?page=${skbPage}&pageSize=10`),
     enabled: Boolean(user),
     placeholderData: keepPreviousData,
   });
@@ -98,7 +129,7 @@ export function HistoryPage() {
               to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700"
             >
-              Mini-Tryout
+              Simulasi Singkat
             </Link>
           </div>
         </div>
@@ -134,23 +165,226 @@ export function HistoryPage() {
       <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Riwayat</h1>
-          <p className="mt-0.5 text-sm text-slate-600 sm:mt-1">Tren skor dan daftar sesimu.</p>
+          <p className="mt-0.5 text-sm text-slate-600 sm:mt-1">
+            Statistik SKD terpisah dari skor latihan simulasi SKB agar progres tetap jelas.
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex">
           <Link
-            to="/briefing/full_cat"
+            to={activeTab === 'skb' ? '/simulasi?type=skb' : '/simulasi'}
             className="whitespace-nowrap rounded-xl bg-indigo-700 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-indigo-800"
           >
-            Simulasi Penuh
+            {activeTab === 'skb' ? 'Simulasi SKB' : 'Simulasi SKD'}
           </Link>
           <Link
-            to="/drill"
+            to={activeTab === 'skb' ? '/drill?tab=skb' : '/drill'}
             className="whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center text-xs font-bold text-slate-700 hover:bg-slate-50"
           >
             Latihan
           </Link>
         </div>
       </div>
+
+      {/* SKD vs SKB History Switcher (keeps SKD KPIs & trend undistorted) */}
+      <div
+        role="tablist"
+        aria-label="Pilih riwayat simulasi"
+        className="mt-5 grid w-full max-w-md grid-cols-2 rounded-xl bg-slate-100 p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'skd'}
+          onClick={() => setHistoryTab('skd')}
+          className={`skd-tap relative isolate rounded-lg px-3 py-2 text-xs font-bold sm:text-sm ${
+            activeTab === 'skd' ? 'text-indigo-700' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          {activeTab === 'skd' && (
+            <SlidingPill
+              layoutId="history-track-pill"
+              className="absolute inset-0 z-0 rounded-lg bg-white shadow-xs"
+            />
+          )}
+          <span className="relative z-10">
+            Riwayat SKD {history ? `(${history.total})` : ''}
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'skb'}
+          onClick={() => setHistoryTab('skb')}
+          className={`skd-tap relative isolate rounded-lg px-3 py-2 text-xs font-bold sm:text-sm ${
+            activeTab === 'skb' ? 'text-indigo-700' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          {activeTab === 'skb' && (
+            <SlidingPill
+              layoutId="history-track-pill"
+              className="absolute inset-0 z-0 rounded-lg bg-white shadow-xs"
+            />
+          )}
+          <span className="relative z-10">
+            Riwayat SKB {skbHistory ? `(${skbHistory.total})` : ''}
+          </span>
+        </button>
+      </div>
+
+      {activeTab === 'skb' ? (
+        <section className="mt-5 space-y-5">
+          {skbHistoryError && (
+            <QueryErrorBanner
+              error={skbHistoryError}
+              title="Gagal memuat riwayat simulasi SKB"
+              onRetry={() => void refetchSkbHistory()}
+              retrying={fetchingSkbHistory}
+            />
+          )}
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">Daftar Simulasi SKB</h2>
+                <p className="text-xs text-slate-500">
+                  Nilai ditampilkan sebagai skor latihan dan tidak memengaruhi statistik kelulusan SKD.
+                </p>
+              </div>
+              {skbHistory && (
+                <span className="text-xs font-semibold text-slate-500">
+                  Total {skbHistory.total} sesi
+                </span>
+              )}
+            </div>
+
+            {loadingSkbHistory && !skbHistory ? (
+              <div className="mt-4 space-y-3">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <SkeletonBlock key={i} className="h-20 w-full rounded-xl" />
+                ))}
+              </div>
+            ) : !skbHistory || skbHistory.items.length === 0 ? (
+              <div className="mt-4 rounded-xl bg-slate-50 px-4 py-10 text-center">
+                <Briefcase className="mx-auto h-9 w-9 text-slate-400" />
+                <p className="mt-2 text-sm font-semibold text-slate-700">
+                  Belum ada riwayat simulasi SKB.
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Mulai salah satu paket Tryout SKB untuk melatih kompetensi jabatan dengan timer server.
+                </p>
+                <Link
+                  to="/simulasi?type=skb"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-800"
+                >
+                  Pilih Simulasi SKB
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3">
+                {skbHistory.items.map((row) => (
+                  <div
+                    key={row.sessionId}
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:flex-row sm:items-center"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-indigo-900 px-2 py-0.5 text-[11px] font-bold text-white">
+                          {row.packageTitle}
+                        </span>
+                        <span className="text-sm font-bold text-slate-900">
+                          {row.positionLabel}
+                        </span>
+                        {row.status === 'in_progress' ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                            <Clock className="h-3 w-3" />
+                            Sedang Berjalan
+                          </span>
+                        ) : row.status === 'auto_submitted' ? (
+                          <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                            Waktu Habis
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                            Selesai
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xs text-slate-600">{row.agencyName}</div>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                        <span>{new Date(row.startedAt).toLocaleString('id-ID')}</span>
+                        <span>· {row.totalQuestions} soal</span>
+                        {row.status !== 'in_progress' && (
+                          <span className="font-semibold text-indigo-800">
+                            · Skor latihan: {row.correctCount ?? 0}/{row.totalQuestions} (
+                            {row.scorePercent ?? 0}%)
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 flex-wrap gap-2">
+                      {row.status === 'in_progress' ? (
+                        <Link
+                          to={`/simulasi/skb/${row.sessionId}`}
+                          className="skd-tap inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400"
+                        >
+                          <Play className="h-3.5 w-3.5 fill-current" />
+                          Lanjutkan Simulasi
+                        </Link>
+                      ) : (
+                        <>
+                          <Link
+                            to={`/simulasi/skb/${row.sessionId}/result`}
+                            className="skd-tap rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                          >
+                            Hasil
+                          </Link>
+                          <Link
+                            to={`/simulasi/skb/${row.sessionId}/review`}
+                            className="skd-tap inline-flex items-center gap-1 rounded-xl bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100"
+                          >
+                            <BookOpen className="h-3.5 w-3.5" />
+                            Pembahasan
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                {skbHistory.total > skbHistory.pageSize && (
+                  <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs sm:flex-row">
+                    <span className="text-slate-500">
+                      Halaman {skbHistory.page} dari{' '}
+                      {Math.ceil(skbHistory.total / skbHistory.pageSize)}
+                    </span>
+                    <div className="flex w-full justify-center gap-2 sm:w-auto">
+                      <button
+                        type="button"
+                        disabled={skbPage <= 1}
+                        onClick={() => setSkbPage((p) => p - 1)}
+                        className="flex-1 rounded-lg border border-slate-200 px-3 py-1.5 font-semibold disabled:opacity-40 sm:flex-none"
+                      >
+                        Sebelumnya
+                      </button>
+                      <button
+                        type="button"
+                        disabled={skbPage * skbHistory.pageSize >= skbHistory.total}
+                        onClick={() => setSkbPage((p) => p + 1)}
+                        className="flex-1 rounded-lg border border-slate-200 px-3 py-1.5 font-semibold disabled:opacity-40 sm:flex-none"
+                      >
+                        Berikutnya
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
+        <>
 
       {/* Error Banners (only visible if analytics or history failed) */}
       {(analyticsError || historyError) && (
@@ -273,7 +507,7 @@ export function HistoryPage() {
                 to="/briefing/mini_tryout"
                 className="mt-3 text-xs font-bold text-indigo-700 hover:underline"
               >
-                Mulai Mini-Tryout →
+                Mulai Simulasi Singkat →
               </Link>
             </div>
           ) : (
@@ -681,6 +915,8 @@ export function HistoryPage() {
           </div>
         )}
       </section>
+        </>
+      )}
     </div>
   );
 }

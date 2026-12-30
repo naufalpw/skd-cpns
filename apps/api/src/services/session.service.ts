@@ -16,6 +16,8 @@ import {
   questionOptions,
   questions,
   subTopics,
+  tryoutPackageQuestions,
+  tryoutPackages,
   userQuestionHistory,
 } from '../db/schema';
 import {
@@ -52,6 +54,8 @@ export interface CreateSessionInput {
   mode: 'mini_tryout' | 'full_cat' | 'drill';
   examRuleId?: string;
   editionCode?: string;
+  tryoutPackageId?: string;
+  tryoutPackageCode?: string;
   category?: Category;
   subTopicIds?: string[];
   questionCount?: number;
@@ -133,6 +137,9 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
     let durationMinutes = 15;
     let instantFeedback = false;
     let examRuleId: string | null = null;
+    let tryoutPackageId: string | null = null;
+    let tryoutPackageCode: string | null = null;
+    let tryoutPackageTitle: string | null = null;
     let ruleName = 'Latihan Soal SKD';
     let effectivePeriod: string | null = null;
     let resolvedEditionCode: string | null = null;
@@ -143,221 +150,322 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
       TKP: { count: 0, passingGrade: 0 },
     };
 
-    if (input.mode === 'mini_tryout' || input.mode === 'full_cat') {
-      const ruleQuery = input.examRuleId
+    let orderedSelected: CandidateQuestion[] = [];
+    const shuffleMap = new Map<string, boolean>();
+
+    if (
+      input.mode === 'full_cat' &&
+      (input.tryoutPackageId || input.tryoutPackageCode)
+    ) {
+      const pkgRows = input.tryoutPackageId
         ? await db
             .select()
-            .from(examRules)
-            .where(and(eq(examRules.id, input.examRuleId), eq(examRules.mode, input.mode)))
+            .from(tryoutPackages)
+            .where(
+              and(eq(tryoutPackages.id, input.tryoutPackageId), eq(tryoutPackages.isActive, true)),
+            )
             .limit(1)
-        : input.editionCode
-          ? await db
+        : await db
+            .select()
+            .from(tryoutPackages)
+            .where(
+              and(
+                eq(tryoutPackages.code, input.tryoutPackageCode!),
+                eq(tryoutPackages.isActive, true),
+              ),
+            )
+            .limit(1);
+
+      const pkg = pkgRows[0];
+      if (!pkg) {
+        throw new AppError(404, ERROR_CODES.NOT_FOUND, 'Paket tryout tidak ditemukan atau tidak aktif.');
+      }
+
+      tryoutPackageId = pkg.id;
+      tryoutPackageCode = pkg.code;
+      tryoutPackageTitle = pkg.title;
+      ruleName = pkg.title;
+      durationMinutes = pkg.durationMinutes;
+      resolvedEditionCode = pkg.editionCode;
+      resolvedEditionLabel = `CPNS ${pkg.editionCode}`;
+
+      const linkedRule = pkg.examRuleId
+        ? (await db.select().from(examRules).where(eq(examRules.id, pkg.examRuleId)).limit(1))[0]
+        : (
+            await db
               .select()
               .from(examRules)
               .where(
                 and(
-                  eq(examRules.mode, input.mode),
-                  eq(examRules.editionCode, input.editionCode),
+                  eq(examRules.mode, 'full_cat'),
+                  eq(examRules.editionCode, pkg.editionCode),
                   eq(examRules.isActive, true),
                 ),
               )
               .limit(1)
-          : await db
-              .select()
-              .from(examRules)
-              .where(and(eq(examRules.mode, input.mode), eq(examRules.isActive, true)))
-              .orderBy(desc(examRules.editionCode))
-              .limit(1);
+          )[0];
 
-      const rule = ruleQuery[0];
-      if (!rule) {
+      if (linkedRule) {
+        examRuleId = linkedRule.id;
+        effectivePeriod = linkedRule.effectivePeriod;
+        resolvedEditionLabel = linkedRule.editionLabel;
+        for (const cat of CATEGORIES) {
+          const cfg = linkedRule.blueprintConfig.categories[cat];
+          targetByCat[cat] = { count: cfg.count, passingGrade: cfg.passingGrade };
+        }
+      } else {
+        targetByCat.TWK = { count: 30, passingGrade: 65 };
+        targetByCat.TIU = { count: 35, passingGrade: 80 };
+        targetByCat.TKP = { count: 45, passingGrade: 166 };
+      }
+
+      const pkgQuestionRows = await db
+        .select({
+          id: questions.id,
+          questionGroupId: questions.questionGroupId,
+          category: questions.category,
+          subTopicId: questions.subTopicId,
+          shuffleOptions: questions.shuffleOptions,
+          questionOrder: tryoutPackageQuestions.questionOrder,
+        })
+        .from(tryoutPackageQuestions)
+        .innerJoin(questions, eq(tryoutPackageQuestions.questionId, questions.id))
+        .where(eq(tryoutPackageQuestions.packageId, pkg.id))
+        .orderBy(asc(tryoutPackageQuestions.questionOrder));
+
+      if (pkgQuestionRows.length === 0) {
         throw new AppError(
-          404,
-          ERROR_CODES.NOT_FOUND,
-          `Aturan ujian aktif untuk mode "${input.mode}"${input.editionCode ? ` edisi "${input.editionCode}"` : ''} belum dikonfigurasi.`,
+          400,
+          ERROR_CODES.INSUFFICIENT_QUESTIONS,
+          'Paket tryout ini belum memiliki soal aktif.',
         );
       }
 
-      examRuleId = rule.id;
-      ruleName = rule.name;
-      effectivePeriod = rule.effectivePeriod;
-      resolvedEditionCode = rule.editionCode;
-      resolvedEditionLabel = rule.editionLabel;
-      durationMinutes = rule.durationMinutes;
+      for (const row of pkgQuestionRows) {
+        shuffleMap.set(row.id, row.shuffleOptions);
+        orderedSelected.push({
+          id: row.id,
+          questionGroupId: row.questionGroupId,
+          category: row.category,
+          subTopicId: row.subTopicId,
+        });
+      }
+    } else {
+      if (input.mode === 'mini_tryout' || input.mode === 'full_cat') {
+        const ruleQuery = input.examRuleId
+          ? await db
+              .select()
+              .from(examRules)
+              .where(and(eq(examRules.id, input.examRuleId), eq(examRules.mode, input.mode)))
+              .limit(1)
+          : input.editionCode
+            ? await db
+                .select()
+                .from(examRules)
+                .where(
+                  and(
+                    eq(examRules.mode, input.mode),
+                    eq(examRules.editionCode, input.editionCode),
+                    eq(examRules.isActive, true),
+                  ),
+                )
+                .limit(1)
+            : await db
+                .select()
+                .from(examRules)
+                .where(and(eq(examRules.mode, input.mode), eq(examRules.isActive, true)))
+                .orderBy(desc(examRules.editionCode))
+                .limit(1);
 
-      for (const cat of CATEGORIES) {
-        const cfg = rule.blueprintConfig.categories[cat];
-        targetByCat[cat] = { count: cfg.count, passingGrade: cfg.passingGrade };
+        const rule = ruleQuery[0];
+        if (!rule) {
+          throw new AppError(
+            404,
+            ERROR_CODES.NOT_FOUND,
+            `Aturan ujian aktif untuk mode "${input.mode}"${input.editionCode ? ` edisi "${input.editionCode}"` : ''} belum dikonfigurasi.`,
+          );
+        }
 
-        for (const [code, count] of Object.entries(cfg.subTopics)) {
-          const st = subTopicByCode.get(code);
-          if (st && count > 0) {
+        examRuleId = rule.id;
+        ruleName = rule.name;
+        effectivePeriod = rule.effectivePeriod;
+        resolvedEditionCode = rule.editionCode;
+        resolvedEditionLabel = rule.editionLabel;
+        durationMinutes = rule.durationMinutes;
+
+        for (const cat of CATEGORIES) {
+          const cfg = rule.blueprintConfig.categories[cat];
+          targetByCat[cat] = { count: cfg.count, passingGrade: cfg.passingGrade };
+
+          for (const [code, count] of Object.entries(cfg.subTopics)) {
+            const st = subTopicByCode.get(code);
+            if (st && count > 0) {
+              quotas.push({
+                category: cat,
+                subTopicId: st.id,
+                subTopicCode: st.code,
+                count,
+              });
+            }
+          }
+        }
+      } else {
+        // Drill mode — answer keys & explanations remain strictly locked until submit
+        instantFeedback = false;
+        durationMinutes = input.durationMinutes ?? 20;
+        const requestedTotal = input.questionCount ?? 10;
+        if (input.editionCode && input.editionCode.toUpperCase() !== 'ALL') {
+          resolvedEditionCode = input.editionCode.trim();
+          resolvedEditionLabel = `CPNS ${resolvedEditionCode}`;
+        }
+
+        let chosenSubTopics = allSubTopics;
+        if (input.subTopicIds && input.subTopicIds.length > 0) {
+          chosenSubTopics = input.subTopicIds
+            .map((id) => subTopicById.get(id))
+            .filter((s): s is typeof subTopics.$inferSelect => Boolean(s));
+        } else if (input.category) {
+          chosenSubTopics = allSubTopics.filter((s) => s.category === input.category);
+        }
+
+        if (chosenSubTopics.length === 0) {
+          throw new AppError(
+            400,
+            ERROR_CODES.VALIDATION_ERROR,
+            'Pilih minimal satu kategori atau materi untuk memulai latihan.',
+          );
+        }
+
+        const editionSuffix = resolvedEditionLabel ? ` (${resolvedEditionLabel})` : '';
+        ruleName =
+          chosenSubTopics.length === 1
+            ? `Latihan ${chosenSubTopics[0]!.category} — ${chosenSubTopics[0]!.name}${editionSuffix}`
+            : input.category
+              ? `Latihan ${input.category}${editionSuffix}`
+              : `Latihan Soal SKD${editionSuffix}`;
+
+        // Distribute requestedTotal evenly across chosen sub-topics
+        const baseQuota = Math.floor(requestedTotal / chosenSubTopics.length);
+        let remainder = requestedTotal % chosenSubTopics.length;
+
+        for (const st of chosenSubTopics) {
+          const extra = remainder > 0 ? 1 : 0;
+          if (remainder > 0) remainder--;
+          const count = baseQuota + extra;
+          if (count > 0) {
             quotas.push({
-              category: cat,
+              category: st.category,
               subTopicId: st.id,
               subTopicCode: st.code,
               count,
             });
+            targetByCat[st.category].count += count;
           }
         }
       }
-    } else {
-      // Drill mode — answer keys & explanations remain strictly locked until submit
-      instantFeedback = false;
-      durationMinutes = input.durationMinutes ?? 20;
-      const requestedTotal = input.questionCount ?? 10;
-      if (input.editionCode && input.editionCode.toUpperCase() !== 'ALL') {
-        resolvedEditionCode = input.editionCode.trim();
-        resolvedEditionLabel = `CPNS ${resolvedEditionCode}`;
-      }
 
-      let chosenSubTopics = allSubTopics;
-      if (input.subTopicIds && input.subTopicIds.length > 0) {
-        chosenSubTopics = input.subTopicIds
-          .map((id) => subTopicById.get(id))
-          .filter((s): s is typeof subTopics.$inferSelect => Boolean(s));
-      } else if (input.category) {
-        chosenSubTopics = allSubTopics.filter((s) => s.category === input.category);
-      }
-
-      if (chosenSubTopics.length === 0) {
+      const neededSubTopicIds = [...new Set(quotas.map((q) => q.subTopicId))];
+      if (neededSubTopicIds.length === 0) {
         throw new AppError(
           400,
-          ERROR_CODES.VALIDATION_ERROR,
-          'Pilih minimal satu kategori atau materi untuk memulai latihan.',
+          ERROR_CODES.INSUFFICIENT_QUESTIONS,
+          'Konfigurasi sub-topik tidak memiliki kuota soal.',
         );
       }
 
-      const editionSuffix = resolvedEditionLabel ? ` (${resolvedEditionLabel})` : '';
-      ruleName =
-        chosenSubTopics.length === 1
-          ? `Latihan ${chosenSubTopics[0]!.category} — ${chosenSubTopics[0]!.name}${editionSuffix}`
-          : input.category
-            ? `Latihan ${input.category}${editionSuffix}`
-            : `Latihan Soal SKD${editionSuffix}`;
-
-      // Distribute requestedTotal evenly across chosen sub-topics
-      const baseQuota = Math.floor(requestedTotal / chosenSubTopics.length);
-      let remainder = requestedTotal % chosenSubTopics.length;
-
-      for (const st of chosenSubTopics) {
-        const extra = remainder > 0 ? 1 : 0;
-        if (remainder > 0) remainder--;
-        const count = baseQuota + extra;
-        if (count > 0) {
-          quotas.push({
-            category: st.category,
-            subTopicId: st.id,
-            subTopicCode: st.code,
-            count,
-          });
-          targetByCat[st.category].count += count;
-        }
+      // Scalable indexed lookup using idx_questions_sampling + idx_questions_applicable_editions (GIN)
+      const candidateConditions = [
+        inArray(questions.subTopicId, neededSubTopicIds),
+        eq(questions.status, 'published'),
+        isNull(questions.deletedAt),
+      ];
+      if (resolvedEditionCode) {
+        candidateConditions.push(
+          sql`${questions.applicableEditions} @> ARRAY[${resolvedEditionCode}]::text[]`,
+        );
       }
-    }
 
-    const neededSubTopicIds = [...new Set(quotas.map((q) => q.subTopicId))];
-    if (neededSubTopicIds.length === 0) {
-      throw new AppError(
-        400,
-        ERROR_CODES.INSUFFICIENT_QUESTIONS,
-        'Konfigurasi sub-topik tidak memiliki kuota soal.',
-      );
-    }
+      const candidateRows = await db
+        .select({
+          id: questions.id,
+          questionGroupId: questions.questionGroupId,
+          category: questions.category,
+          subTopicId: questions.subTopicId,
+          shuffleOptions: questions.shuffleOptions,
+        })
+        .from(questions)
+        .where(and(...candidateConditions));
 
-    // Scalable indexed lookup using idx_questions_sampling + idx_questions_applicable_editions (GIN)
-    const candidateConditions = [
-      inArray(questions.subTopicId, neededSubTopicIds),
-      eq(questions.status, 'published'),
-      isNull(questions.deletedAt),
-    ];
-    if (resolvedEditionCode) {
-      candidateConditions.push(
-        sql`${questions.applicableEditions} @> ARRAY[${resolvedEditionCode}]::text[]`,
-      );
-    }
+      const candidatesBySubTopic = new Map<string, CandidateQuestion[]>();
+      for (const row of candidateRows) {
+        shuffleMap.set(row.id, row.shuffleOptions);
+        const list = candidatesBySubTopic.get(row.subTopicId) ?? [];
+        list.push({
+          id: row.id,
+          questionGroupId: row.questionGroupId,
+          category: row.category,
+          subTopicId: row.subTopicId,
+        });
+        candidatesBySubTopic.set(row.subTopicId, list);
+      }
 
-    const candidateRows = await db
-      .select({
-        id: questions.id,
-        questionGroupId: questions.questionGroupId,
-        category: questions.category,
-        subTopicId: questions.subTopicId,
-        shuffleOptions: questions.shuffleOptions,
-      })
-      .from(questions)
-      .where(and(...candidateConditions));
+      const userHistory = actor.user ? await loadUserHistoryMap(actor.user.id) : undefined;
 
-    const shuffleMap = new Map<string, boolean>();
-    const candidatesBySubTopic = new Map<string, CandidateQuestion[]>();
-    for (const row of candidateRows) {
-      shuffleMap.set(row.id, row.shuffleOptions);
-      const list = candidatesBySubTopic.get(row.subTopicId) ?? [];
-      list.push({
-        id: row.id,
-        questionGroupId: row.questionGroupId,
-        category: row.category,
-        subTopicId: row.subTopicId,
+      const { selected } = sampleStratifiedQuestions({
+        quotas,
+        candidatesBySubTopic,
+        userHistory,
+        rng,
       });
-      candidatesBySubTopic.set(row.subTopicId, list);
-    }
 
-    const userHistory = actor.user ? await loadUserHistoryMap(actor.user.id) : undefined;
-
-    const { selected } = sampleStratifiedQuestions({
-      quotas,
-      candidatesBySubTopic,
-      userHistory,
-      rng,
-    });
-
-    // For Drill mode with multiple sub-topics: if some sub-topics fell short, top up from remaining candidates in chosen sub-topics
-    if (input.mode === 'drill') {
-      const requestedTotal = input.questionCount ?? 10;
-      if (selected.length < requestedTotal) {
-        const usedGroups = new Set(selected.map((s) => s.questionGroupId));
-        const extraQuota: SubTopicQuota[] = neededSubTopicIds.map((stId) => {
-          const st = subTopicById.get(stId)!;
-          return {
-            category: st.category,
-            subTopicId: st.id,
-            subTopicCode: st.code,
-            count: requestedTotal - selected.length,
-          };
-        });
-        const remainingPool = new Map<string, CandidateQuestion[]>();
-        for (const [stId, list] of candidatesBySubTopic.entries()) {
-          remainingPool.set(
-            stId,
-            list.filter((c) => !usedGroups.has(c.questionGroupId)),
-          );
-        }
-        const topUp = sampleStratifiedQuestions({
-          quotas: extraQuota,
-          candidatesBySubTopic: remainingPool,
-          userHistory,
-          rng,
-        });
-        for (const c of topUp.selected) {
-          if (selected.length >= requestedTotal) break;
-          if (!usedGroups.has(c.questionGroupId)) {
-            usedGroups.add(c.questionGroupId);
-            selected.push(c);
+      // For Drill mode with multiple sub-topics: if some sub-topics fell short, top up from remaining candidates in chosen sub-topics
+      if (input.mode === 'drill') {
+        const requestedTotal = input.questionCount ?? 10;
+        if (selected.length < requestedTotal) {
+          const usedGroups = new Set(selected.map((s) => s.questionGroupId));
+          const extraQuota: SubTopicQuota[] = neededSubTopicIds.map((stId) => {
+            const st = subTopicById.get(stId)!;
+            return {
+              category: st.category,
+              subTopicId: st.id,
+              subTopicCode: st.code,
+              count: requestedTotal - selected.length,
+            };
+          });
+          const remainingPool = new Map<string, CandidateQuestion[]>();
+          for (const [stId, list] of candidatesBySubTopic.entries()) {
+            remainingPool.set(
+              stId,
+              list.filter((c) => !usedGroups.has(c.questionGroupId)),
+            );
+          }
+          const topUp = sampleStratifiedQuestions({
+            quotas: extraQuota,
+            candidatesBySubTopic: remainingPool,
+            userHistory,
+            rng,
+          });
+          for (const c of topUp.selected) {
+            if (selected.length >= requestedTotal) break;
+            if (!usedGroups.has(c.questionGroupId)) {
+              usedGroups.add(c.questionGroupId);
+              selected.push(c);
+            }
           }
         }
       }
-    }
 
-    if (selected.length === 0) {
-      throw new AppError(
-        400,
-        ERROR_CODES.INSUFFICIENT_QUESTIONS,
-        'Belum ada soal aktif yang cocok dengan pilihan kategori atau materi Anda.',
-      );
-    }
+      if (selected.length === 0) {
+        throw new AppError(
+          400,
+          ERROR_CODES.INSUFFICIENT_QUESTIONS,
+          'Belum ada soal aktif yang cocok dengan pilihan kategori atau materi Anda.',
+        );
+      }
 
-    // Enforce official CAT BKN category block order (TWK -> TIU -> TKP) with shuffled sub-topics inside each block
-    const orderedSelected = orderQuestionsByCategoryBlocks(selected, rng);
+      // Enforce official CAT BKN category block order (TWK -> TIU -> TKP) with shuffled sub-topics inside each block
+      orderedSelected = orderQuestionsByCategoryBlocks(selected, rng);
+    }
 
     // Fetch options ONLY for selected question IDs
     const selectedIds = orderedSelected.map((s) => s.id);
@@ -389,6 +497,9 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
       mode: input.mode,
       editionCode: resolvedEditionCode,
       editionLabel: resolvedEditionLabel,
+      tryoutPackageId,
+      tryoutPackageCode,
+      tryoutPackageTitle,
       effectivePeriod,
       durationMinutes,
       targetTotalQuestions:
@@ -427,6 +538,7 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
           userId: actor.user?.id ?? null,
           guestTokenHash: actor.user ? null : actor.guestTokenHash,
           examRuleId,
+          tryoutPackageId,
           mode: input.mode,
           instantFeedback,
           status: 'in_progress',

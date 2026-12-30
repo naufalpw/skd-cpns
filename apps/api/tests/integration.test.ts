@@ -14,7 +14,12 @@ import {
   questionOptions,
   questionReports,
   questions,
+  skbExamSessionAnswers,
+  skbExamSessions,
   subTopics,
+  tryoutPackageQuestions,
+  tryoutPackages,
+  userPracticeProgress,
   userQuestionHistory,
 } from '../src/db/schema';
 import { runSeed } from '../src/db/seed';
@@ -71,6 +76,11 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     await dbConn.db.delete(questionReports);
     await dbConn.db.delete(examSessionItems);
     await dbConn.db.delete(examSessions);
+    await dbConn.db.delete(skbExamSessionAnswers);
+    await dbConn.db.delete(skbExamSessions);
+    await dbConn.db.delete(userPracticeProgress);
+    await dbConn.db.delete(tryoutPackageQuestions);
+    await dbConn.db.delete(tryoutPackages);
     await dbConn.db.delete(userQuestionHistory);
     await dbConn.db.delete(questionOptions);
     await dbConn.db.delete(questions);
@@ -1182,6 +1192,32 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     expect(toggledOn.statusCode).toBe(200);
     expect(toggledOn.json()).toEqual({
       completedKeys: ['skb:kemenkum:uu12', 'skd:twk_integritas:9nilai'],
+    });
+
+    // 5. Namespaced TA 2026 SKB position checklist keys persist alongside legacy SKB & SKD keys without resetting legacy state
+    const pranataKey = 'skb:2026:kemenkum-pranata-komputer-ahli-pertama:skb-it-01-c01';
+    const apbnKey =
+      'skb:2026:koperasi-analis-pengelolaan-keuangan-apbn-ahli-pertama:skb-apbn-01-c01';
+    const merged2026 = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+      payload: { completedKeys: [pranataKey, apbnKey] },
+    });
+    expect(merged2026.statusCode).toBe(200);
+    expect(merged2026.json()).toEqual({
+      completedKeys: [apbnKey, pranataKey, 'skb:kemenkum:uu12', 'skd:twk_integritas:9nilai'].sort(),
+    });
+
+    const toggled2026Off = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/me/study-progress',
+      headers: { cookie: userCookie },
+      payload: { itemKey: pranataKey, completed: false },
+    });
+    expect(toggled2026Off.statusCode).toBe(200);
+    expect(toggled2026Off.json()).toEqual({
+      completedKeys: [apbnKey, 'skb:kemenkum:uu12', 'skd:twk_integritas:9nilai'].sort(),
     });
   });
 

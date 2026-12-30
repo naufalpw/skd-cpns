@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm';
 import type { AppDatabase } from '../db/index';
 import type { StorageProvider } from '../services/storage.service';
 import type { createRuleService } from '../services/rule.service';
+import type { createTryoutPackageService } from '../services/tryout-package.service';
 
 export function registerMetaRoutes(
   app: FastifyInstance,
@@ -10,6 +11,7 @@ export function registerMetaRoutes(
     db: AppDatabase;
     storage: StorageProvider;
     ruleService: ReturnType<typeof createRuleService>;
+    tryoutPackageService: ReturnType<typeof createTryoutPackageService>;
     clock?: () => Date;
   },
 ) {
@@ -36,6 +38,11 @@ export function registerMetaRoutes(
     reply.header('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
     reply.header('Vary', 'Origin');
     return deps.ruleService.getActiveRules();
+  });
+
+  app.get('/api/v1/tryout-packages', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
+    return deps.tryoutPackageService.listTryoutPackages(request.actor);
   });
 
   // Safe static media handler for figural SVG/images

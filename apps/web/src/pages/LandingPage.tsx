@@ -18,11 +18,9 @@ import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
-import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
 
 export function LandingPage() {
-  const { user } = useAuth();
   const navigate = useNavigate();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
 
@@ -61,10 +59,10 @@ export function LandingPage() {
             className="min-w-0 lg:col-span-7"
           >
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
-              Simulasi CAT <span className="text-indigo-700">SKD CPNS</span>
+              Belajar dan Simulasi <span className="text-indigo-700">CPNS</span>
             </h1>
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-lg">
-              Latihan TWK, TIU, dan TKP dengan timer server, simpan otomatis, dan pembahasan.
+              Pelajari materi dan kerjakan paket tryout SKD (Seleksi Kompetensi Dasar) serta SKB (Seleksi Kompetensi Bidang) dengan timer server dan pembahasan.
             </p>
 
             {/* Primary CTAs */}
@@ -77,33 +75,23 @@ export function LandingPage() {
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-indigo-700/20 hover:bg-indigo-800 sm:w-auto"
               >
                 <Zap className="h-4 w-4 shrink-0" />
-                <span>Mini-Tryout ({miniRule?.totalQuestions ?? 15} Soal)</span>
+                <span>Coba SKD ({miniRule?.totalQuestions ?? 15} Soal)</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
 
               <button
                 type="button"
-                onMouseEnter={() => prefetchRoute('/briefing/full_cat')}
-                onFocus={() => prefetchRoute('/briefing/full_cat')}
-                onClick={() =>
-                  navigate(
-                    user
-                      ? `/briefing/full_cat${editionQuery}`
-                      : `/auth?next=${encodeURIComponent(`/briefing/full_cat${editionQuery}`)}`,
-                  )
-                }
+                onMouseEnter={() => prefetchRoute('/simulasi')}
+                onFocus={() => prefetchRoute('/simulasi')}
+                onClick={() => navigate('/simulasi')}
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-800 shadow-sm hover:border-indigo-300 hover:bg-indigo-50/40 sm:w-auto"
               >
                 <Clock className="h-4 w-4 shrink-0 text-indigo-600" />
-                Simulasi Penuh
+                Simulasi Ujian
               </button>
 
               <Link
-                to={
-                  user
-                    ? `/drill${editionQuery}`
-                    : `/auth?next=${encodeURIComponent(`/drill${editionQuery}`)}`
-                }
+                to={`/drill${editionQuery}`}
                 onMouseEnter={() => prefetchRoute('/drill')}
                 onFocus={() => prefetchRoute('/drill')}
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-5 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-200/70 sm:w-auto"
@@ -111,10 +99,20 @@ export function LandingPage() {
                 <BookOpenCheck className="h-4 w-4 shrink-0 text-slate-600" />
                 Latihan Soal
               </Link>
+
+              <Link
+                to="/materi"
+                onMouseEnter={() => prefetchRoute('/materi')}
+                onFocus={() => prefetchRoute('/materi')}
+                className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700 sm:w-auto"
+              >
+                <BookOpen className="h-4 w-4 shrink-0 text-indigo-600" />
+                Materi
+              </Link>
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Mini-Tryout tanpa login. Masuk untuk simulasi penuh dan riwayat.
+              Coba SKD (15 soal) & baca Materi gratis tanpa masuk. Masuk akun diperlukan untuk Paket Tryout penuh SKD/SKB dan Riwayat.
             </p>
           </motion.div>
 
@@ -346,8 +344,8 @@ export function LandingPage() {
               },
               {
                 icon: Layers,
-                title: 'Soal Acak',
-                desc: 'Sesuai komposisi kisi-kisi.',
+                title: 'Paket Tryout',
+                desc: '10 paket SKD & 3 paket SKB per formasi.',
               },
             ].map((feat, idx) => {
               const Icon = feat.icon;
@@ -394,7 +392,7 @@ export function LandingPage() {
                 Buka Materi
               </Link>
               <Link
-                to={user ? '/drill' : '/auth?next=%2Fdrill'}
+                to="/drill"
                 className="skd-tap inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-slate-900 hover:bg-indigo-50 sm:w-auto sm:py-2"
               >
                 Buka Latihan

@@ -145,7 +145,7 @@ export function ResultPage() {
                   {data.mode === 'full_cat'
                     ? 'Simulasi Penuh'
                     : data.mode === 'mini_tryout'
-                      ? 'Mini-Tryout'
+                      ? 'Simulasi Singkat'
                       : 'Latihan'}
                 </span>
                 {ruleSnapshot.editionLabel && (

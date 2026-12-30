@@ -24,8 +24,11 @@ export function Navbar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Hide global navbar during active distraction-free CAT exam workspace
-  if (/^\/exam\/[^/]+$/.test(location.pathname)) {
+  // Hide global navbar during active distraction-free CAT/SKB exam workspace
+  if (
+    /^\/exam\/[^/]+$/.test(location.pathname) ||
+    /^\/simulasi\/skb\/[^/]+$/.test(location.pathname)
+  ) {
     return null;
   }
 
@@ -33,17 +36,24 @@ export function Navbar() {
     { to: '/', label: 'Beranda', icon: Award, matchPrefix: '/' },
     { to: '/materi', label: 'Materi', icon: BookOpen, matchPrefix: '/materi' },
     {
-      to: '/briefing/full_cat',
+      to: '/simulasi',
       label: 'Simulasi',
       icon: ClipboardCheck,
-      matchPrefix: '/briefing',
+      matchPrefix: '/simulasi',
     },
     { to: '/drill', label: 'Latihan', icon: BookOpenCheck, matchPrefix: '/drill' },
     { to: '/history', label: 'Riwayat', icon: BarChart3, matchPrefix: '/history' },
   ];
 
-  const isActive = (prefix: string) =>
-    prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
+  const isActive = (prefix: string) => {
+    if (prefix === '/') return location.pathname === '/';
+    if (prefix === '/simulasi') {
+      return (
+        location.pathname.startsWith('/simulasi') || location.pathname.startsWith('/briefing')
+      );
+    }
+    return location.pathname.startsWith(prefix);
+  };
 
   const handleLogout = async () => {
     await logout();

@@ -5,13 +5,14 @@ import helmet from '@fastify/helmet';
 import multipart from '@fastify/multipart';
 import rateLimit from '@fastify/rate-limit';
 import { ZodError } from 'zod';
-import { ERROR_CODES } from '@skd/shared';
+import { ERROR_CODES, getDefaultSkbTryoutCatalog, type SkbTryoutCatalog } from '@skd/shared';
 import { env } from './config/env';
 import type { AppDatabase } from './db/index';
 import { registerAdminRoutes } from './routes/admin.routes';
 import { registerAuthRoutes } from './routes/auth.routes';
 import { registerMetaRoutes } from './routes/meta.routes';
 import { registerSessionRoutes } from './routes/session.routes';
+import { registerSkbSessionRoutes } from './routes/skb-session.routes';
 import { registerStudyRoutes } from './routes/study.routes';
 import { createAnalyticsService } from './services/analytics.service';
 import {
@@ -19,12 +20,15 @@ import {
   GUEST_COOKIE_NAME,
   SESSION_COOKIE_NAME,
 } from './services/auth.service';
+import { createPracticeProgressService } from './services/practice-progress.service';
 import { createQuestionService } from './services/question.service';
 import { createReportService } from './services/report.service';
 import { createRuleService } from './services/rule.service';
 import { createSessionService, type SessionServiceOptions } from './services/session.service';
+import { createSkbSessionService } from './services/skb-session.service';
 import { createStorageProvider, type StorageProvider } from './services/storage.service';
 import { createStudyProgressService } from './services/study-progress.service';
+import { createTryoutPackageService } from './services/tryout-package.service';
 import { sha256Hex } from './utils/crypto';
 import { AppError } from './utils/errors';
 
@@ -32,6 +36,7 @@ export interface BuildAppOptions {
   db: AppDatabase;
   storage?: StorageProvider;
   sessionOptions?: SessionServiceOptions;
+  skbCatalog?: SkbTryoutCatalog;
   enableRateLimit?: boolean;
   logger?: boolean;
 }
@@ -116,12 +121,24 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   const authService = createAuthService(options.db);
   const ruleService = createRuleService(options.db);
   const sessionService = createSessionService(options.db, options.sessionOptions);
+  const tryoutPackageService = createTryoutPackageService(options.db, {
+    clock: options.sessionOptions?.clock,
+    networkGraceSeconds: options.sessionOptions?.networkGraceSeconds,
+    finalizeExpiredSession: (sessionId) =>
+      sessionService.finalizeSession(sessionId, 'auto_submitted'),
+  });
+  const skbSessionService = createSkbSessionService(options.db, {
+    clock: options.sessionOptions?.clock,
+    networkGraceSeconds: options.sessionOptions?.networkGraceSeconds,
+    catalog: options.skbCatalog ?? getDefaultSkbTryoutCatalog(),
+  });
   const questionService = createQuestionService(options.db, storage, {
     onCatalogMutated: () => ruleService.invalidateCache(),
   });
   const reportService = createReportService(options.db);
   const analyticsService = createAnalyticsService(options.db);
   const studyProgressService = createStudyProgressService(options.db);
+  const practiceProgressService = createPracticeProgressService(options.db);
 
   // Resolve actor (authenticated user and/or guest token) on every request
   app.addHook('preHandler', async (request) => {
@@ -141,11 +158,13 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     db: options.db,
     storage,
     ruleService,
+    tryoutPackageService,
     clock: options.sessionOptions?.clock,
   });
   registerAuthRoutes(app, { authService });
   registerSessionRoutes(app, { sessionService, reportService, analyticsService });
-  registerStudyRoutes(app, { studyProgressService });
+  registerSkbSessionRoutes(app, { skbSessionService });
+  registerStudyRoutes(app, { studyProgressService, practiceProgressService });
   registerAdminRoutes(app, {
     questionService,
     ruleService,

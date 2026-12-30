@@ -177,6 +177,8 @@ export const createSessionSchema = z.discriminatedUnion('mode', [
     mode: z.literal('full_cat'),
     examRuleId: z.string().uuid().optional(),
     editionCode: z.string().trim().min(2).max(32).optional(),
+    tryoutPackageId: z.string().uuid().optional(),
+    tryoutPackageCode: z.string().trim().min(3).max(64).optional(),
   }),
   z.object({
     mode: z.literal('drill'),
@@ -233,6 +235,78 @@ export const updateStudyProgressSchema = z.union([
   }),
 ]);
 
+// --- SKB Server Simulation Schemas ---
+export const skbAgencyIdSchema = z.enum(['kemenkum', 'koperasi']);
+
+export const skbCreateSessionSchema = z.object({
+  agencyId: skbAgencyIdSchema,
+  positionId: z.string().trim().min(3).max(100),
+  packageCode: z.string().trim().min(3).max(80).optional(),
+});
+
+export const skbSaveAnswerItemSchema = z.object({
+  questionId: z.string().trim().min(3).max(80),
+  selectedOriginalIndex: z.number().int().min(0).max(4).nullable().optional(),
+  isDoubtful: z.boolean().optional(),
+  clientSeq: z.number().int().min(0),
+});
+
+export const skbBatchSaveAnswersSchema = z.object({
+  items: z.array(skbSaveAnswerItemSchema).min(1).max(150),
+  currentIndex: z.number().int().min(0).max(200).optional(),
+});
+
+export const skbImportLegacySchema = z.object({
+  agencyId: skbAgencyIdSchema,
+  positionId: z.string().trim().min(3).max(100),
+  packageCode: z.string().trim().min(3).max(80).optional(),
+  answers: z.record(z.string().trim().min(1).max(80), z.number().int().min(0).max(4)).default({}),
+  doubtful: z.array(z.string().trim().min(1).max(80)).max(150).default([]),
+  index: z.number().int().min(0).max(200).default(0),
+  deadline: z.number().int().positive().optional(),
+  submitted: z.boolean().default(false),
+});
+
+// --- Practice & Submaterial Quiz Account Sync ---
+export const practiceScopeKeySchema = z
+  .string()
+  .trim()
+  .regex(
+    /^(skb:primary:[a-z0-9_-]{3,90}|skb:supporting:[a-z0-9_-]{3,90}|skd:quiz:[a-z0-9_-]{3,60})$/i,
+    'Format scope progres latihan tidak valid',
+  );
+
+export const practiceAnswerValueSchema = z.union([
+  z.number().int().min(0).max(4),
+  z.enum(CANONICAL_LABELS),
+]);
+
+export const updatePracticeProgressSchema = z.object({
+  answers: z.record(z.string().trim().min(1).max(80), practiceAnswerValueSchema),
+});
+
+export type PracticeAnswerValue = z.infer<typeof practiceAnswerValueSchema>;
+
+export interface SkbSnapshotOption {
+  originalIndex: number;
+  displayLabel: (typeof CANONICAL_LABELS)[number];
+  text: string;
+}
+
+export interface SkbSnapshotQuestion {
+  id: string;
+  questionOrder: number;
+  moduleId: string;
+  moduleTitle: string;
+  syllabusGroup: string;
+  stem: string;
+  options: SkbSnapshotOption[];
+  correctOriginalIndex: number;
+  correctDisplayLabel: (typeof CANONICAL_LABELS)[number];
+  explanation: string;
+  origin: 'original_practice';
+}
+
 // --- Shared DTO Types ---
 export interface RuleSnapshot {
   ruleId: string | null;
@@ -240,6 +314,9 @@ export interface RuleSnapshot {
   mode: (typeof SESSION_MODES)[number];
   editionCode?: string | null;
   editionLabel?: string | null;
+  tryoutPackageId?: string | null;
+  tryoutPackageCode?: string | null;
+  tryoutPackageTitle?: string | null;
   effectivePeriod: string | null;
   durationMinutes: number;
   targetTotalQuestions: number;

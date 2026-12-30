@@ -1,0 +1,1240 @@
+{
+  "schemaVersion": "1.0",
+  "edition": 2026,
+  "asOf": "2026-12-30",
+  "disclaimer": "Materi latihan original berlandaskan materi pokok SKB CAT 2024 sebagai rujukan historis dan pengumuman seleksi 2026; bukan kisi-kisi resmi 2026, prediksi pasti, atau bocoran soal. Topik turunan adalah rekomendasi editorial. Periksa pembaruan pengumuman dan regulasi sebelum publikasi.",
+  "sourceCatalog": {
+    "kisi_2024": {
+      "title": "Surat PANRB B/5457/M.SM.01.00/2024, materi pokok SKB CAT CPNS 2024",
+      "url": "https://www.bkn.go.id/wp-content/uploads/2024/11/5457_Materi-Pokok-SKB-dengan-CAT-Pengadaan-CPNS-TA-2024.pdf",
+      "status": "official_historical",
+      "note": "Rujukan historis; belum terkonfirmasi sebagai kisi-kisi 2026."
+    },
+    "kemenkum_2026": {
+      "title": "Portal CASN Kementerian Hukum TA 2026",
+      "url": "https://casn.kemenkum.go.id/",
+      "status": "official_announcement_portal",
+      "note": "Periksa pengumuman dan perubahan terbaru sebelum publikasi format ujian."
+    },
+    "kemenkop_2026": {
+      "title": "Pengumuman penerimaan CPNS Kementerian Koperasi TA 2026",
+      "url": "https://berkas.kop.go.id/Pengumuman_Seleksi_CalonPNS_2026.pdf",
+      "status": "official_announcement",
+      "note": "Dokumen menyebut SKB CAT dan penempatan APK APBN di Biro Umum dan Keuangan."
+    },
+    "pranata": {
+      "title": "JDIH PANRB — PermenPANRB 32/2020 tentang Pranata Komputer",
+      "url": "https://data-jdih.menpan.go.id/dokumen/2020permenpanrb032.pdf",
+      "status": "reference",
+      "note": "Periksa status dan perubahan peraturan sebelum publikasi."
+    },
+    "apk": {
+      "title": "KepmenPANRB SKJ.18/2023 — standar kompetensi APK APBN",
+      "url": "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-skj18-tahun-2023-tent-1727",
+      "status": "reference"
+    },
+    "uu": {
+      "title": "JDIH Kemenkeu — rujukan UU 17/2003, UU 1/2004, UU 15/2004 dan PP 71/2010",
+      "url": "https://jdih.kemenkeu.go.id/",
+      "status": "reference",
+      "note": "Cari naskah dan status terbaru tiap peraturan secara terpisah."
+    },
+    "pmk": {
+      "title": "PMK 62/2023 dan perubahannya (PMK 107/2024 dan PMK 41/2026)",
+      "url": "https://jdih.kemenkeu.go.id/dok/pmk-41-tahun-2026",
+      "status": "reference",
+      "note": "Gunakan versi konsolidasi/terbaru; telusuri ketentuan yang berlaku bagi setiap soal."
+    },
+    "pbj": {
+      "title": "Perpres 46/2025 — perubahan kedua Perpres 16/2018 tentang pengadaan",
+      "url": "https://jdih.lkpp.go.id/regulation/peraturan-presiden/peraturan-presiden-nomor-46-tahun-2025",
+      "status": "reference"
+    }
+  },
+  "tracks": [
+    {
+      "id": "kemenkum-pranata-komputer-ahli-pertama",
+      "agencyId": "kemenkum",
+      "agencyName": "Kementerian Hukum",
+      "position": "Pranata Komputer Ahli Pertama",
+      "overview": "Fokus pada kompetensi teknis TI lintas domain. Pengetahuan hukum dan profil instansi merupakan pendukung, bukan pengganti materi teknis.",
+      "sourceIds": [
+        "kisi_2024",
+        "kemenkum_2026",
+        "pranata"
+      ],
+      "modules": [
+        {
+          "id": "skb-it-01",
+          "title": "IT Enterprise dan Tata Kelola TI",
+          "syllabusGroup": "IT Enterprise",
+          "summary": "Tata kelola memastikan TI memberi manfaat, mengelola risiko, dan selaras dengan tujuan organisasi.",
+          "sections": [
+            {
+              "heading": "Tata kelola vs manajemen",
+              "body": "Governance menetapkan arah, mengevaluasi kebutuhan pemangku kepentingan, dan memantau hasil; manajemen merencanakan, membangun, menjalankan, serta memantau aktivitas. COBIT adalah kerangka tata kelola dan manajemen TI, bukan bahasa pemrograman."
+            },
+            {
+              "heading": "Arsitektur enterprise",
+              "body": "Arsitektur bisnis memetakan proses dan layanan; arsitektur data menetapkan struktur dan kepemilikan data; arsitektur aplikasi memetakan komponen; arsitektur teknologi memetakan infrastruktur. TOGAF membantu metode pengembangan arsitektur."
+            },
+            {
+              "heading": "Konteks pemerintahan",
+              "body": "SPBE mengintegrasikan layanan dan proses pemerintahan berbasis teknologi. Contoh: menghindari aplikasi pendaftaran yang menduplikasi data dengan menetapkan standar integrasi, penanggung jawab, dan kebutuhan bisnis."
+            }
+          ],
+          "keyPoints": [
+            "Bedakan COBIT (governance) dari ITIL (layanan).",
+            "Mulai dari tujuan organisasi, bukan pilihan perangkat.",
+            "Arsitektur memetakan kondisi saat ini, target, dan transisi."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-01-c01",
+              "text": "Membedakan tata kelola dan manajemen TI"
+            },
+            {
+              "id": "skb-it-01-c02",
+              "text": "Menjelaskan empat domain arsitektur"
+            },
+            {
+              "id": "skb-it-01-c03",
+              "text": "Menerapkan keselarasan layanan digital pada studi kasus"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Kemenkum memiliki aplikasi yang menduplikasi fungsi dan data. Langkah arsitektur paling tepat sebelum membangun aplikasi baru?",
+              "options": [
+                "Membeli server baru",
+                "Memetakan proses, data, aplikasi dan kebutuhan target",
+                "Menghapus semua aplikasi lama",
+                "Mengubah desain halaman",
+                "Menambah akun administrator"
+              ],
+              "correctIndex": 1,
+              "explanation": "Pemetaan kondisi saat ini dan target mengidentifikasi redundansi serta kebutuhan integrasi sebelum keputusan investasi.",
+              "origin": "original_practice",
+              "id": "skb-it-01-q01"
+            },
+            {
+              "question": "Kerangka yang terutama membantu tata kelola dan manajemen TI organisasi adalah...",
+              "options": [
+                "SQL",
+                "TCP",
+                "HTML",
+                "COBIT",
+                "JPEG"
+              ],
+              "correctIndex": 3,
+              "explanation": "COBIT mendukung tata kelola serta manajemen TI enterprise. Protokol dan format lain bukan kerangka tata kelola.",
+              "origin": "original_practice",
+              "id": "skb-it-01-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-it-02",
+          "title": "Manajemen Layanan TI",
+          "syllabusGroup": "Manajemen Layanan TI",
+          "summary": "IT service management mengelola layanan dari kebutuhan hingga operasi dan perbaikan.",
+          "sections": [
+            {
+              "heading": "Incident, problem, request, change",
+              "body": "Incident: gangguan atau penurunan layanan; problem: penyebab atau potensi penyebab insiden; service request: permintaan standar seperti akses; change enablement: menilai perubahan agar risikonya terkendali."
+            },
+            {
+              "heading": "SLA dan indikator",
+              "body": "SLA menetapkan target layanan yang disepakati, misalnya ketersediaan dan waktu pemulihan. Availability sederhana = waktu tersedia/waktu pengamatan × 100%, dengan definisi waktu sesuai SLA."
+            },
+            {
+              "heading": "Alur penanganan gangguan",
+              "body": "Catat tiket; kategorikan dan prioritaskan berdasarkan dampak dan urgensi; lakukan triase; pulihkan layanan; verifikasi; dokumentasikan; untuk insiden berulang lakukan analisis akar masalah."
+            }
+          ],
+          "keyPoints": [
+            "Pulihkan layanan dahulu; penyebab permanen ditangani melalui problem management.",
+            "Perubahan perlu pengujian, penilaian risiko, dan rencana rollback.",
+            "Target SLA bukan janji bahwa gangguan tidak pernah terjadi."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-02-c01",
+              "text": "Membedakan incident, problem, request dan change"
+            },
+            {
+              "id": "skb-it-02-c02",
+              "text": "Menghitung ketersediaan sederhana"
+            },
+            {
+              "id": "skb-it-02-c03",
+              "text": "Menentukan prioritas berdasarkan dampak dan urgensi"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Layanan pendaftaran publik berhenti berfungsi. Aktivitas yang berfokus memulihkan layanan secepat mungkin adalah...",
+              "options": [
+                "Problem management",
+                "Incident management",
+                "Capacity planning",
+                "Portfolio management",
+                "Configuration audit"
+              ],
+              "correctIndex": 1,
+              "explanation": "Incident management berfokus pada pemulihan layanan. Problem management menangani sebab dan pencegahan berulang.",
+              "origin": "original_practice",
+              "id": "skb-it-02-q01"
+            },
+            {
+              "question": "Dalam periode 100 jam yang dihitung SLA, layanan mengalami downtime 2 jam. Berapa availability?",
+              "options": [
+                "90%",
+                "95%",
+                "96%",
+                "100%",
+                "98%"
+              ],
+              "correctIndex": 4,
+              "explanation": "(100−2)/100 × 100% = 98%.",
+              "origin": "original_practice",
+              "id": "skb-it-02-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-it-03",
+          "title": "Pengelolaan Data dan Database",
+          "syllabusGroup": "Pengelolaan Data",
+          "summary": "Desain basis data, integritas data, SQL, ETL dan kualitas data untuk layanan publik.",
+          "sections": [
+            {
+              "heading": "Relasi dan integritas",
+              "body": "Primary key mengidentifikasi baris unik; foreign key merujuk kunci tabel terkait. Normalisasi mengurangi redundansi dan anomali; 1NF nilai atomik, 2NF menghapus dependensi parsial pada kunci kandidat, 3NF secara umum menghindari dependensi transitif atribut nonkunci."
+            },
+            {
+              "heading": "SQL",
+              "body": "SELECT membaca, INSERT menambah, UPDATE mengubah, DELETE menghapus; WHERE menyaring baris sebelum agregasi, HAVING menyaring kelompok setelah agregasi. INNER JOIN hanya pasangan yang cocok; LEFT JOIN mempertahankan seluruh baris sisi kiri."
+            },
+            {
+              "heading": "ETL, keamanan dan kualitas",
+              "body": "Extract–Transform–Load mengambil, membersihkan/menyesuaikan dan memuat data. Terapkan validasi, deduplikasi, kontrol akses, audit perubahan dan definisi data bersama. ACID meliputi atomicity, consistency, isolation, durability."
+            }
+          ],
+          "keyPoints": [
+            "Gunakan parameter query, bukan konkatenasi input.",
+            "Jangan pilih UNION ketika kebutuhan menggabungkan kolom dari tabel terkait.",
+            "Data warehouse berbeda dari database transaksi harian."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-03-c01",
+              "text": "Membedakan primary key dan foreign key"
+            },
+            {
+              "id": "skb-it-03-c02",
+              "text": "Menggunakan JOIN, WHERE, GROUP BY dan HAVING"
+            },
+            {
+              "id": "skb-it-03-c03",
+              "text": "Menjelaskan normalisasi, ETL dan ACID"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Daftar semua pemohon, termasuk yang belum memiliki transaksi, harus ditampilkan. JOIN dari tabel pemohon ke transaksi yang sesuai adalah...",
+              "options": [
+                "INNER JOIN",
+                "CROSS JOIN",
+                "LEFT JOIN",
+                "UNION",
+                "SELF JOIN wajib"
+              ],
+              "correctIndex": 2,
+              "explanation": "LEFT JOIN mempertahankan semua baris pemohon dengan NULL untuk transaksi yang tidak memiliki pasangan.",
+              "origin": "original_practice",
+              "id": "skb-it-03-q01"
+            },
+            {
+              "question": "Klausul yang tepat untuk menyaring hasil GROUP BY dengan COUNT(*) > 5 adalah...",
+              "options": [
+                "HAVING",
+                "INSERT",
+                "DISTINCT",
+                "ORDER BY",
+                "WHERE"
+              ],
+              "correctIndex": 0,
+              "explanation": "HAVING menyaring kelompok berdasarkan nilai agregat; WHERE menyaring baris sebelum pengelompokan.",
+              "origin": "original_practice",
+              "id": "skb-it-03-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-it-04",
+          "title": "Manajemen Risiko dan Keamanan TI",
+          "syllabusGroup": "Manajemen Risiko TI",
+          "summary": "Identifikasi aset, ancaman, kerentanan dan dampak, lalu pilih kontrol yang proporsional.",
+          "sections": [
+            {
+              "heading": "CIA dan kontrol",
+              "body": "Confidentiality membatasi akses; integrity menjaga ketepatan data; availability menjaga layanan tersedia. Kontrol akses least privilege, MFA, pencatatan audit, backup teruji dan pembaruan mengurangi risiko."
+            },
+            {
+              "heading": "Siklus risiko",
+              "body": "Identifikasi, analisis kemungkinan dan dampak, evaluasi prioritas, perlakukan risiko (hindari, kurangi, bagikan, atau terima), lalu pantau. Matriks risiko sederhana dapat menggunakan likelihood × impact jika skala didefinisikan."
+            },
+            {
+              "heading": "Pemulihan",
+              "body": "RTO adalah sasaran waktu pemulihan; RPO adalah titik pemulihan data yang dinyatakan sebagai toleransi kehilangan data berdasarkan waktu. Backup berbeda dari disaster recovery: pemulihan harus diuji."
+            }
+          ],
+          "keyPoints": [
+            "Hash membantu integritas, enkripsi membantu kerahasiaan.",
+            "Risiko residual tetap ada setelah kontrol.",
+            "Backup belum bermanfaat bila tidak dapat dipulihkan."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-04-c01",
+              "text": "Menjelaskan CIA dan least privilege"
+            },
+            {
+              "id": "skb-it-04-c02",
+              "text": "Membedakan RTO dan RPO"
+            },
+            {
+              "id": "skb-it-04-c03",
+              "text": "Menganalisis risiko dan memilih kontrol"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Layanan harus kembali dalam 2 jam dan kehilangan data maksimal 15 menit. Manakah interpretasi yang tepat?",
+              "options": [
+                "RTO 15 menit, RPO 2 jam",
+                "RTO dan RPO 2 jam",
+                "RPO tidak berlaku",
+                "RTO 2 jam, RPO 15 menit",
+                "RTO 0 dan RPO 0"
+              ],
+              "correctIndex": 3,
+              "explanation": "RTO mengukur batas waktu pemulihan; RPO mengukur toleransi kehilangan data berdasarkan titik waktu.",
+              "origin": "original_practice",
+              "id": "skb-it-04-q01"
+            },
+            {
+              "question": "Staf administrasi dapat melihat data yang tidak diperlukan untuk tugasnya. Prinsip kontrol akses yang tepat?",
+              "options": [
+                "Least privilege",
+                "Availability",
+                "Load balancing",
+                "Caching",
+                "Compression"
+              ],
+              "correctIndex": 0,
+              "explanation": "Least privilege memberikan hanya hak akses yang diperlukan untuk pekerjaan.",
+              "origin": "original_practice",
+              "id": "skb-it-04-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-it-05",
+          "title": "Infrastruktur TI dan Jaringan",
+          "syllabusGroup": "Infrastruktur TI",
+          "summary": "Jaringan, server, sistem operasi, virtualisasi, cloud, pemantauan dan troubleshooting.",
+          "sections": [
+            {
+              "heading": "Jaringan dan protokol",
+              "body": "Model OSI membantu mengenali lapisan. IP berfungsi pada network; TCP/UDP pada transport; DNS menerjemahkan nama, DHCP membagikan konfigurasi IP, HTTPS melindungi komunikasi HTTP dengan TLS. Switch menghubungkan perangkat dalam LAN, router mengarahkan antarjaringan."
+            },
+            {
+              "heading": "Perhitungan subnet",
+              "body": "IPv4 /24 memiliki 256 alamat, umumnya 254 host pada subnet konvensional. /26 memiliki 64 alamat, umumnya 62 host. Jumlah alamat = 2^(32−prefix), kurangi network dan broadcast bila berlaku."
+            },
+            {
+              "heading": "Infrastruktur layanan",
+              "body": "Redundansi, monitoring CPU/memori/disk, segmentasi, firewall dan backup mendukung keandalan. Virtual machine menjalankan OS tamu; container berbagi kernel host dalam lingkungan terisolasi."
+            }
+          ],
+          "keyPoints": [
+            "DNS gagal tidak selalu berarti internet terputus.",
+            "TCP berorientasi koneksi; UDP tidak menjamin pengiriman.",
+            "Uji bertahap dari konektivitas, DNS, port, hingga aplikasi."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-05-c01",
+              "text": "Membedakan peran switch, router, DNS, DHCP dan firewall"
+            },
+            {
+              "id": "skb-it-05-c02",
+              "text": "Menghitung subnet /24 hingga /28"
+            },
+            {
+              "id": "skb-it-05-c03",
+              "text": "Menjelaskan virtualisasi, monitoring dan troubleshooting"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Alamat IPv4 /26 pada subnet konvensional menyediakan berapa alamat host yang dapat digunakan?",
+              "options": [
+                "64",
+                "126",
+                "62",
+                "30",
+                "254"
+              ],
+              "correctIndex": 2,
+              "explanation": "/26 menyisakan 6 bit host: 64 alamat, dikurangi alamat jaringan serta broadcast menjadi 62.",
+              "origin": "original_practice",
+              "id": "skb-it-05-q01"
+            },
+            {
+              "question": "Sebuah server dapat diakses memakai IP, tetapi nama domain gagal di-resolve. Layanan mana yang pertama diperiksa?",
+              "options": [
+                "DHCP",
+                "DNS",
+                "SMTP",
+                "FTP",
+                "NTP"
+              ],
+              "correctIndex": 1,
+              "explanation": "DNS bertugas memetakan nama domain ke alamat IP.",
+              "origin": "original_practice",
+              "id": "skb-it-05-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-it-06",
+          "title": "Sistem Informasi, Pemrograman dan Multimedia",
+          "syllabusGroup": "Sistem Informasi dan Multimedia",
+          "summary": "Analisis kebutuhan, logika program, SDLC, API, pengujian perangkat lunak dan format multimedia.",
+          "sections": [
+            {
+              "heading": "SDLC dan pengujian",
+              "body": "Kebutuhan → desain → implementasi → pengujian → deployment → pemeliharaan; proses dapat iteratif. Unit test menguji unit, SIT integrasi, UAT penerimaan bisnis, regression test memastikan perubahan tidak merusak fungsi sebelumnya."
+            },
+            {
+              "heading": "Pemrograman dan API",
+              "body": "Algoritma menjelaskan langkah pemecahan masalah. Array, list, stack (LIFO) dan queue (FIFO) memiliki kegunaan berbeda. API menyediakan kontrak komunikasi; HTTP GET membaca, POST umumnya membuat/menjalankan proses, PUT lazim mengganti representasi, DELETE menghapus."
+            },
+            {
+              "heading": "Multimedia",
+              "body": "Raster tersusun dari piksel, vektor dari bentuk matematis. PNG lazim lossless, JPEG lazim lossy, SVG vektor. Codec berbeda dari container; misalnya H.264 adalah codec dan MP4 container."
+            }
+          ],
+          "keyPoints": [
+            "Bedakan UAT (kebutuhan pengguna) dengan SIT (integrasi).",
+            "Pahami logika, struktur data, dan trace algoritma.",
+            "Desain informasi juga mencakup aksesibilitas dan validasi input."
+          ],
+          "checklist": [
+            {
+              "id": "skb-it-06-c01",
+              "text": "Menjelaskan SDLC dan tipe pengujian"
+            },
+            {
+              "id": "skb-it-06-c02",
+              "text": "Memahami algoritma dan struktur data dasar"
+            },
+            {
+              "id": "skb-it-06-c03",
+              "text": "Membedakan codec, kontainer, raster dan vektor"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Tim menguji apakah aplikasi yang telah lolos uji integrasi sesuai persyaratan bisnis oleh pengguna akhir. Ini adalah...",
+              "options": [
+                "SIT",
+                "Unit test",
+                "Load testing",
+                "UAT",
+                "Smoke test"
+              ],
+              "correctIndex": 3,
+              "explanation": "UAT menilai penerimaan oleh pengguna/bisnis terhadap kebutuhan, berbeda dari fokus integrasi sistem.",
+              "origin": "original_practice",
+              "id": "skb-it-06-q01"
+            },
+            {
+              "question": "Struktur data untuk antrean permintaan yang diproses sesuai urutan kedatangan adalah...",
+              "options": [
+                "Stack",
+                "Binary search tree wajib",
+                "Hash map tanpa urutan",
+                "Set",
+                "Queue"
+              ],
+              "correctIndex": 4,
+              "explanation": "Queue mengikuti FIFO, yaitu permintaan yang masuk terlebih dahulu keluar terlebih dahulu.",
+              "origin": "original_practice",
+              "id": "skb-it-06-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "pranata"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        }
+      ],
+      "counts": {
+        "modules": 6,
+        "checklist": 18,
+        "questions": 12
+      }
+    },
+    {
+      "id": "koperasi-analis-pengelolaan-keuangan-apbn-ahli-pertama",
+      "agencyId": "koperasi",
+      "agencyName": "Kementerian Koperasi",
+      "position": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+      "overview": "Fokus pada pengelolaan keuangan APBN pada satuan kerja pemerintah, bukan akuntansi dan SHU badan usaha koperasi.",
+      "sourceIds": [
+        "kisi_2024",
+        "kemenkop_2026",
+        "apk",
+        "uu",
+        "pmk",
+        "pbj"
+      ],
+      "modules": [
+        {
+          "id": "skb-apbn-01",
+          "title": "Keuangan Negara dan Struktur APBN",
+          "syllabusGroup": "Kemampuan Umum: Keuangan Negara",
+          "summary": "Pahami fungsi APBN, seluruh struktur dan asas pengelolaan uang negara.",
+          "sections": [
+            {
+              "heading": "APBN dan APBD",
+              "body": "APBN adalah rencana keuangan tahunan pemerintah pusat yang ditetapkan dengan undang-undang; APBD adalah rencana keuangan tahunan pemerintah daerah. APBN memuat pendapatan, belanja, dan pembiayaan."
+            },
+            {
+              "heading": "Defisit dan pembiayaan",
+              "body": "Defisit terjadi bila belanja melebihi pendapatan. Pembiayaan neto menutup defisit atau memanfaatkan surplus; utang bukan pendapatan negara. Fungsi APBN meliputi otorisasi, perencanaan, pengawasan, alokasi, distribusi, stabilisasi."
+            },
+            {
+              "heading": "Asas",
+              "body": "Pengelolaan tertib, taat aturan, efisien, ekonomis, efektif, transparan dan bertanggung jawab; jangan menyamakan besarnya belanja dengan manfaat program."
+            }
+          ],
+          "keyPoints": [
+            "Defisit = belanja − pendapatan bila belanja lebih besar.",
+            "Pembiayaan berbeda dari pendapatan.",
+            "APBN merupakan anggaran pemerintah, bukan kas koperasi."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-01-c01",
+              "text": "Membedakan APBN dan APBD"
+            },
+            {
+              "id": "skb-apbn-01-c02",
+              "text": "Menjelaskan pendapatan, belanja dan pembiayaan"
+            },
+            {
+              "id": "skb-apbn-01-c03",
+              "text": "Menghitung defisit sederhana"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Pendapatan negara Rp2.000 triliun dan belanja Rp2.400 triliun. Posisi anggarannya adalah...",
+              "options": [
+                "Surplus Rp400 T",
+                "Seimbang",
+                "Defisit Rp400 T",
+                "Defisit Rp2.000 T",
+                "Surplus Rp2.400 T"
+              ],
+              "correctIndex": 2,
+              "explanation": "Belanja melebihi pendapatan Rp400 triliun sehingga terjadi defisit.",
+              "origin": "original_practice",
+              "id": "skb-apbn-01-q01"
+            },
+            {
+              "question": "APBN pemerintah pusat ditetapkan setiap tahun dengan...",
+              "options": [
+                "Undang-undang",
+                "Peraturan desa",
+                "Keputusan KPPN",
+                "Peraturan daerah",
+                "Kontrak pengadaan"
+              ],
+              "correctIndex": 0,
+              "explanation": "APBN ditetapkan dengan undang-undang; pelaksanaannya dijabarkan dalam peraturan dan dokumen anggaran terkait.",
+              "origin": "original_practice",
+              "id": "skb-apbn-01-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-02",
+          "title": "Perbendaharaan Negara dan Pejabat Keuangan",
+          "syllabusGroup": "Kemampuan Umum: Perbendaharaan Negara",
+          "summary": "Petakan tanggung jawab pejabat pengelola keuangan dan pemisahan tugas.",
+          "sections": [
+            {
+              "heading": "Peran pejabat",
+              "body": "PA/KPA berwenang dalam penggunaan anggaran sesuai penetapan/delegasi; PPK membuat komitmen dan menguji tagihan sesuai kewenangannya; PPSPM menguji permintaan pembayaran dan menerbitkan SPM; bendahara mengelola uang sesuai peran; KPPN sebagai Kuasa BUN menerbitkan SP2D sesuai ketentuan."
+            },
+            {
+              "heading": "Pemisahan fungsi",
+              "body": "Pemisahan komitmen, pengujian, perintah membayar dan pencairan mengurangi penyalahgunaan; setiap pembayaran didasarkan pada dokumen dan hak tagih yang sah."
+            },
+            {
+              "heading": "Kas negara",
+              "body": "BUN mengelola perbendaharaan negara. Satker wajib menatausahakan dan mempertanggungjawabkan transaksi serta melakukan rekonsiliasi sesuai ketentuan."
+            }
+          ],
+          "keyPoints": [
+            "PPK bukan PPSPM; SPM bukan SP2D.",
+            "Pagu tersedia saja tidak otomatis membuat tagihan sah.",
+            "Pemisahan tugas mencegah konflik dan kesalahan."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-02-c01",
+              "text": "Membedakan PA/KPA, PPK, PPSPM, bendahara dan KPPN"
+            },
+            {
+              "id": "skb-apbn-02-c02",
+              "text": "Menjelaskan kontrol pemisahan tugas"
+            },
+            {
+              "id": "skb-apbn-02-c03",
+              "text": "Memetakan alur pembayaran"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Pejabat yang menguji SPP dan menerbitkan SPM adalah...",
+              "options": [
+                "Bendahara penerimaan",
+                "KPPN",
+                "BPK",
+                "PPSPM",
+                "Penyedia"
+              ],
+              "correctIndex": 3,
+              "explanation": "PPSPM melakukan pengujian permintaan pembayaran dan penerbitan SPM sesuai kewenangan.",
+              "origin": "original_practice",
+              "id": "skb-apbn-02-q01"
+            },
+            {
+              "question": "Kontrol utama untuk mencegah satu orang membuat komitmen, menyetujui dan mencairkan tanpa pengawasan adalah...",
+              "options": [
+                "Menaikkan pagu",
+                "Pemisahan tugas",
+                "Menghapus dokumentasi",
+                "Mengurangi audit",
+                "Menambah uang tunai"
+              ],
+              "correctIndex": 1,
+              "explanation": "Pemisahan tugas meningkatkan pengawasan silang dan menekan benturan kepentingan.",
+              "origin": "original_practice",
+              "id": "skb-apbn-02-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-03",
+          "title": "Pemeriksaan dan Pertanggungjawaban Keuangan",
+          "syllabusGroup": "Kemampuan Umum: Pemeriksaan dan pertanggungjawaban",
+          "summary": "Pembedaan pemeriksaan eksternal, pengawasan internal, opini dan tindak lanjut.",
+          "sections": [
+            {
+              "heading": "Pemeriksa",
+              "body": "BPK melakukan pemeriksaan eksternal pengelolaan dan tanggung jawab keuangan negara; APIP melakukan pengawasan intern, termasuk audit, reviu dan evaluasi sesuai mandat."
+            },
+            {
+              "heading": "Jenis pemeriksaan",
+              "body": "Pemeriksaan keuangan menilai laporan keuangan; pemeriksaan kinerja menilai ekonomi, efisiensi dan efektivitas; pemeriksaan dengan tujuan tertentu berfokus pada tujuan spesifik."
+            },
+            {
+              "heading": "Opini dan tindak lanjut",
+              "body": "WTP, WDP, tidak wajar, dan tidak menyatakan pendapat merupakan jenis opini atas laporan keuangan. WTP bukan jaminan tidak ada kecurangan. Catat rekomendasi dan bukti perbaikan."
+            }
+          ],
+          "keyPoints": [
+            "WTP bukan berarti pasti tanpa fraud.",
+            "Bedakan kesalahan, kelemahan kontrol dan indikasi penyimpangan.",
+            "Tindak lanjut harus memiliki bukti yang dapat diuji."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-03-c01",
+              "text": "Membedakan BPK dan APIP"
+            },
+            {
+              "id": "skb-apbn-03-c02",
+              "text": "Mengidentifikasi tiga jenis pemeriksaan"
+            },
+            {
+              "id": "skb-apbn-03-c03",
+              "text": "Memahami empat opini dan keterbatasannya"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Instansi pemeriksa eksternal atas keuangan negara adalah...",
+              "options": [
+                "Inspektorat",
+                "BPK",
+                "Bappenas",
+                "KPPN",
+                "Bendahara"
+              ],
+              "correctIndex": 1,
+              "explanation": "BPK menjalankan pemeriksaan eksternal; APIP/inspektorat menjalankan pengawasan internal.",
+              "origin": "original_practice",
+              "id": "skb-apbn-03-q01"
+            },
+            {
+              "question": "Opini WTP atas laporan keuangan paling tepat berarti...",
+              "options": [
+                "Pasti tidak ada fraud",
+                "Semua kegiatan pasti efektif",
+                "Tidak perlu audit",
+                "Wajar dalam semua hal yang material sesuai kriteria audit",
+                "Seluruh target anggaran tercapai"
+              ],
+              "correctIndex": 3,
+              "explanation": "Opini WTP berkaitan dengan kewajaran penyajian laporan secara material, bukan jaminan tidak ada fraud atau capaian kinerja.",
+              "origin": "original_practice",
+              "id": "skb-apbn-03-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-04",
+          "title": "Penyelesaian Pembayaran APBN",
+          "syllabusGroup": "Kemampuan Khusus: Penyelesaian pembayaran APBN",
+          "summary": "Pahami dokumen pencairan dan perbedaan mekanisme pembayaran.",
+          "sections": [
+            {
+              "heading": "Alur pembayaran",
+              "body": "Untuk alur umum pembayaran LS: komitmen dan bukti hak tagih → pengujian dan SPP → pengujian PPSPM dan SPM → pengujian KPPN dan SP2D → pencairan ke rekening tujuan. Detail bergantung pada jenis pembayaran."
+            },
+            {
+              "heading": "UP, GUP, TUP, LS",
+              "body": "UP adalah uang muka kerja bagi bendahara untuk kebutuhan yang memenuhi ketentuan; GUP adalah penggantian UP yang digunakan; TUP tambahan uang persediaan untuk kebutuhan tertentu; LS adalah pembayaran langsung sesuai hak tagih."
+            },
+            {
+              "heading": "Dokumen",
+              "body": "Cek pagu, akun belanja, identitas penerima, kontrak/bukti transaksi, BAST bila relevan, pajak, nilai bruto/neto, dan pencegahan pembayaran ganda."
+            }
+          ],
+          "keyPoints": [
+            "SPP meminta pembayaran; SPM memerintahkan; SP2D mencairkan.",
+            "Jangan memproses tagihan tanpa dokumen sah.",
+            "Mekanisme dan batas nominal harus dicek di aturan terbaru."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-04-c01",
+              "text": "Mengurutkan SPP–SPM–SP2D"
+            },
+            {
+              "id": "skb-apbn-04-c02",
+              "text": "Membedakan UP, GUP, TUP dan LS"
+            },
+            {
+              "id": "skb-apbn-04-c03",
+              "text": "Mengidentifikasi dokumen dan kontrol pembayaran"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Dokumen yang diterbitkan KPPN untuk pencairan dana adalah...",
+              "options": [
+                "Kontrak",
+                "SPP",
+                "BAST",
+                "RKA-K/L",
+                "SP2D"
+              ],
+              "correctIndex": 4,
+              "explanation": "SP2D diterbitkan oleh KPPN sesuai hasil pengujian SPM dan ketentuan pelaksanaan anggaran.",
+              "origin": "original_practice",
+              "id": "skb-apbn-04-q01"
+            },
+            {
+              "question": "Mekanisme penggantian UP yang telah dipergunakan dan dipertanggungjawabkan disebut...",
+              "options": [
+                "LS",
+                "TUP",
+                "GUP",
+                "SP2D khusus",
+                "Pagu"
+              ],
+              "correctIndex": 2,
+              "explanation": "GUP adalah penggantian uang persediaan yang memenuhi persyaratan pertanggungjawaban.",
+              "origin": "original_practice",
+              "id": "skb-apbn-04-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-05",
+          "title": "Analisis Kinerja Pelaksanaan Anggaran",
+          "syllabusGroup": "Kemampuan Khusus: Analisis kinerja pelaksanaan anggaran",
+          "summary": "Gunakan indikator penyerapan, target output dan pengendalian anggaran.",
+          "sections": [
+            {
+              "heading": "Penyerapan",
+              "body": "Persentase penyerapan = realisasi/pagu × 100%. Bandingkan dengan rencana penarikan dan waktu pelaksanaan. Penyerapan tinggi tidak otomatis menunjukkan kinerja baik."
+            },
+            {
+              "heading": "Indikator",
+              "body": "IKPA merupakan instrumen pengukuran kualitas pelaksanaan anggaran; indikator/bobot dapat berubah. Analisis keterlambatan, deviasi rencana, kualitas transaksi dan capaian output berdasarkan petunjuk teknis yang berlaku."
+            },
+            {
+              "heading": "Contoh analisis",
+              "body": "Pagu Rp1 miliar, realisasi Rp750 juta, target 80% pada saat penilaian: aktual 75%, selisih minus 5 poin persentase. Telusuri penyebab dan tindakan korektif."
+            }
+          ],
+          "keyPoints": [
+            "Persen berbeda dari poin persentase.",
+            "Output adalah produk/jasa; outcome adalah hasil manfaat.",
+            "Gunakan pembanding target dan periode yang sama."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-05-c01",
+              "text": "Menghitung penyerapan dan deviasi"
+            },
+            {
+              "id": "skb-apbn-05-c02",
+              "text": "Membedakan output dan outcome"
+            },
+            {
+              "id": "skb-apbn-05-c03",
+              "text": "Menganalisis sebab rendahnya realisasi"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Pagu Rp2,5 miliar dan realisasi Rp1,875 miliar. Penyerapan anggarannya?",
+              "options": [
+                "65%",
+                "70%",
+                "75%",
+                "80%",
+                "85%"
+              ],
+              "correctIndex": 2,
+              "explanation": "1,875 ÷ 2,5 × 100% = 75%.",
+              "origin": "original_practice",
+              "id": "skb-apbn-05-q01"
+            },
+            {
+              "question": "Penyerapan aktual 75% dan target 80%. Deviasi aktual terhadap target adalah...",
+              "options": [
+                "−5 poin persentase",
+                "−5 rupiah",
+                "+5 poin persentase",
+                "−75%",
+                "0%"
+              ],
+              "correctIndex": 0,
+              "explanation": "75%−80% = −5 poin persentase, bukan persentase perubahan relatif.",
+              "origin": "original_practice",
+              "id": "skb-apbn-05-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-06",
+          "title": "Perencanaan Pelaksanaan Anggaran",
+          "syllabusGroup": "Kemampuan Khusus: Perencanaan pelaksanaan anggaran",
+          "summary": "Susun hubungan rencana, pagu, output, dokumen dan pelaksanaan.",
+          "sections": [
+            {
+              "heading": "Dokumen",
+              "body": "RKA-K/L memuat rencana kerja dan anggaran kementerian/lembaga. DIPA merupakan dokumen pelaksanaan anggaran; RAB merinci perkiraan biaya kegiatan. Anggaran harus mengacu pada target dan standar biaya yang relevan."
+            },
+            {
+              "heading": "Siklus",
+              "body": "Rencanakan sasaran dan keluaran, tetapkan anggaran, siapkan jadwal pengadaan/penarikan, laksanakan, pantau, evaluasi dan laporkan."
+            },
+            {
+              "heading": "Revisi",
+              "body": "Perubahan kebutuhan dapat memerlukan revisi sesuai kewenangan dan batasan berlaku; analisis dampak pada output, akun, pagu dan jadwal sebelum melanjutkan."
+            }
+          ],
+          "keyPoints": [
+            "Jangan menyamakan DIPA dengan RAB.",
+            "Gunakan standar biaya yang berlaku pada tahun terkait.",
+            "Revisi perlu otorisasi, bukan perubahan informal."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-06-c01",
+              "text": "Membedakan RKA-K/L, DIPA dan RAB"
+            },
+            {
+              "id": "skb-apbn-06-c02",
+              "text": "Menjelaskan siklus rencana hingga laporan"
+            },
+            {
+              "id": "skb-apbn-06-c03",
+              "text": "Memilih langkah saat kebutuhan berubah"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Dokumen yang menjadi dasar pelaksanaan anggaran satker adalah...",
+              "options": [
+                "Proposal vendor",
+                "DIPA",
+                "Notulen rapat",
+                "Kartu stok",
+                "Laporan audit"
+              ],
+              "correctIndex": 1,
+              "explanation": "DIPA merupakan dokumen pelaksanaan anggaran yang menjadi dasar pelaksanaan kegiatan dan pembebanan anggaran sesuai aturan.",
+              "origin": "original_practice",
+              "id": "skb-apbn-06-q01"
+            },
+            {
+              "question": "Kegiatan membutuhkan perubahan akun belanja yang tidak sesuai DIPA saat ini. Langkah tepat?",
+              "options": [
+                "Membayar dengan akun sembarang",
+                "Memalsukan uraian",
+                "Membatalkan pencatatan",
+                "Menganalisis kebutuhan dan menempuh mekanisme revisi/otorisasi yang berlaku",
+                "Mencatat setelah audit"
+              ],
+              "correctIndex": 3,
+              "explanation": "Perubahan anggaran harus mengikuti kewenangan dan aturan revisi yang berlaku.",
+              "origin": "original_practice",
+              "id": "skb-apbn-06-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-07",
+          "title": "Penatausahaan Penerimaan dan Pengeluaran Negara",
+          "syllabusGroup": "Kemampuan Khusus: Penatausahaan penerimaan/pengeluaran",
+          "summary": "Pencatatan transaksi, bukti, rekonsiliasi, kas dan penerimaan bukan pajak.",
+          "sections": [
+            {
+              "heading": "Penatausahaan",
+              "body": "Pencatatan transaksi didasarkan pada bukti sah; bendahara memelihara pembukuan dan dokumen pertanggungjawaban sesuai kewenangannya. Pisahkan kas fisik, rekening bank, dan catatan."
+            },
+            {
+              "heading": "Penerimaan",
+              "body": "Pendapatan negara meliputi penerimaan perpajakan, PNBP dan hibah. PNBP bukan sekadar kas yang diterima; klasifikasinya mengikuti ketentuan. Penerimaan disetor dan dicatat melalui mekanisme resmi."
+            },
+            {
+              "heading": "Rekonsiliasi",
+              "body": "Bandingkan catatan dengan bukti dan sumber terkait. Selisih dapat berasal dari waktu, klasifikasi, pencatatan ganda atau transaksi belum dicatat; telusuri penyebab sebelum koreksi."
+            }
+          ],
+          "keyPoints": [
+            "Jangan menghapus selisih tanpa bukti.",
+            "Penerimaan dan pembiayaan memiliki klasifikasi berbeda.",
+            "Rekonsiliasi bukan sekadar menyamakan angka."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-07-c01",
+              "text": "Membedakan pendapatan perpajakan, PNBP dan pembiayaan"
+            },
+            {
+              "id": "skb-apbn-07-c02",
+              "text": "Menjelaskan tujuan penatausahaan"
+            },
+            {
+              "id": "skb-apbn-07-c03",
+              "text": "Menangani selisih rekonsiliasi dengan benar"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Selisih antara rekening bank dan buku kas ditemukan. Apa tindakan pertama yang tepat?",
+              "options": [
+                "Mengubah saldo sesuka hati",
+                "Menghapus transaksi",
+                "Menelusuri transaksi dan bukti untuk mengidentifikasi penyebab selisih",
+                "Melaporkan nihil tanpa verifikasi",
+                "Menyetor dana pribadi"
+              ],
+              "correctIndex": 2,
+              "explanation": "Rekonsiliasi yang benar menelusuri bukti dan penyebab sebelum koreksi sesuai prosedur.",
+              "origin": "original_practice",
+              "id": "skb-apbn-07-q01"
+            },
+            {
+              "question": "Penerimaan dari layanan pemerintah yang ditetapkan sebagai bukan pajak digolongkan sebagai...",
+              "options": [
+                "Pembiayaan utang",
+                "PNBP",
+                "Belanja modal",
+                "UP",
+                "SHU anggota koperasi"
+              ],
+              "correctIndex": 1,
+              "explanation": "PNBP adalah penerimaan negara bukan pajak sesuai klasifikasi dan ketentuan yang berlaku.",
+              "origin": "original_practice",
+              "id": "skb-apbn-07-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-08",
+          "title": "Akuntansi Pemerintahan dan Pelaporan Keuangan",
+          "syllabusGroup": "Kemampuan Khusus: Akuntansi dan pelaporan",
+          "summary": "Pahami dasar SAP, lima laporan utama K/L, basis dan persamaan akuntansi.",
+          "sections": [
+            {
+              "heading": "Basis",
+              "body": "SAP berbasis akrual mengakui pendapatan-LO, beban, aset, kewajiban dan ekuitas menurut basis akrual; LRA menggunakan basis sesuai anggaran sebagaimana diatur SAP. Belanja dan beban tidak selalu sama pada saat pengakuan."
+            },
+            {
+              "heading": "Laporan",
+              "body": "LRA membandingkan anggaran dengan realisasi; neraca menyajikan aset, kewajiban dan ekuitas; LO menyajikan pendapatan dan beban operasional; LPE merekonsiliasi perubahan ekuitas; CaLK menjelaskan kebijakan dan rincian. Laporan arus kas dan laporan perubahan SAL disusun pada entitas yang diwajibkan, bukan seluruh satker K/L."
+            },
+            {
+              "heading": "Persamaan dan sistem",
+              "body": "Aset = kewajiban + ekuitas. SAKTI mendukung pengelolaan keuangan satker; SPAN mendukung proses perbendaharaan pada lingkupnya. Lakukan rekonsiliasi dan validasi sebelum pelaporan."
+            }
+          ],
+          "keyPoints": [
+            "LRA tidak sama dengan LO.",
+            "Pembelian aset dapat menimbulkan belanja dan pengakuan aset; beban mengikuti ketentuan SAP.",
+            "Catatan atas laporan keuangan memberikan konteks."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-08-c01",
+              "text": "Membedakan LRA, LO, neraca, LPE dan CaLK"
+            },
+            {
+              "id": "skb-apbn-08-c02",
+              "text": "Menjelaskan akrual dan basis LRA"
+            },
+            {
+              "id": "skb-apbn-08-c03",
+              "text": "Menghitung persamaan dasar akuntansi"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Laporan yang menunjukkan perbandingan pendapatan dan belanja terhadap anggarannya adalah...",
+              "options": [
+                "LO",
+                "Neraca",
+                "CaLK",
+                "LRA",
+                "LPE"
+              ],
+              "correctIndex": 3,
+              "explanation": "LRA menampilkan perbandingan anggaran dan realisasinya.",
+              "origin": "original_practice",
+              "id": "skb-apbn-08-q01"
+            },
+            {
+              "question": "Aset Rp800 juta dan kewajiban Rp250 juta. Ekuitas menurut persamaan dasar adalah...",
+              "options": [
+                "Rp1.050 juta",
+                "Rp550 juta",
+                "Rp250 juta",
+                "Rp800 juta",
+                "Rp450 juta"
+              ],
+              "correctIndex": 1,
+              "explanation": "Ekuitas = aset − kewajiban = Rp550 juta.",
+              "origin": "original_practice",
+              "id": "skb-apbn-08-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "uu",
+            "pmk"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        },
+        {
+          "id": "skb-apbn-09",
+          "title": "Kontrak Pengadaan Barang/Jasa Pemerintah",
+          "syllabusGroup": "Kemampuan Khusus: Pengelolaan kontrak pengadaan",
+          "summary": "Hubungkan pengadaan dengan kebutuhan, kontrak, bukti prestasi dan pembayaran.",
+          "sections": [
+            {
+              "heading": "Tahapan",
+              "body": "Identifikasi kebutuhan, rencana pengadaan, persiapan, pemilihan penyedia/metode yang sesuai, kontrak, pelaksanaan, pemeriksaan hasil, serah terima, pembayaran dan dokumentasi."
+            },
+            {
+              "heading": "Peran serta kontrol",
+              "body": "PPK memiliki peran pengelolaan komitmen/kontrak sesuai kewenangan; penyedia melaksanakan kontrak. Verifikasi spesifikasi, volume, waktu, harga, bukti hasil dan syarat pembayaran. Perubahan kontrak harus sesuai ketentuan."
+            },
+            {
+              "heading": "Prinsip",
+              "body": "Efisien, efektif, transparan, terbuka, bersaing, adil dan akuntabel. Gunakan Perpres 16/2018 beserta perubahan dan aturan pelaksana yang berlaku; jangan menghafal batas nominal dari sumber usang."
+            }
+          ],
+          "keyPoints": [
+            "BAST membuktikan serah terima, bukan menggantikan seluruh bukti tagihan.",
+            "Perubahan kontrak perlu dasar sah dan dokumentasi.",
+            "Hindari konflik kepentingan dalam pengadaan."
+          ],
+          "checklist": [
+            {
+              "id": "skb-apbn-09-c01",
+              "text": "Menjelaskan alur kontrak hingga pembayaran"
+            },
+            {
+              "id": "skb-apbn-09-c02",
+              "text": "Memahami fungsi BAST dan verifikasi prestasi"
+            },
+            {
+              "id": "skb-apbn-09-c03",
+              "text": "Menerapkan prinsip pengadaan dan kontrol"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Penyedia menagih 100% pekerjaan, tetapi hasil yang terverifikasi baru sebagian; kontrak mensyaratkan pembayaran setelah selesai. Tindakan tepat?",
+              "options": [
+                "Menyetujui karena pagu tersedia",
+                "Menghapus catatan keterlambatan",
+                "Membayar dua kali",
+                "Membuat BAST fiktif",
+                "Menunda pembayaran penuh dan memverifikasi pemenuhan syarat kontrak"
+              ],
+              "correctIndex": 4,
+              "explanation": "Pembayaran harus sesuai prestasi dan persyaratan kontrak; ketersediaan pagu tidak menghapus syarat tersebut.",
+              "origin": "original_practice",
+              "id": "skb-apbn-09-q01"
+            },
+            {
+              "question": "Dokumen yang lazim menunjukkan bahwa hasil pengadaan telah diserahterimakan adalah...",
+              "options": [
+                "RKA-K/L",
+                "BAST",
+                "Sertifikat login",
+                "Peta jaringan",
+                "Daftar riwayat hidup"
+              ],
+              "correctIndex": 1,
+              "explanation": "Berita Acara Serah Terima mendokumentasikan serah terima sesuai kondisi yang diperiksa.",
+              "origin": "original_practice",
+              "id": "skb-apbn-09-q02"
+            }
+          ],
+          "sourceIds": [
+            "kisi_2024",
+            "apk",
+            "pmk",
+            "pbj"
+          ],
+          "syllabusBasis": "2024_official_historical",
+          "contentType": "editorial_study_material"
+        }
+      ],
+      "counts": {
+        "modules": 9,
+        "checklist": 27,
+        "questions": 18
+      }
+    }
+  ]
+}

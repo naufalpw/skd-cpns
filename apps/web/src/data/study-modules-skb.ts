@@ -1,23 +1,39 @@
-export interface SkbQuizQuestion {
+import {
+  adaptSkb2026Dataset,
+  CANONICAL_LABELS,
+  getExpandedSkbQuestionsForPosition,
+  type CanonicalLabel,
+  type SkbAgencyId,
+  type SkbModule,
+  type SkbPositionTrack,
+  type SkbQuizQuestion,
+  type SkbResolvedSource,
+  type SkbSourceVerificationMeta,
+  type SkbSupportingMaterial,
+  type SkbTrackSupplementaryMeta,
+} from '@skd/shared';
+import rawSkb2026Dataset from './materi_skb_cpns_2026.json';
+
+export type {
+  SkbAgencyId,
+  SkbModule,
+  SkbPositionTrack,
+  SkbQuizQuestion,
+  SkbResolvedSource,
+  SkbSupportingMaterial,
+};
+
+interface LegacySkbQuizQuestionRaw {
   id: string;
   topicTitle: string;
   stem: string;
-  options: Array<{ label: 'A' | 'B' | 'C' | 'D' | 'E'; text: string }>;
-  correctLabel: 'A' | 'B' | 'C' | 'D' | 'E';
+  options: Array<{ label: CanonicalLabel; text: string }>;
+  correctLabel: CanonicalLabel;
   explanation: string;
 }
 
-export interface SkbModule {
-  id: string;
-  title: string;
-  regulationRef: string;
-  summarySections: Array<{ heading: string; body: string }>;
-  keyTakeaways: string[];
-  checklist: Array<{ key: string; label: string }>;
-}
-
-export interface SkbAgencyTrack {
-  id: 'kemenkum' | 'koperasi';
+interface LegacySkbAgencyRaw {
+  id: SkbAgencyId;
   shortName: string;
   fullName: string;
   subtitle: string;
@@ -25,10 +41,40 @@ export interface SkbAgencyTrack {
   commonRoles: string[];
   nonCatNote: string;
   modules: SkbModule[];
-  miniQuiz: SkbQuizQuestion[];
+  miniQuiz: LegacySkbQuizQuestionRaw[];
 }
 
-export const SKB_AGENCIES: SkbAgencyTrack[] = [
+export interface SkbAgencyGroup {
+  id: SkbAgencyId;
+  shortName: string;
+  fullName: string;
+  subtitle: string;
+  /** Extensible list of target positions under this agency (when >1, UI renders position selector automatically). */
+  positions: SkbPositionTrack[];
+  /** Optional legacy institutional knowledge kept intact with separate progress & optional quiz. */
+  supportingMaterial: SkbSupportingMaterial;
+}
+
+const LEGACY_QUESTION_MODULE_MAP: Record<string, string> = {
+  'kemenkum-q1': 'kemenkum-ketatanegaraan-aupb',
+  'kemenkum-q2': 'kemenkum-perundang-undangan',
+  'kemenkum-q3': 'kemenkum-perundang-undangan',
+  'kemenkum-q4': 'kemenkum-ahu-ki-bphn',
+  'kemenkum-q5': 'kemenkum-ahu-ki-bphn',
+  'kemenkum-q6': 'kemenkum-ahu-ki-bphn',
+  'kemenkum-q7': 'kemenkum-hukum-dasar-noncat',
+  'kemenkum-q8': 'kemenkum-hukum-dasar-noncat',
+  'koperasi-q1': 'koperasi-regulasi-kelembagaan',
+  'koperasi-q2': 'koperasi-regulasi-kelembagaan',
+  'koperasi-q3': 'koperasi-open-close-loop',
+  'koperasi-q4': 'koperasi-regulasi-kelembagaan',
+  'koperasi-q5': 'koperasi-rbs-kesehatan',
+  'koperasi-q6': 'koperasi-rbs-kesehatan',
+  'koperasi-q7': 'koperasi-akuntansi-shu-jf',
+  'koperasi-q8': 'koperasi-akuntansi-shu-jf',
+};
+
+const LEGACY_SKB_AGENCIES: LegacySkbAgencyRaw[] = [
   // =========================================================================
   // TRACK 1: KEMENTERIAN HUKUM (EKS-KEMENKUMHAM)
   // =========================================================================
@@ -840,3 +886,185 @@ Koperasi Sejahtera mencatat total SHU sebesar **Rp80.000.000** dengan alokasi AD
     ],
   },
 ];
+
+// =========================================================================
+// VERIFIED SOURCE METADATA & TA 2026 POSITION TRACKS ADAPTER
+// =========================================================================
+
+const SKB_2026_SOURCE_VERIFICATION: Record<string, SkbSourceVerificationMeta> = {
+  kisi_2024: {
+    verificationStatus: 'historical',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Dokumen PDF resmi BKN dapat diakses (HTTP 200 per 30 Des 2026). Merupakan rujukan historis SKB CAT TA 2024 (No. 404 Pranata Komputer, No. 25 APK APBN) — belum dikonfirmasi sebagai kisi-kisi 2026.',
+  },
+  kemenkum_2026: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Portal resmi CASN Kemenkum aktif (HTTP 200 per 30 Des 2026). Selalu periksa PDF pengumuman TA 2026 terbaru di portal ini untuk ketentuan SKB CAT maupun tes tambahan.',
+  },
+  kemenkop_2026: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'PDF Pengumuman Seleksi CPNS Kemenkop TA 2026 (No. 12/Pum/SM.KOP/2026) dapat diakses (HTTP 200 per 30 Des 2026). Menyebut SKB dengan CAT BKN dan formasi APK APBN Ahli Pertama di Biro Umum dan Keuangan.',
+  },
+  pranata: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Naskah PDF PermenPANRB 32/2020 di JDIH PANRB dapat diakses (HTTP 200 per 30 Des 2026). Periksa pembaruan ketentuan jabatan fungsional terbaru sebelum ujian.',
+  },
+  apk: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Halaman JDIH PANRB KepmenPANRB SKJ.18/2023 dapat diakses (HTTP 200 per 30 Des 2026) sebagai acuan standar kompetensi jabatan APK APBN.',
+  },
+  uu: {
+    verificationStatus: 'needs_verification',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Portal induk JDIH Kemenkeu aktif (HTTP 200 per 30 Des 2026). Status mutakhir masing-masing peraturan (UU 17/2003, UU 1/2004, UU 15/2004, PP 71/2010) perlu diperiksa secara terpisah.',
+  },
+  pmk: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Halaman JDIH Kemenkeu PMK 41/2026 (perubahan kedua atas PMK 62/2023 setelah PMK 107/2024) dapat diakses (HTTP 200 per 30 Des 2026). Gunakan versi konsolidasi terbaru.',
+  },
+  pbj: {
+    verificationStatus: 'verified',
+    verifiedAt: '2026-12-30',
+    verificationNote:
+      'Halaman JDIH LKPP Perpres 46/2025 (perubahan kedua Perpres 16/2018) dapat diakses (HTTP 200 per 30 Des 2026). Cek aturan pelaksana terbaru untuk batas nilai/nominal.',
+  },
+};
+
+const SKB_2026_TRACK_SUPPLEMENTARY: Record<string, SkbTrackSupplementaryMeta> = {
+  'kemenkum-pranata-komputer-ahli-pertama': {
+    selectionRulesNote:
+      'Ketentuan Seleksi Kemenkum TA 2026 (terpisah dari materi teknis): Pantau portal resmi casn.kemenkum.go.id untuk kepastian format SKB CAT BKN dan ada/tidaknya SKB tambahan (seperti praktik kerja teknis TI atau wawancara) sesuai pengumuman terbaru. Materi pendukung instansi (hukum umum) bersifat pengayaan opsional dan tidak otomatis masuk ke bank soal teknis jabatan.',
+    technicalRegulationNote:
+      'Seluruh 6 modul merupakan pembagian belajar lintas domain TI dalam satu kompetensi jabatan Pranata Komputer Ahli Pertama (bukan ujian terpisah), merujuk materi pokok SKB CAT 2024 (No. 404) dan PermenPANRB 32/2020 tanpa mengklaim proporsi bobot resmi TA 2026.',
+  },
+  'koperasi-analis-pengelolaan-keuangan-apbn-ahli-pertama': {
+    selectionRulesNote:
+      'Ketentuan Seleksi Kemenkop TA 2026 (terpisah dari materi teknis & berbeda dari Kemenkum): Pengumuman resmi Kemenkop TA 2026 (berkas.kop.go.id) menyebut pelaksanaan SKB menggunakan CAT BKN dengan penempatan APK APBN Ahli Pertama di Biro Umum dan Keuangan. Selalu cek jadwal dan pembaruan terbaru di portal resmi kop.go.id / SSCASN.',
+    technicalRegulationNote:
+      'Kelompok Kemampuan Umum (3 modul) dan Kemampuan Khusus (6 modul) merupakan satu kompetensi jabatan Analis Pengelolaan Keuangan APBN Ahli Pertama — bukan dua ujian SKB terpisah. Rujukan regulasi memakai kerangka terbaru: PMK 62/2023 jo. PMK 107/2024 jo. PMK 41/2026, Perpres 16/2018 jo. Perpres 46/2025, PP 71/2010 (SAP), UU 17/2003, UU 1/2004, UU 15/2004, serta KepmenPANRB SKJ.18/2023. Materi pendukung perkoperasian bersifat pengayaan instansi opsional.',
+  },
+};
+
+const adapted2026 = adaptSkb2026Dataset(rawSkb2026Dataset, {
+  sourceVerification: SKB_2026_SOURCE_VERIFICATION,
+  trackSupplementary: SKB_2026_TRACK_SUPPLEMENTARY,
+});
+
+export const SKB_2026_DATASET = adapted2026.dataset;
+export const SKB_2026_SOURCES_BY_ID: Record<string, SkbResolvedSource> = adapted2026.sourcesById;
+
+function buildSupportingMaterial(raw: LegacySkbAgencyRaw): SkbSupportingMaterial {
+  const moduleTitleById = new Map(raw.modules.map((m) => [m.id, m.title]));
+  const fallbackModuleId = raw.modules[0]?.id ?? `${raw.id}-legacy`;
+
+  const optionalQuiz: SkbQuizQuestion[] = raw.miniQuiz.map((q) => {
+    const moduleId = LEGACY_QUESTION_MODULE_MAP[q.id] ?? fallbackModuleId;
+    const correctOriginalIndex = Math.max(0, CANONICAL_LABELS.indexOf(q.correctLabel));
+    return {
+      id: q.id,
+      moduleId,
+      moduleTitle: moduleTitleById.get(moduleId) ?? q.topicTitle,
+      topicTitle: q.topicTitle,
+      stem: q.stem,
+      options: q.options.map((opt, idx) => ({
+        originalIndex: idx,
+        label: opt.label,
+        text: opt.text,
+      })),
+      correctOriginalIndex,
+      correctLabel: q.correctLabel,
+      explanation: q.explanation,
+      origin: 'legacy_curated',
+    };
+  });
+
+  const isKemenkum = raw.id === 'kemenkum';
+
+  return {
+    id: `${raw.id}-rumpun-umum`,
+    agencyId: raw.id,
+    title: isKemenkum
+      ? 'Materi Pendukung Instansi — Pengetahuan Hukum & Kemenkum (Opsional)'
+      : 'Materi Pendukung Instansi — Perkoperasian & Kemenkop (Opsional)',
+    subtitle: isKemenkum
+      ? 'Wawasan umum ketatanegaraan, perundang-undangan, AHU, KI, dan BPHN sebagai konteks instansi. Bersifat opsional dan tidak otomatis masuk ke latihan soal teknis Pranata Komputer.'
+      : 'Wawasan umum regulasi perkoperasian, KSP/USP (UU P2SK), pengawasan koperasi, dan akuntansi SHU sebagai konteks instansi. Bersifat opsional dan tidak otomatis masuk ke latihan soal teknis APK APBN.',
+    disclaimer: raw.disclaimer,
+    nonCatNote: raw.nonCatNote,
+    commonRoles: raw.commonRoles,
+    modules: raw.modules.map((m) => ({
+      ...m,
+      syllabusGroup: m.syllabusGroup ?? m.regulationRef,
+    })),
+    optionalQuiz,
+  };
+}
+
+export const SKB_AGENCIES: SkbAgencyGroup[] = LEGACY_SKB_AGENCIES.map((legacyAgency) => {
+  const supportingMaterial = buildSupportingMaterial(legacyAgency);
+  const positions = adapted2026.tracks
+    .filter((t) => t.agencyId === legacyAgency.id)
+    .map((t, idx) => {
+      const moduleLookup = new Map(
+        t.modules.map((m) => [m.id, { title: m.title, syllabusGroup: m.syllabusGroup ?? m.title }]),
+      );
+      const expanded = getExpandedSkbQuestionsForPosition(t.id, moduleLookup);
+      const combinedQuiz = [...t.miniQuiz, ...expanded];
+      return {
+        ...t,
+        miniQuiz: combinedQuiz,
+        isDefaultForAgency: idx === 0,
+      };
+    });
+
+  const primaryPosition = positions[0];
+
+  return {
+    id: legacyAgency.id,
+    shortName: legacyAgency.shortName,
+    fullName: legacyAgency.fullName,
+    subtitle: primaryPosition
+      ? `Formasi target: ${primaryPosition.positionLabel}`
+      : legacyAgency.subtitle,
+    positions,
+    supportingMaterial,
+  };
+});
+
+export const SKB_VALID_POSITION_IDS_BY_AGENCY: Record<SkbAgencyId, string[]> = {
+  kemenkum: SKB_AGENCIES.find((a) => a.id === 'kemenkum')?.positions.map((p) => p.id) ?? [],
+  koperasi: SKB_AGENCIES.find((a) => a.id === 'koperasi')?.positions.map((p) => p.id) ?? [],
+};
+
+export const SKB_LEGACY_SUPPORTING_IDS_BY_AGENCY: Record<SkbAgencyId, string[]> = {
+  kemenkum: ['kemenkum-rumpun-umum'],
+  koperasi: ['koperasi-rumpun-umum'],
+};
+
+export function getSkbAgencyById(agencyId: SkbAgencyId): SkbAgencyGroup {
+  return SKB_AGENCIES.find((a) => a.id === agencyId) ?? SKB_AGENCIES[0]!;
+}
+
+export function getSkbPositionForAgency(
+  agencyId: SkbAgencyId,
+  positionId: string | null,
+): SkbPositionTrack {
+  const agency = getSkbAgencyById(agencyId);
+  if (positionId) {
+    const matched = agency.positions.find((p) => p.id === positionId);
+    if (matched) return matched;
+  }
+  return agency.positions.find((p) => p.isDefaultForAgency) ?? agency.positions[0]!;
+}

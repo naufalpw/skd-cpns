@@ -162,7 +162,7 @@ export function DrillSetupPage() {
               to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
-              Mini-Tryout
+              Simulasi Singkat
             </Link>
           </div>
         </div>
@@ -188,9 +188,9 @@ export function DrillSetupPage() {
             <BookOpenCheck className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Latihan Soal</h1>
+            <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Latihan Soal SKD</h1>
             <p className="mt-0.5 text-xs text-slate-600 sm:mt-1 sm:text-sm">
-              Pilih edisi, kategori, materi, dan jumlah soal.
+              Pilih edisi, kategori, materi, dan jumlah soal. Pembahasan terbuka setelah sesi dikumpulkan.
             </p>
           </div>
         </div>
@@ -199,17 +199,13 @@ export function DrillSetupPage() {
         <div className="mt-4 flex flex-col items-start justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-3.5 py-3 text-xs sm:mt-5 sm:flex-row sm:items-center sm:gap-3 sm:px-4">
           <div className="flex items-start gap-2 text-indigo-950 sm:items-center">
             <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-700 sm:mt-0" />
-            <span>Ingin ujian lengkap standar BKN (110 soal, 100 menit, batas lulus)?</span>
+            <span>Ingin mengerjakan paket tryout penuh 110 soal (100 menit + batas lulus)?</span>
           </div>
           <Link
-            to={
-              selectedEdition !== 'ALL'
-                ? `/briefing/full_cat?edition=${encodeURIComponent(selectedEdition)}`
-                : '/briefing/full_cat'
-            }
+            to="/simulasi"
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-indigo-700 hover:underline"
           >
-            Buka Simulasi Penuh <ArrowRight className="h-3.5 w-3.5" />
+            Lihat Paket Tryout <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 

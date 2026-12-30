@@ -13,10 +13,14 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { lazyWithRetry, routeImporters } from './utils/lazyWithRetry';
 
 // Lazy-loaded route chunks (keeps initial LandingPage bundle small & fast)
-const StudyHubPage = lazyWithRetry(routeImporters.studyHub);
+const LearningPage = lazyWithRetry(routeImporters.learning);
+const SimulationPage = lazyWithRetry(routeImporters.simulation);
+const SkbExamPage = lazyWithRetry(routeImporters.skbExam);
+const SkbResultPage = lazyWithRetry(routeImporters.skbResult);
+const SkbReviewPage = lazyWithRetry(routeImporters.skbReview);
+const PracticePage = lazyWithRetry(routeImporters.practice);
 const AuthPage = lazyWithRetry(routeImporters.auth);
 const BriefingPage = lazyWithRetry(routeImporters.briefing);
-const DrillSetupPage = lazyWithRetry(routeImporters.drill);
 const CatExamPage = lazyWithRetry(routeImporters.catExam);
 const ResultPage = lazyWithRetry(routeImporters.result);
 const ReviewPage = lazyWithRetry(routeImporters.review);
@@ -74,10 +78,14 @@ function AnimatedRoutes() {
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes location={location}>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/materi" element={<StudyHubPage />} />
+            <Route path="/materi" element={<LearningPage />} />
+            <Route path="/simulasi" element={<SimulationPage />} />
+            <Route path="/simulasi/skb/:sessionId" element={<SkbExamPage />} />
+            <Route path="/simulasi/skb/:sessionId/result" element={<SkbResultPage />} />
+            <Route path="/simulasi/skb/:sessionId/review" element={<SkbReviewPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/briefing/:mode" element={<BriefingPage />} />
-            <Route path="/drill" element={<DrillSetupPage />} />
+            <Route path="/drill" element={<PracticePage />} />
             <Route path="/exam/:sessionId" element={<CatExamPage />} />
             <Route path="/exam/:sessionId/result" element={<ResultPage />} />
             <Route path="/exam/:sessionId/review" element={<ReviewPage />} />

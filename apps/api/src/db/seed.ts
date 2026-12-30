@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { and, count, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { env } from '../config/env';
 import { hashPassword } from '../utils/crypto';
 import { createDbConnection, type AppDatabase } from './index';
@@ -10,6 +10,8 @@ import {
   questionOptions,
   questions,
   subTopics,
+  tryoutPackageQuestions,
+  tryoutPackages,
   users,
 } from './schema';
 import { SEED_EXAM_RULES, SEED_QUESTIONS, SEED_SUB_TOPICS, type SeedQuestion } from './seed-data';
@@ -20,6 +22,7 @@ export interface SeedSummary {
   questionsInserted: number;
   questionsUpdatedEditions: number;
   rationalesBackfilled: number;
+  tryoutPackagesSeeded: number;
   adminEmail: string;
   userEmail: string;
 }
@@ -454,15 +457,204 @@ export async function runSeed(db: AppDatabase): Promise<SeedSummary> {
     questionsInserted += createdRows.length;
   }
 
+  const tryoutPackagesSeeded = await seedTryoutPackages(db);
+
   return {
     subTopicsCount: allSubTopics.length,
     rulesUpserted,
     questionsInserted,
     questionsUpdatedEditions,
     rationalesBackfilled,
+    tryoutPackagesSeeded,
     adminEmail: env.SEED_ADMIN_EMAIL,
     userEmail: env.SEED_USER_EMAIL,
   };
+}
+
+const SKD_2026_TRYOUT_PACKAGE_COUNT = 10;
+const SKD_2026_PACKAGE_QUOTAS: ReadonlyArray<{ subTopicCode: string; count: number }> = [
+  // Block 1: TWK (1..30)
+  { subTopicCode: 'TWK_NASIONALISME', count: 6 },
+  { subTopicCode: 'TWK_INTEGRITAS', count: 6 },
+  { subTopicCode: 'TWK_BELA_NEGARA', count: 6 },
+  { subTopicCode: 'TWK_PILAR_NEGARA', count: 6 },
+  { subTopicCode: 'TWK_BAHASA_INDONESIA', count: 6 },
+  // Block 2: TIU (31..65) — 13 Verbal + 17 Numerik + 5 Figural (balanced across 10 non-overlapping packages)
+  { subTopicCode: 'TIU_VERBAL', count: 13 },
+  { subTopicCode: 'TIU_NUMERIK', count: 17 },
+  { subTopicCode: 'TIU_FIGURAL', count: 5 },
+  // Block 3: TKP (66..110)
+  { subTopicCode: 'TKP_PELAYANAN_PUBLIK', count: 8 },
+  { subTopicCode: 'TKP_JEJARING_KERJA', count: 7 },
+  { subTopicCode: 'TKP_SOSIAL_BUDAYA', count: 7 },
+  { subTopicCode: 'TKP_TIK', count: 8 },
+  { subTopicCode: 'TKP_PROFESIONALISME', count: 8 },
+  { subTopicCode: 'TKP_ANTI_RADIKALISME', count: 7 },
+];
+
+const SKD_TRYOUT_THEMES: ReadonlyArray<string> = [
+  'Paket standar CPNS 2026 dengan komposisi lengkap TWK, TIU, dan TKP.',
+  'Latihan fokus ketepatan membaca soal HOTS dan konsistensi tempo pengerjaan.',
+  'Paket lanjutan dengan variasi studi kasus wawasan kebangsaan, numerik, dan TKP.',
+  'Uji ketahanan konsentrasi 100 menit dengan sebaran soal seimbang lintas submateri.',
+  'Simulasi menengah untuk mengukur stabilitas skor di atas nilai ambang batas.',
+  'Paket variasi kasus pelayanan publik, penalaran analitis, dan pilar negara.',
+  'Simulasi penguatan akurasi hitung cepat, logika verbal, dan integritas ASN.',
+  'Paket pemantapan menghadapi pola soal analitis dan skenario kerja terbaru.',
+  'Gladi bersih tahap akhir untuk menguji strategi pembagian waktu tiap sesi.',
+  'Paket final CPNS 2026 dengan 110 soal unik tanpa pengulangan dari paket sebelumnya.',
+];
+
+/**
+ * Deterministically partitions published CPNS 2026 SKD questions into 10 non-overlapping
+ * 110-question Tryout packages (Tryout SKD 1 .. Tryout SKD 10).
+ * Idempotent: existing populated packages are preserved intact.
+ */
+export async function seedTryoutPackages(db: AppDatabase): Promise<number> {
+  const [rule2026] = await db
+    .select()
+    .from(examRules)
+    .where(and(eq(examRules.mode, 'full_cat'), eq(examRules.editionCode, '2026'), eq(examRules.isActive, true)))
+    .limit(1);
+
+  if (!rule2026) {
+    return 0;
+  }
+
+  const allSubTopics = await db.select().from(subTopics).where(eq(subTopics.isActive, true));
+  const subTopicCodeById = new Map(allSubTopics.map((s) => [s.id, s.code]));
+
+  const publishedRows = await db
+    .select({
+      id: questions.id,
+      subTopicId: questions.subTopicId,
+      createdAt: questions.createdAt,
+    })
+    .from(questions)
+    .where(
+      and(
+        eq(questions.status, 'published'),
+        isNull(questions.deletedAt),
+        sql`${questions.applicableEditions} @> ARRAY['2026']::text[]`,
+      ),
+    )
+    .orderBy(asc(questions.createdAt), asc(questions.id));
+
+  const poolByCode = new Map<string, string[]>();
+  for (const row of publishedRows) {
+    const code = subTopicCodeById.get(row.subTopicId);
+    if (!code) continue;
+    const list = poolByCode.get(code) ?? [];
+    list.push(row.id);
+    poolByCode.set(code, list);
+  }
+
+  // Determine how many complete 110-question packages can be formed without overlap
+  const maxFullPackages = Math.min(
+    SKD_2026_TRYOUT_PACKAGE_COUNT,
+    ...SKD_2026_PACKAGE_QUOTAS.map(({ subTopicCode, count: needed }) =>
+      Math.floor((poolByCode.get(subTopicCode)?.length ?? 0) / needed),
+    ),
+  );
+
+  if (maxFullPackages <= 0) {
+    return 0;
+  }
+
+  const existingPkgs = await db
+    .select()
+    .from(tryoutPackages)
+    .where(eq(tryoutPackages.editionCode, '2026'));
+  const existingByCode = new Map(existingPkgs.map((p) => [p.code, p]));
+
+  let seededCount = 0;
+
+  for (let pkgIdx = 0; pkgIdx < maxFullPackages; pkgIdx++) {
+    const pkgNumber = pkgIdx + 1;
+    const code = `skd-2026-to-${String(pkgNumber).padStart(2, '0')}`;
+    const title = `Tryout SKD ${pkgNumber}`;
+    const description = SKD_TRYOUT_THEMES[pkgIdx] ?? SKD_TRYOUT_THEMES[0]!;
+
+    const existingPkg = existingByCode.get(code);
+    if (existingPkg) {
+      const [existingCountRow] = await db
+        .select({ value: count() })
+        .from(tryoutPackageQuestions)
+        .where(eq(tryoutPackageQuestions.packageId, existingPkg.id));
+      if ((existingCountRow?.value ?? 0) === 110) {
+        continue;
+      }
+      // Incomplete package row: rebuild its question mapping cleanly
+      await db
+        .delete(tryoutPackageQuestions)
+        .where(eq(tryoutPackageQuestions.packageId, existingPkg.id));
+    }
+
+    // Round-robin stride across packages distributes difficulty & HOTS evenly with 0 overlap
+    const pickedQuestionIds: string[] = [];
+    for (const { subTopicCode, count: needed } of SKD_2026_PACKAGE_QUOTAS) {
+      const pool = poolByCode.get(subTopicCode) ?? [];
+      for (let slot = 0; slot < needed; slot++) {
+        const idx = pkgIdx + slot * maxFullPackages;
+        const qId = pool[idx];
+        if (qId) {
+          pickedQuestionIds.push(qId);
+        }
+      }
+    }
+
+    if (pickedQuestionIds.length !== 110) {
+      continue;
+    }
+
+    await db.transaction(async (tx) => {
+      let packageId = existingPkg?.id;
+      if (!packageId) {
+        const [inserted] = await tx
+          .insert(tryoutPackages)
+          .values({
+            code,
+            packageNumber: pkgNumber,
+            title,
+            description,
+            editionCode: '2026',
+            examRuleId: rule2026.id,
+            totalQuestions: 110,
+            durationMinutes: rule2026.durationMinutes,
+            isActive: true,
+          })
+          .returning({ id: tryoutPackages.id });
+        packageId = inserted?.id;
+      } else {
+        await tx
+          .update(tryoutPackages)
+          .set({
+            title,
+            description,
+            examRuleId: rule2026.id,
+            totalQuestions: 110,
+            durationMinutes: rule2026.durationMinutes,
+            isActive: true,
+            updatedAt: new Date(),
+          })
+          .where(eq(tryoutPackages.id, packageId));
+      }
+
+      if (!packageId) return;
+
+      await tx.insert(tryoutPackageQuestions).values(
+        pickedQuestionIds.map((questionId, orderIdx) => ({
+          packageId: packageId!,
+          questionId,
+          questionOrder: orderIdx + 1,
+        })),
+      );
+    });
+
+    seededCount++;
+  }
+
+  return seededCount;
 }
 
 const isDirectRun =

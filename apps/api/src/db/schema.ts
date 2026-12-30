@@ -17,8 +17,10 @@ import {
 import { sql } from 'drizzle-orm';
 import type {
   BlueprintConfig,
+  PracticeAnswerValue,
   RuleSnapshot,
   SessionMetricsSnapshot,
+  SkbSnapshotQuestion,
 } from '@skd/shared';
 
 // --- Enums ---
@@ -194,6 +196,48 @@ export const examRules = pgTable(
   ],
 );
 
+// --- Structured Tryout Packages (Deterministic SKD Full Packages TO 1..N) ---
+export const tryoutPackages = pgTable(
+  'tryout_packages',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    code: varchar('code', { length: 64 }).notNull(),
+    packageNumber: integer('package_number').notNull(),
+    title: varchar('title', { length: 120 }).notNull(),
+    description: text('description'),
+    editionCode: varchar('edition_code', { length: 32 }).notNull().default('2026'),
+    examRuleId: uuid('exam_rule_id').references(() => examRules.id, { onDelete: 'set null' }),
+    totalQuestions: integer('total_questions').notNull().default(110),
+    durationMinutes: integer('duration_minutes').notNull().default(100),
+    isActive: boolean('is_active').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('uq_tryout_packages_code').on(table.code),
+    uniqueIndex('uq_tryout_packages_edition_number').on(table.editionCode, table.packageNumber),
+    index('idx_tryout_packages_active').on(table.isActive, table.packageNumber),
+  ],
+);
+
+export const tryoutPackageQuestions = pgTable(
+  'tryout_package_questions',
+  {
+    packageId: uuid('package_id')
+      .notNull()
+      .references(() => tryoutPackages.id, { onDelete: 'cascade' }),
+    questionId: uuid('question_id')
+      .notNull()
+      .references(() => questions.id, { onDelete: 'restrict' }),
+    questionOrder: integer('question_order').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.packageId, table.questionOrder] }),
+    uniqueIndex('uq_tryout_package_questions_question').on(table.packageId, table.questionId),
+    index('idx_tryout_package_questions_pkg').on(table.packageId),
+  ],
+);
+
 // --- Exam Sessions & Immutable Snapshots ---
 export const examSessions = pgTable(
   'exam_sessions',
@@ -202,6 +246,9 @@ export const examSessions = pgTable(
     userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
     guestTokenHash: varchar('guest_token_hash', { length: 128 }),
     examRuleId: uuid('exam_rule_id').references(() => examRules.id, { onDelete: 'set null' }),
+    tryoutPackageId: uuid('tryout_package_id').references(() => tryoutPackages.id, {
+      onDelete: 'set null',
+    }),
     mode: sessionModeEnum('mode').notNull(),
     instantFeedback: boolean('instant_feedback').notNull().default(false),
     status: sessionStatusEnum('status').notNull().default('in_progress'),
@@ -225,6 +272,11 @@ export const examSessions = pgTable(
   },
   (table) => [
     index('idx_exam_sessions_user_created').on(table.userId, table.createdAt),
+    index('idx_exam_sessions_user_package').on(
+      table.userId,
+      table.tryoutPackageId,
+      table.createdAt,
+    ),
     index('idx_exam_sessions_guest_hash').on(table.guestTokenHash),
     index('idx_exam_sessions_status_expires').on(table.status, table.expiresAt),
   ],
@@ -334,5 +386,87 @@ export const userStudyProgress = pgTable(
   (table) => [
     primaryKey({ columns: [table.userId, table.itemKey] }),
     index('idx_user_study_progress_user').on(table.userId),
+  ],
+);
+
+// --- Server-Authoritative SKB Simulation Sessions & Normalized Answers ---
+export const skbExamSessions = pgTable(
+  'skb_exam_sessions',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    agencyId: varchar('agency_id', { length: 40 }).notNull(),
+    agencyName: varchar('agency_name', { length: 160 }).notNull(),
+    positionId: varchar('position_id', { length: 100 }).notNull(),
+    positionLabel: varchar('position_label', { length: 160 }).notNull(),
+    packageCode: varchar('package_code', { length: 80 }).notNull(),
+    packageNumber: integer('package_number').notNull().default(1),
+    packageTitle: varchar('package_title', { length: 120 }).notNull(),
+    status: sessionStatusEnum('status').notNull().default('in_progress'),
+    totalQuestions: integer('total_questions').notNull(),
+    durationSeconds: integer('duration_seconds').notNull(),
+    durationNote: text('duration_note').notNull(),
+    sourceBanner: text('source_banner').notNull(),
+    catalogVersion: varchar('catalog_version', { length: 40 }).notNull(),
+    currentIndex: integer('current_index').notNull().default(0),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    submittedAt: timestamp('submitted_at', { withTimezone: true }),
+    correctCount: integer('correct_count'),
+    wrongCount: integer('wrong_count'),
+    emptyCount: integer('empty_count'),
+    scorePercent: integer('score_percent'),
+    questionsSnapshot: jsonb('questions_snapshot').$type<SkbSnapshotQuestion[]>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index('idx_skb_exam_sessions_user_created').on(table.userId, table.createdAt),
+    index('idx_skb_exam_sessions_user_pkg').on(table.userId, table.packageCode, table.createdAt),
+    index('idx_skb_exam_sessions_status_expires').on(table.status, table.expiresAt),
+  ],
+);
+
+export const skbExamSessionAnswers = pgTable(
+  'skb_exam_session_answers',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => skbExamSessions.id, { onDelete: 'cascade' }),
+    questionId: varchar('question_id', { length: 80 }).notNull(),
+    questionOrder: integer('question_order').notNull(),
+    selectedOriginalIndex: smallint('selected_original_index'),
+    isDoubtful: boolean('is_doubtful').notNull().default(false),
+    clientSeq: bigint('client_seq', { mode: 'number' }).notNull().default(0),
+    answeredAt: timestamp('answered_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('uq_skb_session_answers_question').on(table.sessionId, table.questionId),
+    uniqueIndex('uq_skb_session_answers_order').on(table.sessionId, table.questionOrder),
+    index('idx_skb_session_answers_session').on(table.sessionId),
+  ],
+);
+
+// --- Practice & Submaterial Quiz Account Sync ---
+export const userPracticeProgress = pgTable(
+  'user_practice_progress',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    scopeKey: varchar('scope_key', { length: 120 }).notNull(),
+    answersJson: jsonb('answers_json')
+      .$type<Record<string, PracticeAnswerValue>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.scopeKey] }),
+    index('idx_user_practice_progress_user').on(table.userId),
   ],
 );

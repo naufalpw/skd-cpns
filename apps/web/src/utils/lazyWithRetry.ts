@@ -52,8 +52,20 @@ export function lazyWithRetry<T extends ComponentType<unknown>>(
 
 // Route chunk importers shared between React.lazy and hover/focus preloading
 export const routeImporters = {
+  learning: () =>
+    import('../pages/LearningPage').then((m) => ({ default: m.LearningPage })),
   studyHub: () =>
     import('../pages/StudyHubPage').then((m) => ({ default: m.StudyHubPage })),
+  simulation: () =>
+    import('../pages/SimulationPage').then((m) => ({ default: m.SimulationPage })),
+  skbExam: () =>
+    import('../pages/SkbExamPage').then((m) => ({ default: m.SkbExamPage })),
+  skbResult: () =>
+    import('../pages/SkbResultPage').then((m) => ({ default: m.SkbResultPage })),
+  skbReview: () =>
+    import('../pages/SkbReviewPage').then((m) => ({ default: m.SkbReviewPage })),
+  practice: () =>
+    import('../pages/PracticePage').then((m) => ({ default: m.PracticePage })),
   auth: () => import('../pages/AuthPage').then((m) => ({ default: m.AuthPage })),
   briefing: () =>
     import('../pages/BriefingPage').then((m) => ({ default: m.BriefingPage })),
@@ -90,9 +102,10 @@ export function prefetchRoute(path: string): void {
   if (prefetchedPaths.has(base)) return;
 
   let loader: (() => Promise<unknown>) | null = null;
-  if (base.startsWith('/materi')) loader = routeImporters.studyHub;
+  if (base.startsWith('/materi')) loader = routeImporters.learning;
+  else if (base.startsWith('/simulasi')) loader = routeImporters.simulation;
   else if (base.startsWith('/briefing')) loader = routeImporters.briefing;
-  else if (base.startsWith('/drill')) loader = routeImporters.drill;
+  else if (base.startsWith('/drill')) loader = routeImporters.practice;
   else if (base.startsWith('/history')) loader = routeImporters.history;
   else if (base.startsWith('/auth')) loader = routeImporters.auth;
   else if (base.startsWith('/admin')) {

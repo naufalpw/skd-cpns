@@ -1,9 +1,10 @@
 import { useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, RefreshCw, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Flame, RefreshCw, XCircle } from 'lucide-react';
 import { DUR_FAST, EASE_OUT, SlidingPill } from '../ui/MotionPrimitives';
 import { prefetchRoute } from '../../utils/lazyWithRetry';
+import type { MascotMood } from './BrandMascot';
 
 type SampleTab = 'TWK' | 'TIU' | 'TKP' | 'SKB';
 type OptionLabel = 'A' | 'B' | 'C' | 'D' | 'E';
@@ -228,7 +229,21 @@ const SAMPLES_BY_TAB: Record<SampleTab, SampleQuestion[]> = {
   ],
 };
 
-export function InteractiveSampleCard() {
+export interface SampleReactionPayload {
+  mood: MascotMood;
+  message: string;
+  streak: number;
+}
+
+interface InteractiveSampleCardProps {
+  onReaction?: (payload: SampleReactionPayload) => void;
+  onHoverOption?: (hovering: boolean) => void;
+}
+
+export function InteractiveSampleCard({
+  onReaction,
+  onHoverOption,
+}: InteractiveSampleCardProps) {
   const [activeTab, setActiveTab] = useState<SampleTab>('TWK');
   const [sampleIndexByTab, setSampleIndexByTab] = useState<Record<SampleTab, number>>({
     TWK: 0,
@@ -237,6 +252,7 @@ export function InteractiveSampleCard() {
     SKB: 0,
   });
   const [selectedByQuestion, setSelectedByQuestion] = useState<Record<string, OptionLabel>>({});
+  const [streak, setStreak] = useState(0);
 
   const tabSamples = SAMPLES_BY_TAB[activeTab];
   const currentIdx = sampleIndexByTab[activeTab] % tabSamples.length;
@@ -247,7 +263,60 @@ export function InteractiveSampleCard() {
   const isCorrect = picked === sample.correctLabel;
 
   const handleSelect = (label: OptionLabel) => {
+    const alreadyAnswered = Boolean(selectedByQuestion[sample.id]);
     setSelectedByQuestion((prev) => ({ ...prev, [sample.id]: label }));
+    onHoverOption?.(false);
+
+    const opt = sample.options.find((o) => o.label === label);
+    const best = label === sample.correctLabel;
+    const nextStreak = alreadyAnswered ? streak : best ? streak + 1 : 0;
+    if (!alreadyAnswered) {
+      setStreak(nextStreak);
+    }
+
+    if (sample.tab === 'TKP') {
+      const weight = opt?.weight ?? 0;
+      if (weight === 5) {
+        onReaction?.({
+          mood: 'celebrate',
+          message:
+            nextStreak >= 2
+              ? `Keren! ${nextStreak} jawaban terbaik beruntun — insting BerAKHLAK-mu tajam!`
+              : 'Tepat sasaran! Pilihanmu meraih skor penuh +5 di TKP.',
+          streak: nextStreak,
+        });
+      } else if (weight >= 3) {
+        onReaction?.({
+          mood: 'encourage',
+          message: `Skor +${weight} cukup baik! Cek opsi ${sample.correctLabel} untuk melihat alasan nilai +5.`,
+          streak: nextStreak,
+        });
+      } else {
+        onReaction?.({
+          mood: 'oops',
+          message: `Baru +${weight} poin. Yuk baca pembahasan singkatnya lalu coba soal lain!`,
+          streak: nextStreak,
+        });
+      }
+      return;
+    }
+
+    if (best) {
+      onReaction?.({
+        mood: 'celebrate',
+        message:
+          nextStreak >= 2
+            ? `Luar biasa! ${nextStreak} benar beruntun (+5 poin). Siap coba simulasi 15 soal?`
+            : `Mantap! Jawaban ${label} benar (+5 poin). Coba tab lain atau soal berikutnya!`,
+        streak: nextStreak,
+      });
+    } else {
+      onReaction?.({
+        mood: 'oops',
+        message: `Belum tepat — jawaban benar ${sample.correctLabel}. Baca pembahasannya, lalu coba soal lain yuk!`,
+        streak: nextStreak,
+      });
+    }
   };
 
   const handleNextSample = () => {
@@ -258,6 +327,11 @@ export function InteractiveSampleCard() {
       const next = { ...prev };
       delete next[nextQ.id];
       return next;
+    });
+    onReaction?.({
+      mood: 'idle',
+      message: `Soal baru siap! Coba pilih jawaban untuk ${nextQ.topic}.`,
+      streak,
     });
   };
 
@@ -292,7 +366,19 @@ export function InteractiveSampleCard() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  onReaction?.({
+                    mood: 'idle',
+                    message:
+                      tab.id === 'TKP'
+                        ? 'Di TKP semua opsi bernilai 1–5. Coba temukan opsi +5!'
+                        : tab.id === 'SKB'
+                          ? 'Ini contoh soal SKB jabatan Kemenkum & Kemenkop. Yuk coba!'
+                          : `Siap menguji soal ${tab.id}? Pilih A–E untuk cek langsung!`,
+                    streak,
+                  });
+                }}
                 className={`skd-tap relative isolate rounded-md px-3 py-1.5 text-xs font-bold transition ${
                   active ? 'text-[#0F172A]' : 'text-slate-500 hover:text-slate-800'
                 }`}
@@ -309,9 +395,23 @@ export function InteractiveSampleCard() {
           })}
         </div>
 
-        <span className="font-mono-timer text-[11px] font-semibold text-slate-500">
-          Contoh {currentIdx + 1}/{tabSamples.length}
-        </span>
+        <div className="flex items-center gap-2">
+          {streak >= 2 && (
+            <motion.span
+              key={streak}
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+              className="inline-flex items-center gap-1 rounded-full bg-[#FF4A4A]/10 px-2 py-0.5 font-mono-timer text-[11px] font-extrabold text-[#E11D48]"
+            >
+              <Flame className="h-3 w-3 text-[#FF4A4A]" />
+              {streak}
+            </motion.span>
+          )}
+          <span className="font-mono-timer text-[11px] font-semibold text-slate-500">
+            Contoh {currentIdx + 1}/{tabSamples.length}
+          </span>
+        </div>
       </div>
 
       {/* Question Body */}
@@ -368,6 +468,12 @@ export function InteractiveSampleCard() {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => handleSelect(opt.label)}
+                    onMouseEnter={() => {
+                      if (!picked) onHoverOption?.(true);
+                    }}
+                    onMouseLeave={() => {
+                      if (!picked) onHoverOption?.(false);
+                    }}
                     className={`skd-tap flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs leading-snug transition sm:text-[13px] ${rowClass}`}
                   >
                     <span

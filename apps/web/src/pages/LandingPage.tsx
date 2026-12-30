@@ -1,44 +1,103 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState, type PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion, useMotionValue } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Check, Clock } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
-import { InteractiveSampleCard } from '../components/landing/InteractiveSampleCard';
+import {
+  BrandMascot,
+  type MascotReactionState,
+} from '../components/landing/BrandMascot';
+import { DynamicHeroBackdrop } from '../components/landing/DynamicHeroBackdrop';
+import {
+  InteractiveSampleCard,
+  type SampleReactionPayload,
+} from '../components/landing/InteractiveSampleCard';
 import { EASE_OUT, SkeletonBlock } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
 
-const LEARNING_TRACKS = [
-  {
-    index: '01',
-    title: 'Simulasi Tryout',
-    desc: '10 paket SKD penuh (110 soal, 100 menit) dan 6 paket SKB bertimer server.',
-    action: 'Buka Simulasi',
-    to: '/simulasi',
-  },
-  {
-    index: '02',
-    title: 'Latihan per Topik',
-    desc: 'Fokus pada submateri tertentu atau latih 198 soal SKB dengan pembahasan langsung.',
-    action: 'Buka Latihan',
-    to: '/drill',
-  },
-  {
-    index: '03',
-    title: 'Materi & Kuis',
-    desc: 'Ringkasan bertahap TWK, TIU, TKP, dan SKB disertai kuis submateri tersinkron.',
-    action: 'Buka Materi',
-    to: '/materi',
-  },
-] as const;
+const MASCOT_TIPS: ReadonlyArray<string> = [
+  'Tip CAT: tekan tombol A–E di keyboard untuk menjawab jauh lebih cepat!',
+  'Tip TKP: semua opsi bernilai 1–5, jadi jangan pernah mengosongkan soal TKP.',
+  'Tip Waktu: mentok 60 detik di satu soal? Tandai Ragu (R) lalu lanjut dulu.',
+  'Target 2026: TWK min. 65, TIU min. 80, TKP min. 166 dalam 100 menit.',
+  'Tersedia 10 paket Tryout SKD & 6 paket Tryout SKB dengan timer server!',
+];
 
 export function LandingPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
+  const [hoveredTrack, setHoveredTrack] = useState<'01' | '02' | '03' | null>(null);
+
+  // Shared 60fps pointer MotionValues (0 React re-renders per mouse pixel)
+  const heroRef = useRef<HTMLElement | null>(null);
+  const mouseX = useMotionValue(320);
+  const mouseY = useMotionValue(220);
+  const normX = useMotionValue(0);
+  const normY = useMotionValue(0);
+
+  // Mascot live state synced with InteractiveSampleCard & direct clicks
+  const [streak, setStreak] = useState(0);
+  const tipIndexRef = useRef(0);
+  const [reaction, setReaction] = useState<MascotReactionState>({
+    mood: 'idle',
+    message: 'Coba pilih jawaban di kartu soal — aku temani cek hasilnya!',
+    nonce: 0,
+  });
+
+  const handleHeroPointerMove = useCallback(
+    (e: PointerEvent<HTMLElement>) => {
+      const rect = heroRef.current?.getBoundingClientRect();
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      mouseX.set(x);
+      mouseY.set(y);
+      normX.set(Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1)));
+      normY.set(Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1)));
+    },
+    [mouseX, mouseY, normX, normY],
+  );
+
+  const handleHeroPointerLeave = useCallback(() => {
+    normX.set(0);
+    normY.set(0);
+  }, [normX, normY]);
+
+  const handleSampleReaction = useCallback((payload: SampleReactionPayload) => {
+    setStreak(payload.streak);
+    setReaction((prev) => ({
+      mood: payload.mood,
+      message: payload.message,
+      nonce: prev.nonce + 1,
+    }));
+  }, []);
+
+  const handleOptionHover = useCallback((hovering: boolean) => {
+    setReaction((prev) => {
+      if (hovering && prev.mood === 'idle') {
+        return { ...prev, mood: 'curious', message: 'Hmm... kira-kira opsi mana yang paling tepat?' };
+      }
+      if (!hovering && prev.mood === 'curious') {
+        return { ...prev, mood: 'idle', message: 'Coba pilih jawaban di kartu soal — aku temani cek hasilnya!' };
+      }
+      return prev;
+    });
+  }, []);
+
+  const handlePokeMascot = useCallback(() => {
+    const tip = MASCOT_TIPS[tipIndexRef.current % MASCOT_TIPS.length]!;
+    tipIndexRef.current += 1;
+    setReaction((prev) => ({
+      mood: 'poked',
+      message: tip,
+      nonce: prev.nonce + 1,
+    }));
+  }, []);
 
   const {
     data: activeRules,
@@ -69,161 +128,341 @@ export function LandingPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC] text-[#0F172A]">
-      {/* Section 1: Clean Editorial Split Hero + Live 1-Question Interactive Preview */}
-      <section className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left: Clear Message + 2 Adaptive CTAs + Factual Strip */}
-          <motion.div
-            initial={{ opacity: 0.2, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: EASE_OUT }}
-            className="min-w-0 lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
-              <span className="h-2 w-2 rounded-full bg-[#FF4A4A]" aria-hidden="true" />
-              <span>SKD &amp; SKB CPNS 2026</span>
-            </div>
+      {/* Section 1: Pointer-Reactive Dynamic Hero + Mascot + Live 1-Question Preview */}
+      <section
+        ref={heroRef}
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="relative overflow-hidden bg-[#F8FAFC]"
+      >
+        <DynamicHeroBackdrop
+          mouseX={mouseX}
+          mouseY={mouseY}
+          normX={normX}
+          normY={normY}
+        />
 
-            <h1 className="mt-3.5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl">
-              Latihan CAT CPNS yang langsung terasa nyata.
-            </h1>
-
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#475569] sm:text-base">
-              Kerjakan 10 paket Tryout SKD, 6 paket Tryout SKB (Kemenkum &amp; Kemenkop), latihan
-              topik, dan materi dengan timer server serta pembahasan runtut.
-            </p>
-
-            {/* Exactly 2 Clean Adaptive CTAs */}
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-              {user ? (
-                <>
-                  <button
-                    type="button"
-                    onMouseEnter={() => prefetchRoute('/simulasi')}
-                    onFocus={() => prefetchRoute('/simulasi')}
-                    onClick={() => navigate('/simulasi')}
-                    className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#1D4ED8] sm:w-auto"
-                  >
-                    <span>Pilih Paket Tryout</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </button>
-                  <Link
-                    to="/history"
-                    onMouseEnter={() => prefetchRoute('/history')}
-                    onFocus={() => prefetchRoute('/history')}
-                    className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-slate-50 sm:w-auto"
-                  >
-                    Buka Riwayat
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onMouseEnter={() => prefetchRoute('/briefing/mini_tryout')}
-                    onFocus={() => prefetchRoute('/briefing/mini_tryout')}
-                    onClick={() => navigate(`/briefing/mini_tryout${editionQuery}`)}
-                    className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#1D4ED8] sm:w-auto"
-                  >
-                    <span>Coba {miniRule?.totalQuestions ?? 15} Soal Gratis</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </button>
-                  <Link
-                    to="/simulasi"
-                    onMouseEnter={() => prefetchRoute('/simulasi')}
-                    onFocus={() => prefetchRoute('/simulasi')}
-                    className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-slate-50 sm:w-auto"
-                  >
-                    Lihat Paket Tryout
-                  </Link>
-                </>
-              )}
-            </div>
-
-            <p className="mt-3 text-xs text-[#64748B]">
-              {user
-                ? `Masuk sebagai ${user.name} · progres latihan dan timer simulasi tersimpan di akun.`
-                : 'Mulai 15 soal singkat & baca materi tanpa akun. Masuk hanya untuk Tryout penuh dan Riwayat.'}
-            </p>
-
-            {/* Compact 3-Metric Factual Hairline Strip */}
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-5">
-              <div>
-                <dt className="text-[11px] font-medium text-[#64748B]">Tryout SKD</dt>
-                <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
-                  10 <span className="font-sans text-xs font-medium text-[#64748B]">paket</span>
-                </dd>
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
+          <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left Column: Sharp Copy + 2 Adaptive CTAs + Interactive Mascot + Metrics */}
+            <motion.div
+              initial={{ opacity: 0.2, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: EASE_OUT }}
+              className="min-w-0 lg:col-span-6"
+            >
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4A4A] opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4A4A]" />
+                </span>
+                <span>SKD &amp; SKB CPNS 2026</span>
               </div>
-              <div>
-                <dt className="text-[11px] font-medium text-[#64748B]">Tryout SKB</dt>
-                <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
-                  6 <span className="font-sans text-xs font-medium text-[#64748B]">paket</span>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-medium text-[#64748B]">Bank Soal SKD</dt>
-                <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
-                  {availableQuestionsCount.toLocaleString('id-ID')}
-                </dd>
-              </div>
-            </dl>
-          </motion.div>
 
-          {/* Right: Live 1-Question Interactive Preview */}
-          <motion.div
-            initial={{ opacity: 0.25, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, delay: 0.04, ease: EASE_OUT }}
-            className="min-w-0 lg:col-span-6"
-          >
-            <InteractiveSampleCard />
-          </motion.div>
+              <h1 className="mt-3.5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl">
+                Latihan CAT CPNS yang langsung terasa nyata.
+              </h1>
+
+              <p className="mt-3.5 max-w-lg text-sm leading-relaxed text-[#475569] sm:text-base">
+                Kerjakan 10 paket Tryout SKD, 6 paket Tryout SKB (Kemenkum &amp; Kemenkop), latihan
+                topik, dan materi dengan timer server serta pembahasan runtut.
+              </p>
+
+              {/* 2 Clean Adaptive CTAs */}
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+                {user ? (
+                  <>
+                    <button
+                      type="button"
+                      onMouseEnter={() => prefetchRoute('/simulasi')}
+                      onFocus={() => prefetchRoute('/simulasi')}
+                      onClick={() => navigate('/simulasi')}
+                      className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-[#2563EB]/25 hover:bg-[#1D4ED8] sm:w-auto"
+                    >
+                      <span>Pilih Paket Tryout</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </button>
+                    <Link
+                      to="/history"
+                      onMouseEnter={() => prefetchRoute('/history')}
+                      onFocus={() => prefetchRoute('/history')}
+                      className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-white sm:w-auto"
+                    >
+                      Buka Riwayat
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onMouseEnter={() => prefetchRoute('/briefing/mini_tryout')}
+                      onFocus={() => prefetchRoute('/briefing/mini_tryout')}
+                      onClick={() => navigate(`/briefing/mini_tryout${editionQuery}`)}
+                      className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-[#2563EB]/25 hover:bg-[#1D4ED8] sm:w-auto"
+                    >
+                      <span>Coba {miniRule?.totalQuestions ?? 15} Soal Gratis</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </button>
+                    <Link
+                      to="/simulasi"
+                      onMouseEnter={() => prefetchRoute('/simulasi')}
+                      onFocus={() => prefetchRoute('/simulasi')}
+                      className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-white sm:w-auto"
+                    >
+                      Lihat Paket Tryout
+                    </Link>
+                  </>
+                )}
+              </div>
+
+              <p className="mt-2.5 text-xs text-[#64748B]">
+                {user
+                  ? `Masuk sebagai ${user.name} · progres latihan dan timer simulasi tersimpan di akun.`
+                  : 'Mulai 15 soal singkat & baca materi tanpa akun. Masuk hanya untuk Tryout penuh dan Riwayat.'}
+              </p>
+
+              {/* Interactive Brand Mascot Companion */}
+              <div className="mt-6">
+                <BrandMascot
+                  reaction={reaction}
+                  normX={normX}
+                  normY={normY}
+                  streak={streak}
+                  onPoke={handlePokeMascot}
+                />
+              </div>
+
+              {/* Compact 3-Metric Factual Hairline Strip */}
+              <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-slate-200/90 pt-5">
+                <div>
+                  <dt className="text-[11px] font-medium text-[#64748B]">Tryout SKD</dt>
+                  <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
+                    10 <span className="font-sans text-xs font-medium text-[#64748B]">paket</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium text-[#64748B]">Tryout SKB</dt>
+                  <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
+                    6 <span className="font-sans text-xs font-medium text-[#64748B]">paket</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] font-medium text-[#64748B]">Bank Soal SKD</dt>
+                  <dd className="mt-1 font-mono-timer text-lg font-extrabold text-[#0F172A] sm:text-xl">
+                    {availableQuestionsCount.toLocaleString('id-ID')}
+                  </dd>
+                </div>
+              </dl>
+            </motion.div>
+
+            {/* Right Column: Live 1-Question Interactive Preview synced with Mascot */}
+            <motion.div
+              initial={{ opacity: 0.25, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, delay: 0.04, ease: EASE_OUT }}
+              className="min-w-0 lg:col-span-6"
+            >
+              <div className="rounded-2xl shadow-lg shadow-slate-900/[0.04]">
+                <InteractiveSampleCard
+                  onReaction={handleSampleReaction}
+                  onHoverOption={handleOptionHover}
+                />
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Section 2: 3 Editorial Tracks + Compact Passing Grade Strip */}
+      {/* Section 2: 3 Interactive Editorial Track Cards + Compact Passing Grade Strip */}
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          {/* 3-Column Editorial Navigation Strip (01, 02, 03) */}
-          <div className="grid divide-y divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {LEARNING_TRACKS.map((track, idx) => (
-              <Link
-                key={track.index}
-                to={track.to}
-                onMouseEnter={() => prefetchRoute(track.to)}
-                onFocus={() => prefetchRoute(track.to)}
-                className={`group flex flex-col justify-between py-5 transition md:py-2 ${
-                  idx === 0
-                    ? 'md:pr-7'
-                    : idx === 1
-                      ? 'md:px-7'
-                      : 'md:pl-7'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-timer text-xs font-bold text-[#64748B]">
-                      {track.index}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
-                  </div>
-                  <h2 className="mt-2 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
-                    {track.title}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#64748B] sm:text-[13px]">
-                    {track.desc}
-                  </p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {/* 01 Simulasi Tryout — Interactive mini timer + progress bar preview */}
+            <Link
+              to="/simulasi"
+              onMouseEnter={() => {
+                setHoveredTrack('01');
+                prefetchRoute('/simulasi');
+              }}
+              onMouseLeave={() => setHoveredTrack(null)}
+              onFocus={() => {
+                setHoveredTrack('01');
+                prefetchRoute('/simulasi');
+              }}
+              onBlur={() => setHoveredTrack(null)}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/60 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:bg-white hover:shadow-md hover:shadow-slate-900/[0.04]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-timer text-xs font-bold text-[#64748B]">01</span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
-                  {track.action}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            ))}
+
+                {/* Micro-animated preview: CAT timer + fill bar */}
+                <div
+                  aria-hidden="true"
+                  className="mt-3 rounded-xl border border-slate-200/80 bg-white p-2.5"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-semibold">
+                    <span className="inline-flex items-center gap-1 font-mono-timer text-[#0F172A]">
+                      <Clock className="h-3 w-3 text-[#2563EB]" />
+                      {hoveredTrack === '01' ? '99:48' : '100:00'}
+                    </span>
+                    <span className="font-mono-timer text-[#64748B]">
+                      {hoveredTrack === '01' ? '82/110' : '45/110'}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                    <motion.div
+                      animate={{ width: hoveredTrack === '01' ? '76%' : '42%' }}
+                      transition={{ duration: 0.35, ease: EASE_OUT }}
+                      className="h-full rounded-full bg-[#2563EB]"
+                    />
+                  </div>
+                </div>
+
+                <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                  Simulasi Tryout
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+                  10 paket SKD penuh (110 soal, 100 menit) dan 6 paket SKB bertimer server.
+                </p>
+              </div>
+              <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                Buka Simulasi
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+
+            {/* 02 Latihan per Topik — Interactive staggered category chips */}
+            <Link
+              to="/drill"
+              onMouseEnter={() => {
+                setHoveredTrack('02');
+                prefetchRoute('/drill');
+              }}
+              onMouseLeave={() => setHoveredTrack(null)}
+              onFocus={() => {
+                setHoveredTrack('02');
+                prefetchRoute('/drill');
+              }}
+              onBlur={() => setHoveredTrack(null)}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/60 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:bg-white hover:shadow-md hover:shadow-slate-900/[0.04]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-timer text-xs font-bold text-[#64748B]">02</span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
+                </div>
+
+                {/* Micro-animated preview: topic chips lighting up */}
+                <div
+                  aria-hidden="true"
+                  className="mt-3 flex flex-wrap gap-1.5 rounded-xl border border-slate-200/80 bg-white p-2.5"
+                >
+                  {(['TWK', 'TIU', 'TKP', 'SKB'] as const).map((chip, idx) => (
+                    <motion.span
+                      key={chip}
+                      animate={{
+                        y: hoveredTrack === '02' ? -2 : 0,
+                        backgroundColor:
+                          hoveredTrack === '02' && idx % 2 === 0
+                            ? '#2563EB'
+                            : hoveredTrack === '02' && idx === 3
+                              ? '#FF4A4A'
+                              : '#F1F5F9',
+                        color:
+                          hoveredTrack === '02' && (idx % 2 === 0 || idx === 3)
+                            ? '#FFFFFF'
+                            : '#334155',
+                      }}
+                      transition={{ duration: 0.22, delay: hoveredTrack === '02' ? idx * 0.04 : 0 }}
+                      className="rounded-md px-2 py-0.5 font-mono-timer text-[10px] font-bold"
+                    >
+                      {chip}
+                    </motion.span>
+                  ))}
+                </div>
+
+                <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                  Latihan per Topik
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+                  Fokus pada submateri tertentu atau latih 198 soal SKB dengan pembahasan langsung.
+                </p>
+              </div>
+              <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                Buka Latihan
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+
+            {/* 03 Materi & Kuis — Interactive sequential mini checklist */}
+            <Link
+              to="/materi"
+              onMouseEnter={() => {
+                setHoveredTrack('03');
+                prefetchRoute('/materi');
+              }}
+              onMouseLeave={() => setHoveredTrack(null)}
+              onFocus={() => {
+                setHoveredTrack('03');
+                prefetchRoute('/materi');
+              }}
+              onBlur={() => setHoveredTrack(null)}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#F8FAFC]/60 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:bg-white hover:shadow-md hover:shadow-slate-900/[0.04]"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-timer text-xs font-bold text-[#64748B]">03</span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563EB]" />
+                </div>
+
+                {/* Micro-animated preview: sequential checklist ticks */}
+                <div
+                  aria-hidden="true"
+                  className="mt-3 flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white p-2.5"
+                >
+                  {['Ringkasan', 'Checklist', 'Kuis'].map((stepLabel, idx) => {
+                    const active = idx === 0 || hoveredTrack === '03';
+                    return (
+                      <motion.span
+                        key={stepLabel}
+                        animate={{
+                          scale: hoveredTrack === '03' ? [1, 1.05, 1] : 1,
+                        }}
+                        transition={{ duration: 0.25, delay: idx * 0.06 }}
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600"
+                      >
+                        <span
+                          className={`flex h-4 w-4 items-center justify-center rounded-full transition-colors duration-200 ${
+                            active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-400'
+                          }`}
+                        >
+                          <Check className="h-2.5 w-2.5 stroke-[3]" />
+                        </span>
+                        <span>{stepLabel}</span>
+                      </motion.span>
+                    );
+                  })}
+                </div>
+
+                <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                  Materi &amp; Kuis
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
+                  Ringkasan bertahap TWK, TIU, TKP, dan SKB disertai kuis submateri tersinkron.
+                </p>
+              </div>
+              <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                Buka Materi
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           </div>
 
           {/* Compact Single-Row Passing Grade Strip */}
-          <div className="mt-8 border-t border-slate-200 pt-6">
+          <div className="mt-7 border-t border-slate-200 pt-5">
             {loadingRules && !activeRules ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <SkeletonBlock className="h-5 w-40" />
@@ -241,7 +480,7 @@ export function LandingPage() {
                 retrying={fetchingRules}
               />
             ) : (
-              <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+              <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-[#0F172A]">
                     Ambang Batas SKD ({activeEditionLabel})

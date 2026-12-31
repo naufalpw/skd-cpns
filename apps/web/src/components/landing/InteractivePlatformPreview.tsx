@@ -300,7 +300,7 @@ export function InteractivePlatformPreview({
           id="penilaian"
           role="tablist"
           aria-label="Pilih pratinjau fitur aplikasi"
-          className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:grid-cols-4 lg:w-auto"
+          className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center"
         >
           {PREVIEW_TABS.map((tab) => {
             const Icon = tab.icon;

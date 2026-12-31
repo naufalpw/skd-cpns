@@ -1,8 +1,8 @@
-import { useCallback, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { motion, useMotionValue } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, Clock } from 'lucide-react';
+import { MotionConfig, motion, useMotionValue } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Check, Clock, Pause, Play } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import {
@@ -19,6 +19,8 @@ import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
 
+const LANDING_MOTION_STORAGE_KEY = 'skd_landing_motion_paused';
+
 const MASCOT_TIPS: ReadonlyArray<string> = [
   'Tip CAT: tekan tombol A–E di keyboard untuk menjawab jauh lebih cepat!',
   'Tip TKP: semua opsi bernilai 1–5, jadi jangan pernah mengosongkan soal TKP.',
@@ -32,6 +34,25 @@ export function LandingPage() {
   const { user } = useAuth();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
   const [hoveredTrack, setHoveredTrack] = useState<'01' | '02' | '03' | null>(null);
+  const [motionPaused, setMotionPaused] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(LANDING_MOTION_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleMotionPaused = useCallback(() => {
+    setMotionPaused((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(LANDING_MOTION_STORAGE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+  }, []);
 
   // Shared 60fps pointer MotionValues (0 React re-renders per mouse pixel)
   const heroRef = useRef<HTMLElement | null>(null);
@@ -39,6 +60,7 @@ export function LandingPage() {
   const mouseY = useMotionValue(220);
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
+  const pointerActive = useMotionValue(0);
 
   // Mascot live state synced with InteractiveSampleCard & direct clicks
   const [streak, setStreak] = useState(0);
@@ -49,24 +71,51 @@ export function LandingPage() {
     nonce: 0,
   });
 
-  const handleHeroPointerMove = useCallback(
-    (e: PointerEvent<HTMLElement>) => {
+  useEffect(() => {
+    if (motionPaused) {
+      normX.set(0);
+      normY.set(0);
+      pointerActive.set(0);
+      return;
+    }
+
+    const handleWindowPointerMove = (e: globalThis.PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = heroRef.current?.getBoundingClientRect();
       if (!rect || rect.width === 0 || rect.height === 0) return;
+
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      mouseX.set(x);
-      mouseY.set(y);
+      const inside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+
       normX.set(Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1)));
       normY.set(Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1)));
-    },
-    [mouseX, mouseY, normX, normY],
-  );
 
-  const handleHeroPointerLeave = useCallback(() => {
-    normX.set(0);
-    normY.set(0);
-  }, [normX, normY]);
+      if (inside) {
+        mouseX.set(x);
+        mouseY.set(y);
+        pointerActive.set(1);
+      } else {
+        pointerActive.set(0);
+      }
+    };
+
+    const handlePointerExit = () => {
+      normX.set(0);
+      normY.set(0);
+      pointerActive.set(0);
+    };
+
+    window.addEventListener('pointermove', handleWindowPointerMove, { passive: true });
+    document.addEventListener('mouseleave', handlePointerExit);
+    window.addEventListener('blur', handlePointerExit);
+
+    return () => {
+      window.removeEventListener('pointermove', handleWindowPointerMove);
+      document.removeEventListener('mouseleave', handlePointerExit);
+      window.removeEventListener('blur', handlePointerExit);
+    };
+  }, [motionPaused, mouseX, mouseY, normX, normY, pointerActive]);
 
   const handleSampleReaction = useCallback((payload: SampleReactionPayload) => {
     setStreak(payload.streak);
@@ -127,37 +176,66 @@ export function LandingPage() {
   const tkpCfg = fullRule?.blueprintConfig.categories.TKP;
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC] text-[#0F172A]">
-      {/* Section 1: Pointer-Reactive Dynamic Hero + Mascot + Live 1-Question Preview */}
-      <section
-        ref={heroRef}
-        onPointerMove={handleHeroPointerMove}
-        onPointerLeave={handleHeroPointerLeave}
-        className="relative overflow-hidden bg-[#F8FAFC]"
-      >
-        <DynamicHeroBackdrop
-          mouseX={mouseX}
-          mouseY={mouseY}
-          normX={normX}
-          normY={normY}
-        />
+    <MotionConfig reducedMotion="never">
+      <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC] text-[#0F172A]">
+        {/* Section 1: Pointer-Reactive Dynamic Hero + Mascot + Live 1-Question Preview */}
+        <section
+          ref={heroRef}
+          className="relative overflow-hidden bg-[#F8FAFC]"
+        >
+          <DynamicHeroBackdrop
+            mouseX={mouseX}
+            mouseY={mouseY}
+            normX={normX}
+            normY={normY}
+            pointerActive={pointerActive}
+            motionPaused={motionPaused}
+          />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* Left Column: Sharp Copy + 2 Adaptive CTAs + Interactive Mascot + Metrics */}
-            <motion.div
-              initial={{ opacity: 0.2, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, ease: EASE_OUT }}
-              className="min-w-0 lg:col-span-6"
-            >
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4A4A] opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4A4A]" />
-                </span>
-                <span>SKD &amp; SKB CPNS 2026</span>
-              </div>
+          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
+            <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+              {/* Left Column: Sharp Copy + 2 Adaptive CTAs + Interactive Mascot + Metrics */}
+              <motion.div
+                initial={{ opacity: 0.2, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: EASE_OUT }}
+                className="min-w-0 lg:col-span-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      {!motionPaused && (
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4A4A] opacity-60" />
+                      )}
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4A4A]" />
+                    </span>
+                    <span>SKD &amp; SKB CPNS 2026</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={toggleMotionPaused}
+                    aria-pressed={motionPaused}
+                    title={
+                      motionPaused
+                        ? 'Aktifkan efek animasi dan kursor di halaman ini'
+                        : 'Jeda efek animasi dan kursor di halaman ini'
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-[#64748B] shadow-2xs transition hover:border-slate-300 hover:bg-white hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
+                  >
+                    {motionPaused ? (
+                      <>
+                        <Play className="h-3 w-3 text-[#2563EB]" />
+                        <span>Aktifkan Efek</span>
+                      </>
+                    ) : (
+                      <>
+                        <Pause className="h-3 w-3 text-slate-400" />
+                        <span>Jeda Efek</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
               <h1 className="mt-3.5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl">
                 Latihan CAT CPNS yang langsung terasa nyata.
@@ -225,9 +303,8 @@ export function LandingPage() {
               <div className="mt-6">
                 <BrandMascot
                   reaction={reaction}
-                  normX={normX}
-                  normY={normY}
                   streak={streak}
+                  motionPaused={motionPaused}
                   onPoke={handlePokeMascot}
                 />
               </div>
@@ -262,12 +339,11 @@ export function LandingPage() {
               transition={{ duration: 0.24, delay: 0.04, ease: EASE_OUT }}
               className="min-w-0 lg:col-span-6"
             >
-              <div className="rounded-2xl shadow-lg shadow-slate-900/[0.04]">
-                <InteractiveSampleCard
-                  onReaction={handleSampleReaction}
-                  onHoverOption={handleOptionHover}
-                />
-              </div>
+              <InteractiveSampleCard
+                onReaction={handleSampleReaction}
+                onHoverOption={handleOptionHover}
+                motionPaused={motionPaused}
+              />
             </motion.div>
           </div>
         </div>
@@ -314,8 +390,8 @@ export function LandingPage() {
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <motion.div
-                      animate={{ width: hoveredTrack === '01' ? '76%' : '42%' }}
-                      transition={{ duration: 0.35, ease: EASE_OUT }}
+                      animate={{ width: !motionPaused && hoveredTrack === '01' ? '76%' : '42%' }}
+                      transition={{ duration: motionPaused ? 0 : 0.35, ease: EASE_OUT }}
                       className="h-full rounded-full bg-[#2563EB]"
                     />
                   </div>
@@ -364,19 +440,22 @@ export function LandingPage() {
                     <motion.span
                       key={chip}
                       animate={{
-                        y: hoveredTrack === '02' ? -2 : 0,
+                        y: !motionPaused && hoveredTrack === '02' ? -2 : 0,
                         backgroundColor:
-                          hoveredTrack === '02' && idx % 2 === 0
+                          !motionPaused && hoveredTrack === '02' && idx % 2 === 0
                             ? '#2563EB'
-                            : hoveredTrack === '02' && idx === 3
+                            : !motionPaused && hoveredTrack === '02' && idx === 3
                               ? '#FF4A4A'
                               : '#F1F5F9',
                         color:
-                          hoveredTrack === '02' && (idx % 2 === 0 || idx === 3)
+                          !motionPaused && hoveredTrack === '02' && (idx % 2 === 0 || idx === 3)
                             ? '#FFFFFF'
                             : '#334155',
                       }}
-                      transition={{ duration: 0.22, delay: hoveredTrack === '02' ? idx * 0.04 : 0 }}
+                      transition={{
+                        duration: motionPaused ? 0 : 0.22,
+                        delay: !motionPaused && hoveredTrack === '02' ? idx * 0.04 : 0,
+                      }}
                       className="rounded-md px-2 py-0.5 font-mono-timer text-[10px] font-bold"
                     >
                       {chip}
@@ -429,9 +508,9 @@ export function LandingPage() {
                       <motion.span
                         key={stepLabel}
                         animate={{
-                          scale: hoveredTrack === '03' ? [1, 1.05, 1] : 1,
+                          scale: !motionPaused && hoveredTrack === '03' ? [1, 1.05, 1] : 1,
                         }}
-                        transition={{ duration: 0.25, delay: idx * 0.06 }}
+                        transition={{ duration: motionPaused ? 0 : 0.25, delay: idx * 0.06 }}
                         className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600"
                       >
                         <span
@@ -550,5 +629,6 @@ export function LandingPage() {
         </div>
       </section>
     </div>
+    </MotionConfig>
   );
 }

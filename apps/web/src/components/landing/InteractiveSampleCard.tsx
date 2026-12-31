@@ -1,6 +1,6 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
 import { ArrowRight, CheckCircle2, Flame, RefreshCw, XCircle } from 'lucide-react';
 import { DUR_FAST, EASE_OUT, SlidingPill } from '../ui/MotionPrimitives';
 import { prefetchRoute } from '../../utils/lazyWithRetry';
@@ -238,12 +238,47 @@ export interface SampleReactionPayload {
 interface InteractiveSampleCardProps {
   onReaction?: (payload: SampleReactionPayload) => void;
   onHoverOption?: (hovering: boolean) => void;
+  motionPaused?: boolean;
 }
 
 export function InteractiveSampleCard({
   onReaction,
   onHoverOption,
+  motionPaused = false,
 }: InteractiveSampleCardProps) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const cardMouseX = useMotionValue(0);
+  const cardMouseY = useMotionValue(0);
+  const cardHoverOpacity = useMotionValue(0);
+
+  const smoothCardX = useSpring(cardMouseX, { stiffness: 300, damping: 30, mass: 0.3 });
+  const smoothCardY = useSpring(cardMouseY, { stiffness: 300, damping: 30, mass: 0.3 });
+  const smoothCardOpacity = useSpring(cardHoverOpacity, { stiffness: 200, damping: 24 });
+
+  const cardBorderGlow = useMotionTemplate`radial-gradient(250px circle at ${smoothCardX}px ${smoothCardY}px, rgba(37, 99, 235, 0.78), rgba(37, 99, 235, 0.16) 55%, transparent 80%)`;
+  const cardSurfaceGlow = useMotionTemplate`radial-gradient(280px circle at ${smoothCardX}px ${smoothCardY}px, rgba(37, 99, 235, 0.055), transparent 72%)`;
+
+  const handleCardPointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (motionPaused || e.pointerType === 'touch') return;
+      const rect = cardRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      cardMouseX.set(e.clientX - rect.left);
+      cardMouseY.set(e.clientY - rect.top);
+      cardHoverOpacity.set(1);
+    },
+    [motionPaused, cardMouseX, cardMouseY, cardHoverOpacity],
+  );
+
+  const handleCardPointerLeave = useCallback(() => {
+    cardHoverOpacity.set(0);
+  }, [cardHoverOpacity]);
+
+  useEffect(() => {
+    if (motionPaused) {
+      cardHoverOpacity.set(0);
+    }
+  }, [motionPaused, cardHoverOpacity]);
   const [activeTab, setActiveTab] = useState<SampleTab>('TWK');
   const [sampleIndexByTab, setSampleIndexByTab] = useState<Record<SampleTab, number>>({
     TWK: 0,
@@ -346,12 +381,42 @@ export function InteractiveSampleCard({
 
   return (
     <div
+      ref={cardRef}
       tabIndex={0}
       onKeyDown={handleCardKeyDown}
+      onPointerMove={handleCardPointerMove}
+      onPointerLeave={handleCardPointerLeave}
       aria-label="Pratinjau coba 1 soal interaktif. Pilih tab kategori lalu tekan A sampai E atau klik opsi jawaban."
-      className="rounded-2xl border border-slate-200 bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
+      className="relative rounded-2xl bg-slate-200 p-[1px] shadow-lg shadow-slate-900/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
     >
-      {/* Top Bar: Category Switcher + Sample Counter */}
+      {/* Pointer-following Electric Blue border highlight */}
+      {!motionPaused && (
+        <motion.div
+          aria-hidden="true"
+          data-card-glow="border"
+          className="pointer-events-none absolute inset-0 rounded-2xl"
+          style={{
+            backgroundImage: cardBorderGlow,
+            opacity: smoothCardOpacity,
+          }}
+        />
+      )}
+
+      <div className="relative overflow-hidden rounded-[15px] bg-white">
+        {!motionPaused && (
+          <motion.div
+            aria-hidden="true"
+            data-card-glow="surface"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              backgroundImage: cardSurfaceGlow,
+              opacity: smoothCardOpacity,
+            }}
+          />
+        )}
+
+        <div className="relative z-10">
+          {/* Top Bar: Category Switcher + Sample Counter */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-3 sm:px-5">
         <div
           role="tablist"
@@ -566,6 +631,8 @@ export function InteractiveSampleCard({
           {sample.ctaLabel}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
+      </div>
+        </div>
       </div>
     </div>
   );

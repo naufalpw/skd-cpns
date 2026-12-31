@@ -72,7 +72,7 @@ export function LandingPage() {
   const tipIndexRef = useRef(0);
   const [reaction, setReaction] = useState<MascotReactionState>({
     mood: 'idle',
-    message: 'Pilih jawaban di samping, yuk!',
+    message: 'Pilih jawaban berikut, yuk!',
     nonce: 0,
   });
 
@@ -130,7 +130,7 @@ export function LandingPage() {
         return { ...prev, mood: 'curious', message: 'Hmm... opsi mana yang paling tepat?' };
       }
       if (!hovering && prev.mood === 'curious') {
-        return { ...prev, mood: 'idle', message: 'Pilih jawaban di samping, yuk!' };
+        return { ...prev, mood: 'idle', message: 'Pilih jawaban berikut, yuk!' };
       }
       return prev;
     });

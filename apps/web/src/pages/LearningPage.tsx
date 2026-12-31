@@ -135,12 +135,7 @@ export function LearningPage() {
       {/* Step 0: Choose Track (SKD vs SKB) */}
       {!track && (
         <>
-          <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Materi Belajar</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Pelajari ringkasan bertahap dari materi, submateri, pembahasan, lalu kuis submateri.
-            </p>
-          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Materi Belajar</h1>
           <div className="grid gap-4 sm:grid-cols-2">
             <button type="button" className={cardClass} onClick={() => change({ learn: 'skd' })}>
               <div className="space-y-1">
@@ -149,8 +144,8 @@ export function LearningPage() {
                   SKD
                 </div>
                 <div className="text-base font-extrabold text-slate-900">Materi SKD CPNS</div>
-                <p className="text-xs text-slate-600">
-                  TWK (Wawasan Kebangsaan), TIU (Intelegensia Umum), dan TKP (Karakteristik Pribadi) · 14 submateri + 42 soal kuis.
+                <p className="text-xs text-slate-500">
+                  TWK · TIU · TKP · 14 submateri + 42 soal kuis
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-slate-400" />
@@ -163,8 +158,8 @@ export function LearningPage() {
                   SKB
                 </div>
                 <div className="text-base font-extrabold text-slate-900">Materi SKB CPNS</div>
-                <p className="text-xs text-slate-600">
-                  Kompetensi jabatan Kemenkum (Pranata Komputer) dan Kemenkop (APK APBN) beserta rujukan sumber.
+                <p className="text-xs text-slate-500">
+                  Kemenkum (Pranata Komputer) &amp; Kemenkop (APK APBN)
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 shrink-0 text-slate-400" />
@@ -180,12 +175,7 @@ export function LearningPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Semua Materi
           </button>
-          <div>
-            <h1 className="text-2xl font-extrabold text-slate-900">Pilih Kategori SKD</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              SKD (Seleksi Kompetensi Dasar) terdiri dari tiga kelompok uji utama berikut.
-            </p>
-          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900">Kategori SKD</h1>
           <div className="space-y-3">
             {(
               [
@@ -251,12 +241,7 @@ export function LearningPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Kategori SKD
           </button>
-          <div>
-            <h1 className="text-2xl font-extrabold text-slate-900">Submateri {category}</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Pilih satu submateri untuk membaca pembahasan ringkas dan mengerjakan kuis 3 soal.
-            </p>
-          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900">Submateri {category}</h1>
           <div className="space-y-3">
             {skdModules.map((item, idx) => {
               const done = item.checklist.filter((c) => completedSet.has(c.key)).length;
@@ -396,12 +381,7 @@ export function LearningPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Semua Materi
           </button>
-          <div>
-            <h1 className="text-2xl font-extrabold text-slate-900">Pilih Instansi SKB</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              SKB (Seleksi Kompetensi Bidang) menyesuaikan kompetensi jabatan pada instansi tujuan.
-            </p>
-          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900">Instansi SKB</h1>
           <div className="space-y-3">
             {SKB_AGENCIES.map((item) => (
               <button
@@ -476,51 +456,49 @@ export function LearningPage() {
           <div>
             <div className="text-xs font-bold text-indigo-700">{agency.fullName}</div>
             <h1 className="mt-1 text-2xl font-extrabold text-slate-900">{position.positionLabel}</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Seluruh kelompok submateri berikut adalah bagian dari satu kompetensi jabatan utuh.
-            </p>
           </div>
 
-          {/* Collapsible Source & Historical Status Banner */}
-          <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 text-xs text-amber-950">
-            <div className="flex items-start gap-2">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">{position.mandatoryStatusBanner}</p>
-                <details className="mt-2">
-                  <summary className="cursor-pointer font-bold text-indigo-800 hover:underline">
-                    Lihat sumber & status acuan ({position.sources.length}) · diperiksa {position.asOf}
-                  </summary>
-                  <ul className="mt-2 space-y-1.5 border-t border-amber-200/70 pt-2">
-                    {position.sources.map((src) => (
-                      <li key={src.id} className="flex flex-wrap items-center gap-x-2">
-                        <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-700 ring-1 ring-amber-200">
-                          {src.verificationStatus === 'verified'
-                            ? 'Terverifikasi'
-                            : src.verificationStatus === 'historical'
-                              ? 'Acuan Historis'
-                              : 'Perlu Verifikasi'}
-                        </span>
-                        {isSafeExternalHttpUrl(src.url) ? (
-                          <a
-                            href={src.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-indigo-800 hover:underline"
-                          >
-                            {src.title}
-                            <ExternalLink className="h-3 w-3 shrink-0" />
-                          </a>
-                        ) : (
-                          <span>{src.title}</span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </div>
+          {/* Collapsible Compact Source & Historical Status Banner */}
+          <details className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-3.5 py-2.5 text-xs text-amber-950">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold">
+              <span className="inline-flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
+                <span>Acuan historis 2024 · diperiksa {position.asOf}</span>
+              </span>
+              <span className="shrink-0 font-bold text-indigo-800 hover:underline">
+                Sumber ({position.sources.length})
+              </span>
+            </summary>
+            <div className="mt-2.5 space-y-2 border-t border-amber-200/70 pt-2.5 text-[11px]">
+              <p>{position.mandatoryStatusBanner}</p>
+              <ul className="space-y-1.5">
+                {position.sources.map((src) => (
+                  <li key={src.id} className="flex flex-wrap items-center gap-x-2">
+                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-700 ring-1 ring-amber-200">
+                      {src.verificationStatus === 'verified'
+                        ? 'Terverifikasi'
+                        : src.verificationStatus === 'historical'
+                          ? 'Acuan Historis'
+                          : 'Perlu Verifikasi'}
+                    </span>
+                    {isSafeExternalHttpUrl(src.url) ? (
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-indigo-800 hover:underline"
+                      >
+                        {src.title}
+                        <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    ) : (
+                      <span>{src.title}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </details>
 
           <div className="space-y-3">
             {position.modules.map((item, idx) => {
@@ -550,15 +528,12 @@ export function LearningPage() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs">
-            <span className="text-slate-600">
-              Ingin melihat statistik kesiapan lengkap atau materi pengayaan instansi (opsional)?
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
             <Link
               className="font-bold text-indigo-700 hover:underline"
               to={`/materi?tab=skb&agency=${encodeURIComponent(agency.id)}&position=${encodeURIComponent(position.id)}`}
             >
-              Buka tampilan lengkap & pengayaan →
+              Pengayaan instansi &amp; statistik lengkap →
             </Link>
           </div>
         </>

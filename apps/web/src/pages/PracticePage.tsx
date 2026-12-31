@@ -1,5 +1,5 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { BookOpen, Info, ShieldAlert } from 'lucide-react';
+import { BookOpen, ShieldAlert } from 'lucide-react';
 import { CustomSelect } from '../components/ui/CustomSelect';
 import { SlidingPill } from '../components/ui/MotionPrimitives';
 import { SKB_AGENCIES } from '../data/study-modules-skb';
@@ -84,8 +84,8 @@ export function PracticePage() {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h1 className="text-2xl font-extrabold text-slate-900">Latihan Soal SKB</h1>
-              <p className="mt-1 text-sm text-slate-600">
-                Pilih instansi, formasi, dan topik latihan. Pembahasan langsung muncul setelah Anda memilih jawaban.
+              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                Pembahasan langsung muncul setelah memilih jawaban.
               </p>
             </div>
             <Link
@@ -126,43 +126,37 @@ export function PracticePage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 p-3 text-xs text-amber-950">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              <span>{position.mandatoryStatusBanner}</span>
+            <div className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-xs text-amber-950">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
+              <span>Acuan historis 2024 · soal latihan orisinal.</span>
             </div>
 
             {/* Distinct Competency vs Optional Institutional Enrichment Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  aria-pressed={!supporting}
-                  onClick={() => change({ section: null, module: null })}
-                  className={`skd-tap rounded-xl border px-4 py-2 text-xs font-bold transition ${
-                    !supporting
-                      ? 'border-indigo-700 bg-indigo-700 text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  Kompetensi Jabatan ({position.miniQuiz.length} Soal)
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={supporting}
-                  onClick={() => change({ section: 'pendukung', module: null })}
-                  className={`skd-tap rounded-xl border px-4 py-2 text-xs font-bold transition ${
-                    supporting
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  Pengayaan Instansi — Opsional ({agency.supportingMaterial.optionalQuiz.length} Soal)
-                </button>
-              </div>
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-                <Info className="h-3.5 w-3.5 shrink-0" />
-                Progres jabatan & pengayaan disimpan terpisah.
-              </span>
+            <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+              <button
+                type="button"
+                aria-pressed={!supporting}
+                onClick={() => change({ section: null, module: null })}
+                className={`skd-tap rounded-xl border px-4 py-2 text-xs font-bold transition ${
+                  !supporting
+                    ? 'border-indigo-700 bg-indigo-700 text-white'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                Kompetensi Jabatan ({position.miniQuiz.length})
+              </button>
+              <button
+                type="button"
+                aria-pressed={supporting}
+                onClick={() => change({ section: 'pendukung', module: null })}
+                className={`skd-tap rounded-xl border px-4 py-2 text-xs font-bold transition ${
+                  supporting
+                    ? 'border-slate-900 bg-slate-900 text-white'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                Pengayaan Instansi ({agency.supportingMaterial.optionalQuiz.length})
+              </button>
             </div>
           </section>
 
@@ -172,13 +166,13 @@ export function PracticePage() {
             variant={supporting ? 'supporting' : 'primary'}
             title={
               supporting
-                ? `Latihan Pengayaan Instansi (Opsional) · ${agency.shortName}`
-                : `Latihan Kompetensi Jabatan · ${position.positionLabel}`
+                ? `Pengayaan Instansi · ${agency.shortName}`
+                : position.positionLabel
             }
             subtitle={
               supporting
-                ? 'Soal tambahan konteks kelembagaan (opsional). Terpisah dari nilai kompetensi jabatan.'
-                : 'Soal orisinal berbasis kisi-kisi jabatan. Pilih jawaban untuk melihat pembahasan langsung.'
+                ? 'Materi tambahan konteks kelembagaan (opsional).'
+                : 'Soal orisinal berbasis kisi-kisi jabatan.'
             }
             modules={modules}
             questions={questions}

@@ -482,14 +482,14 @@ export function BrandMascot({
         >
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
-              Cekki · Teman CAT
+              Cekki
             </span>
             {streak >= 2 ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FF4A4A]/10 px-2 py-0.5 font-mono-timer text-[10px] font-extrabold text-[#E11D48]">
                 {streak} benar beruntun
               </span>
             ) : (
-              <span className="text-[10px] font-medium text-slate-400">Ketuk aku untuk tips</span>
+              <span className="text-[10px] font-medium text-slate-400">Ketuk untuk tips</span>
             )}
           </div>
           <AnimatePresence mode="wait">

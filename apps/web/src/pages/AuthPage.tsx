@@ -65,19 +65,17 @@ export function AuthPage() {
         <div className="flex flex-col items-center text-center">
           <BrandLockup layout="stacked" />
           <h1 className="mt-5 text-lg font-extrabold text-slate-900">
-            {tab === 'login' ? 'Masuk ke Akun' : 'Daftar Akun Gratis'}
+            {tab === 'login' ? 'Masuk' : 'Daftar Gratis'}
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            Akses 10 Tryout SKD, 6 Tryout SKB, materi, latihan, dan riwayat skor.
+            Tryout SKD, SKB, materi, dan riwayat.
           </p>
         </div>
 
         {authRequiredNotice && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50/90 px-3.5 py-2.5 text-xs text-blue-900">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
-            <span>
-              Masuk atau daftar akun gratis untuk membuka materi, latihan soal, dan simulasi ujian.
-            </span>
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/90 px-3.5 py-2.5 text-xs text-blue-900">
+            <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
+            <span>Masuk atau daftar untuk membuka halaman ini.</span>
           </div>
         )}
 

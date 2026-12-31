@@ -25,11 +25,11 @@ import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
 
 const MASCOT_TIPS: ReadonlyArray<string> = [
-  'Tip CAT: tekan tombol A–E di keyboard untuk menjawab jauh lebih cepat!',
-  'Tip TKP: semua opsi bernilai 1–5, jadi jangan pernah mengosongkan soal TKP.',
-  'Tip Waktu: mentok 60 detik di satu soal? Tandai Ragu (R) lalu lanjut dulu.',
-  'Target 2026: TWK min. 65, TIU min. 80, TKP min. 166 dalam 100 menit.',
-  'Tersedia 10 paket Tryout SKD & 6 paket Tryout SKB dengan timer server!',
+  'Tekan A–E di keyboard agar jawab lebih cepat.',
+  'Soal TKP bernilai 1–5, jangan dikosongkan.',
+  'Buntu? Tekan R untuk tandai Ragu, lalu lanjut.',
+  'Target 2026: TWK 65 · TIU 80 · TKP 166.',
+  '10 paket SKD & 6 paket SKB siap dicoba.',
 ];
 
 export function LandingPage() {
@@ -72,7 +72,7 @@ export function LandingPage() {
   const tipIndexRef = useRef(0);
   const [reaction, setReaction] = useState<MascotReactionState>({
     mood: 'idle',
-    message: 'Coba pilih jawaban di kartu soal — aku temani cek hasilnya!',
+    message: 'Pilih jawaban di samping, yuk!',
     nonce: 0,
   });
 
@@ -127,10 +127,10 @@ export function LandingPage() {
   const handleOptionHover = useCallback((hovering: boolean) => {
     setReaction((prev) => {
       if (hovering && prev.mood === 'idle') {
-        return { ...prev, mood: 'curious', message: 'Hmm... kira-kira opsi mana yang paling tepat?' };
+        return { ...prev, mood: 'curious', message: 'Hmm... opsi mana yang paling tepat?' };
       }
       if (!hovering && prev.mood === 'curious') {
-        return { ...prev, mood: 'idle', message: 'Coba pilih jawaban di kartu soal — aku temani cek hasilnya!' };
+        return { ...prev, mood: 'idle', message: 'Pilih jawaban di samping, yuk!' };
       }
       return prev;
     });
@@ -213,9 +213,7 @@ export function LandingPage() {
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-blue-950 sm:px-6 lg:px-8">
               <div className="flex items-center gap-2">
                 <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                <span>
-                  Masuk atau daftar akun gratis untuk membuka halaman tersebut — atau coba pratinjau di bawah dulu.
-                </span>
+                <span>Masuk atau daftar untuk membuka halaman tersebut.</span>
               </div>
               <div className="flex items-center gap-2">
                 <Link
@@ -278,9 +276,8 @@ export function LandingPage() {
                 Latihan CAT CPNS yang langsung terasa nyata.
               </h1>
 
-              <p className="mt-3.5 max-w-lg text-sm leading-relaxed text-[#475569] sm:text-base">
-                Kerjakan 10 paket Tryout SKD, 6 paket Tryout SKB (Kemenkum &amp; Kemenkop), latihan
-                topik, dan materi dengan timer server serta pembahasan runtut.
+              <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[#475569] sm:text-base">
+                Simulasi tryout SKD &amp; SKB bertimer server dengan pembahasan.
               </p>
 
               {/* 2 Clean Adaptive CTAs */}
@@ -329,11 +326,11 @@ export function LandingPage() {
                 )}
               </div>
 
-              <p className="mt-2.5 text-xs text-[#64748B]">
-                {user
-                  ? `Masuk sebagai ${user.name} · progres latihan dan timer simulasi tersimpan di akun.`
-                  : 'Daftar akun gratis untuk membuka 10 Tryout SKD, 6 Tryout SKB, materi, dan riwayat skor.'}
-              </p>
+              {user && (
+                <p className="mt-2.5 text-xs text-[#64748B]">
+                  Masuk sebagai {user.name}
+                </p>
+              )}
 
               {/* Interactive Brand Mascot Companion */}
               <div className="mt-6">
@@ -441,8 +438,8 @@ export function LandingPage() {
                 <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
                   Simulasi Tryout
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                  10 paket SKD penuh (110 soal, 100 menit) dan 6 paket SKB bertimer server.
+                <p className="mt-1 text-xs text-[#64748B]">
+                  10 SKD (110 soal) · 6 SKB bertimer server.
                 </p>
               </div>
               <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
@@ -507,8 +504,8 @@ export function LandingPage() {
                 <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
                   Latihan per Topik
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                  Fokus pada submateri tertentu atau latih 198 soal SKB dengan pembahasan langsung.
+                <p className="mt-1 text-xs text-[#64748B]">
+                  Pilih topik SKD atau 198 soal SKB.
                 </p>
               </div>
               <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
@@ -570,8 +567,8 @@ export function LandingPage() {
                 <h2 className="mt-3.5 text-base font-bold text-[#0F172A] group-hover:text-[#2563EB]">
                   Materi &amp; Kuis
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                  Ringkasan bertahap TWK, TIU, TKP, dan SKB disertai kuis submateri tersinkron.
+                <p className="mt-1 text-xs text-[#64748B]">
+                  Ringkasan TWK, TIU, TKP, dan SKB.
                 </p>
               </div>
               <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
@@ -679,11 +676,6 @@ export function LandingPage() {
               <BrandLockup layout="horizontal" />
               <p className="mt-3 text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
                 Latihan terukur hari ini, lebih tenang saat hari tes CAT.
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
-                {user
-                  ? 'Lanjutkan paket Tryout SKD & SKB Anda, pantau perkembangan skor, dan matangkan materi setiap hari.'
-                  : 'Masuk atau daftar akun gratis untuk membuka 10 paket Tryout SKD, 6 paket Tryout SKB, latihan topik, dan riwayat skor tersinkron.'}
               </p>
             </div>
 

@@ -242,24 +242,18 @@ export function InteractivePlatformPreview({
     if (catTrack === 'skd') {
       if (emptyInDemo > 0) {
         setSubmitPreviewMsg(
-          `Aturan SKD: masih ada ${emptyInDemo} soal kosong di contoh ini. Pengumpulan aktif saat 100% terjawab atau waktu habis.`,
+          `SKD: masih ada ${emptyInDemo} soal kosong. Kumpulkan saat 100% terjawab atau waktu habis.`,
         );
       } else {
-        setSubmitPreviewMsg(
-          'Semua 5 soal contoh terjawab! Pada ujian asli, klik Kumpulkan langsung menghitung skor & membuka pembahasan.',
-        );
+        setSubmitPreviewMsg('Semua contoh terjawab. Klik Kumpulkan di ujian asli langsung menampilkan skor.');
       }
       return;
     }
 
     if (emptyInDemo > 0) {
-      setSubmitPreviewMsg(
-        `Aturan SKB: masih ada ${emptyInDemo} soal kosong. Pada simulasi SKB, sistem menampilkan dialog konfirmasi sebelum mengumpulkan.`,
-      );
+      setSubmitPreviewMsg(`SKB: masih ada ${emptyInDemo} soal kosong — muncul konfirmasi sebelum dikumpulkan.`);
     } else {
-      setSubmitPreviewMsg(
-        'Semua 5 soal contoh SKB terjawab! Jawaban tersimpan di server dan skor latihan langsung dihitung.',
-      );
+      setSubmitPreviewMsg('Semua contoh SKB terjawab dan tersimpan di server.');
     }
   };
 
@@ -278,18 +272,10 @@ export function InteractivePlatformPreview({
   return (
     <div id="pratinjau-cat" className="scroll-mt-20">
       {/* Section Header */}
-      <div className="flex flex-col gap-4">
-        <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-            Pratinjau Interaktif Aplikasi
-          </span>
-          <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
-            Lihat proses tryout, penilaian, dan pembahasan sebelum mendaftar.
-          </h2>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#64748B] sm:text-sm">
-            Coba langsung simulasi antarmuka CAT, ubah skor ambang batas, dan lihat format pembahasan di bawah ini.
-          </p>
-        </div>
+      <div className="flex flex-col gap-3.5">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
+          Pratinjau Aplikasi
+        </h2>
 
         {/* 4-Tab Bar (2x2 on narrow mobile, crisp single horizontal pill bar on sm+) */}
         <div
@@ -565,12 +551,6 @@ export function InteractivePlatformPreview({
                           );
                         })}
                       </div>
-
-                      <p className="mt-2.5 rounded-lg bg-slate-50 px-2.5 py-2 text-[11px] leading-relaxed text-slate-500">
-                        {catTrack === 'skd'
-                          ? 'Pada Tryout SKD asli, seluruh 110 nomor (TWK 1–30, TIU 31–65, TKP 66–110) tampil rapi tanpa scroll tersembunyi.'
-                          : 'Pada Tryout SKB asli, tersedia 30 soal (Pranata Komputer) atau 36 soal (APK APBN) dengan timer server.'}
-                      </p>
                     </div>
 
                     {/* Legend & Counters */}
@@ -679,49 +659,42 @@ export function InteractivePlatformPreview({
                   <div className="grid gap-4 lg:grid-cols-12">
                     {/* Left: Interactive Sliders */}
                     <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:col-span-6">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#0F172A]">
-                          Simulasikan Skor Subtes SKD
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-500">
-                          Geser slider untuk melihat cara penentuan status kelulusan ambang batas (PG).
-                        </p>
-                      </div>
+                      <h3 className="text-sm font-bold text-[#0F172A]">Simulasi Skor SKD</h3>
 
                       {(
                         [
                           {
                             id: 'twk',
-                            label: 'TWK (Wawasan Kebangsaan)',
+                            label: 'TWK',
                             value: twkScore,
                             setValue: setTwkScore,
                             max: 150,
                             step: 5,
                             pg: 65,
                             passed: twkPass,
-                            rule: '30 soal · Benar +5, Salah/Kosong 0',
+                            rule: '30 soal · Benar +5',
                           },
                           {
                             id: 'tiu',
-                            label: 'TIU (Intelegensia Umum)',
+                            label: 'TIU',
                             value: tiuScore,
                             setValue: setTiuScore,
                             max: 175,
                             step: 5,
                             pg: 80,
                             passed: tiuPass,
-                            rule: '35 soal · Benar +5, Salah/Kosong 0',
+                            rule: '35 soal · Benar +5',
                           },
                           {
                             id: 'tkp',
-                            label: 'TKP (Karakteristik Pribadi)',
+                            label: 'TKP',
                             value: tkpScore,
                             setValue: setTkpScore,
                             max: 225,
                             step: 1,
                             pg: 166,
                             passed: tkpPass,
-                            rule: '45 soal · Skala bobot 1–5 (Kosong 0)',
+                            rule: '45 soal · Bobot 1–5',
                           },
                         ] as const
                       ).map((item) => (
@@ -787,10 +760,10 @@ export function InteractivePlatformPreview({
                               )}
                               {skdPassed ? 'LULUS AMBANG BATAS' : 'BELUM MEMENUHI AMBANG BATAS'}
                             </span>
-                            <p className="mt-2 text-xs leading-relaxed opacity-85">
+                            <p className="mt-2 text-xs opacity-85">
                               {skdPassed
-                                ? 'Ketiga subtes (TWK, TIU, TKP) memenuhi nilai ambang batas CPNS 2026.'
-                                : 'Walau total skor tinggi, peserta wajib lulus seluruh ambang batas di ketiga subtes.'}
+                                ? 'Semua subtes memenuhi batas lulus.'
+                                : 'Wajib memenuhi batas lulus di ketiga subtes.'}
                             </p>
                           </div>
                           <div className="text-right">
@@ -850,14 +823,7 @@ export function InteractivePlatformPreview({
                   /* SKB Practice Score Preview */
                   <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h3 className="text-sm font-bold text-[#0F172A]">
-                          Format Hasil Simulasi SKB Jabatan
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-500">
-                          Hasil SKB diberi label transparan sebagai skor latihan beserta akurasi per modul kompetensi.
-                        </p>
-                      </div>
+                      <h3 className="text-sm font-bold text-[#0F172A]">Skor Latihan SKB</h3>
                       <div className="inline-flex rounded-lg bg-slate-100 p-0.5">
                         <button
                           type="button"
@@ -960,9 +926,6 @@ export function InteractivePlatformPreview({
                       Contoh TKP (Skala Bobot 1–5)
                     </button>
                   </div>
-                  <span className="text-[11px] text-slate-500">
-                    Pembahasan terbuka otomatis setelah ujian dikumpulkan
-                  </span>
                 </div>
 
                 {reviewMode === 'twk_tiu' ? (
@@ -1025,13 +988,9 @@ export function InteractivePlatformPreview({
                         TKP · Pelayanan Publik &amp; Empati
                       </span>
                       <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono-timer text-[11px] font-bold text-emerald-700">
-                        Bobot 1–5 per Opsi
+                        Bobot 1–5
                       </span>
                     </div>
-
-                    <p className="text-xs text-slate-600">
-                      Setiap opsi TKP menampilkan bobot poin (+5 hingga +1) beserta alasannya agar Anda memahami perbedaan pilihan terbaik vs cukup baik:
-                    </p>
 
                     <div className="space-y-2 text-xs">
                       {(
@@ -1128,15 +1087,10 @@ export function InteractivePlatformPreview({
                 {/* Left: Interactive Study Checklist */}
                 <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:col-span-6">
                   <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
-                        <BookOpen className="h-3.5 w-3.5 text-[#2563EB]" />
-                        Belajar Bertahap &amp; Checklist
-                      </span>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
-                        Klik contoh topik untuk mencoba pelacakan progres materi:
-                      </p>
-                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                      <BookOpen className="h-3.5 w-3.5 text-[#2563EB]" />
+                      Checklist Materi
+                    </span>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono-timer text-xs font-extrabold text-emerald-700">
                       {masteryPct}%
                     </span>
@@ -1197,15 +1151,10 @@ export function InteractivePlatformPreview({
                 <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:col-span-6">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
-                          <BarChart3 className="h-3.5 w-3.5 text-[#2563EB]" />
-                          Riwayat &amp; Tren Skor Akun
-                        </span>
-                        <p className="mt-0.5 text-[11px] text-slate-500">
-                          Klik titik tryout untuk melihat rincian subtes:
-                        </p>
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+                        <BarChart3 className="h-3.5 w-3.5 text-[#2563EB]" />
+                        Tren Skor Akun
+                      </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
                         <Cloud className="h-3 w-3 text-[#2563EB]" />
                         Sinkron HP &amp; Laptop

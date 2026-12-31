@@ -163,12 +163,7 @@ export function HistoryPage() {
   return (
     <div className="mx-auto max-w-7xl px-3.5 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <div>
-          <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Riwayat</h1>
-          <p className="mt-0.5 text-sm text-slate-600 sm:mt-1">
-            Statistik SKD terpisah dari skor latihan simulasi SKB agar progres tetap jelas.
-          </p>
-        </div>
+        <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Riwayat</h1>
         <div className="grid grid-cols-2 gap-2 sm:flex">
           <Link
             to={activeTab === 'skb' ? '/simulasi?type=skb' : '/simulasi'}
@@ -244,15 +239,10 @@ export function HistoryPage() {
 
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-bold text-slate-900">Daftar Simulasi SKB</h2>
-                <p className="text-xs text-slate-500">
-                  Nilai ditampilkan sebagai skor latihan dan tidak memengaruhi statistik kelulusan SKD.
-                </p>
-              </div>
+              <h2 className="text-sm font-bold text-slate-900">Simulasi SKB</h2>
               {skbHistory && (
                 <span className="text-xs font-semibold text-slate-500">
-                  Total {skbHistory.total} sesi
+                  {skbHistory.total} sesi
                 </span>
               )}
             </div>

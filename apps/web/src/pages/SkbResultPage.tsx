@@ -195,24 +195,17 @@ export function SkbResultPage() {
             </Link>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-            <div>
-              <span className="font-semibold text-slate-800">Catatan skor latihan:</span> Hasil ini adalah evaluasi latihan aplikasi (bukan penentu kelulusan resmi BKN). {data.durationNote}
-            </div>
-          </div>
+          <p className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <Info className="h-3.5 w-3.5 shrink-0" />
+            Skor latihan aplikasi · bukan penentu kelulusan resmi BKN.
+          </p>
         </div>
       </div>
 
       {/* Per-Module Accuracy Breakdown */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold text-slate-900">Ringkasan per Materi</h2>
-            <p className="text-xs text-slate-500">
-              Gunakan rincian ini untuk memilih submateri yang perlu diulang.
-            </p>
-          </div>
+          <h2 className="text-base font-extrabold text-slate-900">Ringkasan per Materi</h2>
           <Link
             to={`/materi?learn=skb&agency=${encodeURIComponent(data.agencyId)}&position=${encodeURIComponent(data.positionId)}`}
             className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline"

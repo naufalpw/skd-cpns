@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import {
-  ArrowRight,
   BookOpenCheck,
   Calendar,
   CheckSquare,
-  ClipboardCheck,
-  Lock,
   Play,
   ShieldAlert,
   Square,
@@ -189,24 +186,10 @@ export function DrillSetupPage() {
           </div>
           <div className="min-w-0">
             <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Latihan Soal SKD</h1>
-            <p className="mt-0.5 text-xs text-slate-600 sm:mt-1 sm:text-sm">
-              Pilih edisi, kategori, materi, dan jumlah soal. Pembahasan terbuka setelah sesi dikumpulkan.
+            <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+              Atur topik, jumlah soal, dan durasi. Pembahasan terbuka setelah selesai.
             </p>
           </div>
-        </div>
-
-        {/* Full Simulation Shortcut Banner */}
-        <div className="mt-4 flex flex-col items-start justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-3.5 py-3 text-xs sm:mt-5 sm:flex-row sm:items-center sm:gap-3 sm:px-4">
-          <div className="flex items-start gap-2 text-indigo-950 sm:items-center">
-            <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-700 sm:mt-0" />
-            <span>Ingin mengerjakan paket tryout penuh 110 soal (100 menit + batas lulus)?</span>
-          </div>
-          <Link
-            to="/simulasi"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-bold text-indigo-700 hover:underline"
-          >
-            Lihat Paket Tryout <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
 
         {/* Edition Filter Row */}
@@ -440,14 +423,6 @@ export function DrillSetupPage() {
               <span>100 mnt</span>
             </div>
           </div>
-        </div>
-
-        <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50/50 px-4 py-3 text-xs text-indigo-950">
-          <Lock className="h-4 w-4 shrink-0 text-indigo-700" />
-          <span>
-            Urutan soal disusun per kategori (TWK → TIU → TKP). Jawaban dan pembahasan terbuka
-            setelah selesai.
-          </span>
         </div>
 
         {error && (

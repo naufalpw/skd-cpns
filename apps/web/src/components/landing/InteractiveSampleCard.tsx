@@ -310,20 +310,20 @@ export function InteractiveSampleCard({
           mood: 'celebrate',
           message:
             nextStreak >= 2
-              ? `Keren! ${nextStreak} jawaban terbaik beruntun — insting BerAKHLAK-mu tajam!`
-              : 'Tepat sasaran! Pilihanmu meraih skor penuh +5 di TKP.',
+              ? `Keren! ${nextStreak} benar beruntun (+5).`
+              : 'Tepat! Skor penuh +5.',
           streak: nextStreak,
         });
       } else if (weight >= 3) {
         onReaction?.({
           mood: 'encourage',
-          message: `Skor +${weight} cukup baik! Cek opsi ${sample.correctLabel} untuk melihat alasan nilai +5.`,
+          message: `Skor +${weight}. Cek opsi ${sample.correctLabel} untuk +5.`,
           streak: nextStreak,
         });
       } else {
         onReaction?.({
           mood: 'oops',
-          message: `Baru +${weight} poin. Yuk baca pembahasan singkatnya lalu coba soal lain!`,
+          message: `Skor +${weight}. Lihat pembahasan di bawah.`,
           streak: nextStreak,
         });
       }
@@ -335,14 +335,14 @@ export function InteractiveSampleCard({
         mood: 'celebrate',
         message:
           nextStreak >= 2
-            ? `Luar biasa! ${nextStreak} benar beruntun (+5 poin). Siap coba simulasi 15 soal?`
-            : `Mantap! Jawaban ${label} benar (+5 poin). Coba tab lain atau soal berikutnya!`,
+            ? `Mantap! ${nextStreak} benar beruntun (+5).`
+            : `Tepat! Jawaban ${label} (+5).`,
         streak: nextStreak,
       });
     } else {
       onReaction?.({
         mood: 'oops',
-        message: `Belum tepat — jawaban benar ${sample.correctLabel}. Baca pembahasannya, lalu coba soal lain yuk!`,
+        message: `Belum tepat. Jawaban benar ${sample.correctLabel}.`,
         streak: nextStreak,
       });
     }
@@ -359,7 +359,7 @@ export function InteractiveSampleCard({
     });
     onReaction?.({
       mood: 'idle',
-      message: `Soal baru siap! Coba pilih jawaban untuk ${nextQ.topic}.`,
+      message: 'Soal baru siap! Pilih A–E.',
       streak,
     });
   };
@@ -428,10 +428,10 @@ export function InteractiveSampleCard({
                     mood: 'idle',
                     message:
                       tab.id === 'TKP'
-                        ? 'Di TKP semua opsi bernilai 1–5. Coba temukan opsi +5!'
+                        ? 'TKP bernilai 1–5. Cari opsi +5!'
                         : tab.id === 'SKB'
-                          ? 'Ini contoh soal SKB jabatan Kemenkum & Kemenkop. Yuk coba!'
-                          : `Siap menguji soal ${tab.id}? Pilih A–E untuk cek langsung!`,
+                          ? 'Contoh soal SKB jabatan. Yuk coba!'
+                          : `Uji soal ${tab.id} — pilih A–E.`,
                     streak,
                   });
                 }}
@@ -482,13 +482,8 @@ export function InteractiveSampleCard({
             className="flex flex-1 flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
-                <span>{sample.topic}</span>
-                {!picked && (
-                  <span className="hidden font-mono-timer text-[10px] text-slate-400 sm:inline">
-                    Klik atau tekan A–E
-                  </span>
-                )}
+              <div className="text-[11px] font-semibold text-slate-500">
+                {sample.topic}
               </div>
 
               <p className="mt-2 text-sm font-medium leading-relaxed text-[#0F172A] sm:min-h-[4rem] sm:text-[15px]">
@@ -606,9 +601,9 @@ export function InteractiveSampleCard({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.4 }}
                     transition={{ duration: 0.14, ease: EASE_OUT }}
-                    className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-slate-200/90 bg-[#F8FAFC]/75 px-4 py-3 text-center text-xs leading-relaxed text-slate-400"
+                    className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-slate-200/90 bg-[#F8FAFC]/75 px-4 py-3 text-center text-xs text-slate-400"
                   >
-                    Pilih salah satu opsi A–E atau tekan tombol A–E di keyboard untuk melihat skor dan pembahasan langsung.
+                    Pilih opsi A–E untuk cek skor dan pembahasan.
                   </motion.div>
                 )}
               </AnimatePresence>

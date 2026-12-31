@@ -11,7 +11,6 @@ import {
   Clock,
   ExternalLink,
   History,
-  Info,
   Layers,
   Loader2,
   Lock,
@@ -219,13 +218,8 @@ export function SimulationPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-3.5 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Header & Track Switcher */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Simulasi Ujian</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Pilih paket tryout bertimer untuk SKD (Seleksi Kompetensi Dasar) atau SKB (Seleksi Kompetensi Bidang).
-          </p>
-        </div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Simulasi Ujian</h1>
 
         <div
           role="tablist"
@@ -271,18 +265,16 @@ export function SimulationPage() {
             <div className="min-w-0 space-y-1">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-800">
                 <Zap className="h-3.5 w-3.5" />
-                Sesi Cepat · 15 Soal
+                Sesi Cepat
               </div>
               <h2 className="text-lg font-extrabold text-slate-900">Simulasi Singkat SKD</h2>
-              <p className="text-sm text-slate-600">
-                15 soal acak (TWK, TIU, TKP) · 15 menit. Cocok untuk pemanasan cepat sebelum tryout penuh 110 soal.
-              </p>
+              <p className="text-sm text-slate-600">15 soal acak · 15 menit</p>
             </div>
             <Link
               to="/briefing/mini_tryout"
               className="skd-tap inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-indigo-800"
             >
-              Mulai Simulasi Singkat
+              Mulai
               <ArrowRight className="h-4 w-4" />
             </Link>
           </section>
@@ -292,10 +284,10 @@ export function SimulationPage() {
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-lg font-extrabold text-slate-900">
-                  Paket Tryout SKD Penuh ({skdData?.editionLabel ?? 'CPNS 2026'})
+                  Tryout SKD Penuh ({skdData?.editionLabel ?? 'CPNS 2026'})
                 </h2>
-                <p className="text-xs text-slate-600 sm:text-sm">
-                  10 paket terpisah dengan 110 soal unik per paket (TWK 30 · TIU 35 · TKP 45 · 100 menit).
+                <p className="text-xs text-slate-500">
+                  10 paket · 110 soal unik · 100 menit
                 </p>
               </div>
               {!user && (
@@ -382,16 +374,9 @@ export function SimulationPage() {
                           )}
                         </div>
 
-                        <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                          {pkg.description ?? 'Paket simulasi SKD penuh 110 soal.'}
-                        </p>
-
-                        <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-700">
+                        <div className="mt-3.5 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-700">
                           <span className="rounded-md bg-slate-100 px-2 py-1">
-                            {pkg.totalQuestions} soal
-                          </span>
-                          <span className="rounded-md bg-slate-100 px-2 py-1">
-                            {pkg.durationMinutes} menit
+                            {pkg.totalQuestions} soal · {pkg.durationMinutes} mnt
                           </span>
                           <span className="rounded-md bg-indigo-50 px-2 py-1 text-indigo-800">
                             TWK {pkg.composition.TWK.count} · TIU {pkg.composition.TIU.count} · TKP{' '}
@@ -578,14 +563,9 @@ export function SimulationPage() {
               {/* Agency & Position Selector Card */}
               <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                  <div>
-                    <h2 className="text-lg font-extrabold text-slate-900">
-                      Pilih Instansi & Formasi SKB
-                    </h2>
-                    <p className="text-xs text-slate-600">
-                      Seluruh kelompok materi dalam satu formasi digabung dalam satu ujian simulasi bertimer server.
-                    </p>
-                  </div>
+                  <h2 className="text-lg font-extrabold text-slate-900">
+                    Instansi &amp; Formasi SKB
+                  </h2>
                   {!user && (
                     <Link
                       to="/auth?next=%2Fsimulasi%3Ftype%3Dskb"
@@ -625,51 +605,49 @@ export function SimulationPage() {
                   </div>
                 </div>
 
-                {/* Compact Source & Status Acuan */}
-                <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-3.5 text-xs text-amber-950">
-                  <div className="flex items-start gap-2">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold leading-relaxed">
-                        {selectedPosition.mandatoryStatusBanner}
-                      </p>
-                      <p className="mt-1 text-[11px] text-amber-900/90">
-                        {skbData?.durationNote} Diperiksa per {selectedPosition.asOf}.
-                      </p>
-                      <details className="mt-2">
-                        <summary className="cursor-pointer font-bold text-indigo-800 hover:underline">
-                          Lihat rincian sumber & status acuan ({selectedPosition.sources.length})
-                        </summary>
-                        <ul className="mt-2 space-y-1.5 border-t border-amber-200/70 pt-2">
-                          {selectedPosition.sources.map((src) => (
-                            <li key={src.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                              <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-700 ring-1 ring-amber-200">
-                                {src.verificationStatus === 'verified'
-                                  ? 'Terverifikasi'
-                                  : src.verificationStatus === 'historical'
-                                    ? 'Acuan Historis'
-                                    : 'Perlu Verifikasi'}
-                              </span>
-                              {isSafeExternalHttpUrl(src.url) ? (
-                                <a
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-semibold text-indigo-800 hover:underline"
-                                >
-                                  {src.title}
-                                  <ExternalLink className="h-3 w-3 shrink-0" />
-                                </a>
-                              ) : (
-                                <span className="font-semibold">{src.title}</span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    </div>
+                {/* Compact Expandable Source & Status Acuan */}
+                <details className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-3.5 py-2.5 text-xs text-amber-950">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold">
+                    <span className="inline-flex items-center gap-2">
+                      <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
+                      <span>Acuan historis 2024 · soal latihan orisinal · 1 mnt/soal</span>
+                    </span>
+                    <span className="shrink-0 font-bold text-indigo-800 hover:underline">
+                      Sumber ({selectedPosition.sources.length})
+                    </span>
+                  </summary>
+                  <div className="mt-2.5 space-y-2 border-t border-amber-200/70 pt-2.5 text-[11px]">
+                    <p className="text-amber-950/90">
+                      {selectedPosition.mandatoryStatusBanner} · Diperiksa per {selectedPosition.asOf}.
+                    </p>
+                    <ul className="space-y-1.5">
+                      {selectedPosition.sources.map((src) => (
+                        <li key={src.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-700 ring-1 ring-amber-200">
+                            {src.verificationStatus === 'verified'
+                              ? 'Terverifikasi'
+                              : src.verificationStatus === 'historical'
+                                ? 'Acuan Historis'
+                                : 'Perlu Verifikasi'}
+                          </span>
+                          {isSafeExternalHttpUrl(src.url) ? (
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-indigo-800 hover:underline"
+                            >
+                              {src.title}
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                            </a>
+                          ) : (
+                            <span className="font-semibold">{src.title}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
+                </details>
 
                 {startError && (
                   <div
@@ -703,20 +681,15 @@ export function SimulationPage() {
               ) : (
                 <section className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-extrabold text-slate-900">
-                        Paket Tryout SKB · {selectedPosition.positionLabel}
-                      </h3>
-                      <p className="text-xs text-slate-600">
-                        {selectedPosition.packages.length} paket berbeda tanpa soal berulang — seluruhnya mengacu kisi-kisi jabatan.
-                      </p>
-                    </div>
+                    <h3 className="text-base font-extrabold text-slate-900">
+                      Paket Tryout SKB · {selectedPosition.positionLabel}
+                    </h3>
                     <Link
                       to={`/materi?learn=skb&agency=${encodeURIComponent(selectedAgency.id)}&position=${encodeURIComponent(selectedPosition.id)}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
-                      Pelajari Materi Formasi Ini
+                      Buka Materi
                     </Link>
                   </div>
 
@@ -756,22 +729,16 @@ export function SimulationPage() {
                               )}
                             </div>
 
-                            <div className="mt-2.5 text-xs font-bold text-indigo-700">
+                            <div className="mt-3 text-xs font-semibold text-slate-700">
                               {pkg.themeLabel}
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                              {pkg.description}
-                            </p>
 
                             <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-700">
                               <span className="rounded-md bg-slate-100 px-2 py-1">
-                                {pkg.totalQuestions} soal
-                              </span>
-                              <span className="rounded-md bg-slate-100 px-2 py-1">
-                                {pkg.durationMinutes} menit
+                                {pkg.totalQuestions} soal · {pkg.durationMinutes} mnt
                               </span>
                               <span className="rounded-md bg-sky-50 px-2 py-1 text-sky-800">
-                                Timer Server
+                                Skor Latihan
                               </span>
                             </div>
 
@@ -855,13 +822,6 @@ export function SimulationPage() {
                         </article>
                       );
                     })}
-                  </div>
-
-                  <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-                    <span>
-                      Jawaban & sisa waktu simulasi SKB disimpan di server sehingga dapat dilanjutkan setelah muat ulang atau berpindah perangkat. Hasil diberi label <strong>Skor Latihan</strong>.
-                    </span>
                   </div>
                 </section>
               )}

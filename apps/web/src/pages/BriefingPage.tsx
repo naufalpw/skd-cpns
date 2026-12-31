@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Calendar,
   Clock,
-  Info,
   Layers,
   Maximize2,
   Play,
@@ -257,7 +256,7 @@ export function BriefingPage() {
         {rule && (
           <div className="mt-5 space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
             <p className="text-sm text-slate-700">
-              Jawaban tersimpan otomatis. Kumpulkan setelah semua soal terjawab, atau sistem mengumpulkan otomatis saat waktu habis.
+              Simpan otomatis · kumpulkan saat semua soal terjawab atau waktu habis.
             </p>
 
             {isBankSmallerThanTarget && (
@@ -505,25 +504,6 @@ export function BriefingPage() {
             </motion.div>
           </details>
         )}
-
-        <div className="mt-4 hidden items-center gap-2 rounded-xl bg-slate-50 px-4 py-2.5 text-xs text-slate-600 md:flex">
-          <Info className="h-4 w-4 shrink-0 text-slate-500" />
-          <span>
-            Pintasan keyboard:{' '}
-            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
-              A–E
-            </kbd>{' '}
-            pilih ·{' '}
-            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
-              ←/→
-            </kbd>{' '}
-            pindah ·{' '}
-            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">
-              R
-            </kbd>{' '}
-            ragu
-          </span>
-        </div>
       </div>
     </div>
   );

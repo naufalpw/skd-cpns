@@ -278,7 +278,7 @@ export function BriefingPage() {
                 type="button"
                 onClick={handleBriefingMochiClick}
                 aria-label="Mochi menyemangati sebelum mulai tryout"
-                className="shrink-0 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                className="shrink-0 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
               >
                 <MochiCharacter
                   size="sm"

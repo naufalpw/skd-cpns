@@ -255,8 +255,8 @@ export function InteractiveSampleCard({
   const smoothCardY = useSpring(cardMouseY, { stiffness: 300, damping: 30, mass: 0.3 });
   const smoothCardOpacity = useSpring(cardHoverOpacity, { stiffness: 200, damping: 24 });
 
-  const cardBorderGlow = useMotionTemplate`radial-gradient(250px circle at ${smoothCardX}px ${smoothCardY}px, rgba(37, 99, 235, 0.78), rgba(37, 99, 235, 0.16) 55%, transparent 80%)`;
-  const cardSurfaceGlow = useMotionTemplate`radial-gradient(280px circle at ${smoothCardX}px ${smoothCardY}px, rgba(37, 99, 235, 0.055), transparent 72%)`;
+  const cardBorderGlow = useMotionTemplate`radial-gradient(250px circle at ${smoothCardX}px ${smoothCardY}px, rgba(234, 88, 12, 0.78), rgba(251, 146, 60, 0.2) 55%, transparent 80%)`;
+  const cardSurfaceGlow = useMotionTemplate`radial-gradient(280px circle at ${smoothCardX}px ${smoothCardY}px, rgba(234, 88, 12, 0.055), transparent 72%)`;
 
   const handleCardPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -382,7 +382,7 @@ export function InteractiveSampleCard({
       onPointerMove={handleCardPointerMove}
       onPointerLeave={handleCardPointerLeave}
       aria-label="Coba 1 soal langsung. Pilih tab kategori lalu tekan A sampai E atau klik opsi jawaban."
-      className="relative rounded-2xl bg-slate-200 p-[1px] shadow-lg shadow-slate-900/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
+      className="relative rounded-2xl bg-slate-200 p-[1px] shadow-lg shadow-orange-950/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]/40"
     >
       {/* Pointer-following Electric Blue border highlight */}
       <motion.div
@@ -497,7 +497,7 @@ export function InteractiveSampleCard({
                 const isBest = opt.label === sample.correctLabel;
 
                 let rowClass =
-                  'border-slate-200 bg-white text-slate-800 hover:border-[#2563EB]/50 hover:bg-slate-50';
+                  'border-slate-200 bg-white text-slate-800 hover:border-[#EA580C]/50 hover:bg-orange-50/35';
                 let badgeClass = 'bg-slate-100 text-slate-700';
 
                 if (picked) {
@@ -506,9 +506,9 @@ export function InteractiveSampleCard({
                     badgeClass = 'bg-emerald-600 text-white';
                   } else if (isSelected && !isBest) {
                     rowClass = isTkp
-                      ? 'border-[#2563EB]/50 bg-blue-50/70 text-[#0F172A]'
+                      ? 'border-[#EA580C]/50 bg-orange-50/75 text-[#0F172A]'
                       : 'border-rose-300 bg-rose-50/90 text-rose-950';
-                    badgeClass = isTkp ? 'bg-[#2563EB] text-white' : 'bg-[#FF4A4A] text-white';
+                    badgeClass = isTkp ? 'bg-[#EA580C] text-white' : 'bg-[#FF4A4A] text-white';
                   } else {
                     rowClass = 'border-slate-200/70 bg-slate-50/40 text-slate-500';
                   }
@@ -541,7 +541,7 @@ export function InteractiveSampleCard({
                           opt.weight === 5
                             ? 'bg-emerald-600 text-white'
                             : isSelected
-                              ? 'bg-[#2563EB] text-white'
+                              ? 'bg-[#EA580C] text-white'
                               : 'bg-slate-200/80 text-slate-700'
                         }`}
                       >
@@ -564,7 +564,7 @@ export function InteractiveSampleCard({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.25 }}
                     transition={{ duration: 0.14, ease: EASE_OUT }}
-                    className="min-h-[108px] rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-xs leading-relaxed text-slate-700"
+                    className="min-h-[108px] rounded-xl border border-orange-200/70 bg-[#FFFBF7] p-3 text-xs leading-relaxed text-slate-700"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
@@ -572,7 +572,7 @@ export function InteractiveSampleCard({
                           isCorrect
                             ? 'text-emerald-700'
                             : isTkp
-                              ? 'text-[#2563EB]'
+                              ? 'text-[#EA580C]'
                               : 'text-rose-700'
                         }`}
                       >
@@ -601,7 +601,7 @@ export function InteractiveSampleCard({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.4 }}
                     transition={{ duration: 0.14, ease: EASE_OUT }}
-                    className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-slate-200/90 bg-[#F8FAFC]/75 px-4 py-3 text-center text-xs text-slate-400"
+                    className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-orange-200/80 bg-[#FFFBF7] px-4 py-3 text-center text-xs text-slate-400"
                   >
                     Pilih jawaban A–E buat lihat skor dan pembahasannya.
                   </motion.div>
@@ -613,11 +613,11 @@ export function InteractiveSampleCard({
       </div>
 
       {/* Footer Strip inside Card */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-200/80 bg-[#F8FAFC]/80 px-4 py-2.5 sm:px-5">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-200/80 bg-[#FFFBF7] px-4 py-2.5 sm:px-5">
         <button
           type="button"
           onClick={handleNextSample}
-          className="skd-tap inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-[#0F172A]"
+          className="skd-tap inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-orange-100/60 hover:text-[#0F172A]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Soal lain
@@ -631,7 +631,7 @@ export function InteractiveSampleCard({
           }
           onMouseEnter={() => prefetchRoute(isAuthenticated ? sample.ctaTo : '/auth')}
           onFocus={() => prefetchRoute(isAuthenticated ? sample.ctaTo : '/auth')}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#EA580C] hover:underline"
         >
           {isAuthenticated
             ? sample.ctaLabel

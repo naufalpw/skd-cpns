@@ -41,7 +41,7 @@ export function BrandMascot({
         whileTap={{ scale: 0.94 }}
         transition={{ duration: 0.16, ease: EASE_OUT }}
         aria-label="Mochi, maskot kucing oren skd cpns — klik buat lihat tips CAT"
-        className="group relative shrink-0 cursor-pointer rounded-2xl p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+        className="group relative shrink-0 cursor-pointer rounded-2xl p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2"
       >
         <MochiCharacter
           mood={mood}

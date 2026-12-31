@@ -100,7 +100,7 @@ export function AuthPage() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             aria-label="Mochi menemani kamu masuk atau daftar"
-            className="mt-4 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            className="mt-4 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
             <MochiCharacter
               size="md"
@@ -112,7 +112,7 @@ export function AuthPage() {
           </motion.button>
           <div className="mt-1 min-h-[1.125rem] text-[11px] font-medium text-slate-500" aria-live="polite">
             {focusedField === 'password' ? (
-              <span className="font-semibold text-[#2563EB]">
+              <span className="font-semibold text-[#EA580C]">
                 Mochi tutup mata dulu biar password kamu aman.
               </span>
             ) : mochiPurr ? (
@@ -129,8 +129,8 @@ export function AuthPage() {
         </div>
 
         {authRequiredNotice && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/90 px-3.5 py-2.5 text-xs text-blue-900">
-            <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50/90 px-3.5 py-2.5 text-xs text-orange-950">
+            <Info className="h-4 w-4 shrink-0 text-[#EA580C]" />
             <span>Masuk atau daftar dulu ya buat buka halaman ini.</span>
           </div>
         )}

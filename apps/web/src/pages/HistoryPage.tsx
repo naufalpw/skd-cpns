@@ -415,7 +415,7 @@ export function HistoryPage() {
             label: 'Rata-rata',
             value: analytics?.summary.averageScore ?? 0,
             icon: TrendingUp,
-            color: 'text-blue-700 bg-blue-50',
+            color: 'text-orange-700 bg-orange-50',
           },
         ].map((kpi) => {
           const Icon = kpi.icon;
@@ -533,7 +533,7 @@ export function HistoryPage() {
                 {points.length > 1 && (
                   <polyline
                     fill="none"
-                    stroke="#4338ca"
+                    stroke="#ea580c"
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -559,7 +559,7 @@ export function HistoryPage() {
                           ? '#059669'
                           : p.pt.passedOverall === false
                             ? '#e11d48'
-                            : '#4338ca'
+                            : '#ea580c'
                       }
                       stroke="#ffffff"
                       strokeWidth="2"

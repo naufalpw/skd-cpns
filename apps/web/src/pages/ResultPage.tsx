@@ -152,7 +152,7 @@ export function ResultPage() {
               ? 'bg-gradient-to-r from-emerald-700 to-teal-700'
               : scores.passedOverall === false
                 ? 'bg-gradient-to-r from-rose-700 to-red-700'
-                : 'bg-gradient-to-r from-indigo-700 to-blue-700'
+                : 'bg-gradient-to-r from-orange-600 to-amber-600'
           }`}
         >
           <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">

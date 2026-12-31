@@ -58,16 +58,16 @@ const CONFETTI_PIECES: ReadonlyArray<{
   color: string;
   shape: 'rect' | 'circle' | 'tri';
 }> = [
-  { dx: -46, dy: -36, rot: -120, color: '#FF4A4A', shape: 'rect' },
-  { dx: -28, dy: -50, rot: 95, color: '#2563EB', shape: 'circle' },
+  { dx: -46, dy: -36, rot: -120, color: '#EA580C', shape: 'rect' },
+  { dx: -28, dy: -50, rot: 95, color: '#FB923C', shape: 'circle' },
   { dx: -10, dy: -56, rot: -65, color: '#10B981', shape: 'tri' },
   { dx: 12, dy: -54, rot: 140, color: '#F59E0B', shape: 'rect' },
-  { dx: 30, dy: -48, rot: -90, color: '#FF4A4A', shape: 'circle' },
-  { dx: 48, dy: -34, rot: 110, color: '#2563EB', shape: 'tri' },
+  { dx: 30, dy: -48, rot: -90, color: '#1E293B', shape: 'circle' },
+  { dx: 48, dy: -34, rot: 110, color: '#EA580C', shape: 'tri' },
   { dx: -52, dy: -10, rot: -150, color: '#10B981', shape: 'circle' },
   { dx: 52, dy: -8, rot: 135, color: '#F59E0B', shape: 'rect' },
-  { dx: -36, dy: 14, rot: 75, color: '#2563EB', shape: 'rect' },
-  { dx: 38, dy: 16, rot: -85, color: '#FF4A4A', shape: 'tri' },
+  { dx: -36, dy: 14, rot: 75, color: '#FB923C', shape: 'rect' },
+  { dx: 38, dy: 16, rot: -85, color: '#EA580C', shape: 'tri' },
   { dx: -18, dy: -36, rot: 45, color: '#F59E0B', shape: 'circle' },
   { dx: 20, dy: -34, rot: -45, color: '#10B981', shape: 'rect' },
 ];
@@ -82,7 +82,7 @@ const PURR_PARTICLES: ReadonlyArray<{
   { dx: -32, dy: -48, delay: 0, kind: 'heart', color: '#FF4A4A' },
   { dx: 30, dy: -52, delay: 0.08, kind: 'heart', color: '#FB7185' },
   { dx: 0, dy: -60, delay: 0.14, kind: 'sparkle', color: '#F59E0B' },
-  { dx: -44, dy: -28, delay: 0.18, kind: 'sparkle', color: '#2563EB' },
+  { dx: -44, dy: -28, delay: 0.18, kind: 'sparkle', color: '#EA580C' },
   { dx: 44, dy: -30, delay: 0.22, kind: 'sparkle', color: '#F59E0B' },
   { dx: -14, dy: -54, delay: 0.26, kind: 'heart', color: '#FF4A4A' },
 ];
@@ -424,18 +424,18 @@ export function MochiCharacter({
                   {/* Warm Cream Belly Patch */}
                   <ellipse cx="70" cy="105" rx="20" ry="13" fill="#FFF7ED" />
 
-                  {/* Electric Blue Participant Lanyard Ribbon */}
+                  {/* Dark Charcoal Participant Lanyard Ribbon */}
                   <path
                     d="M50 85 L70 101 L90 85"
                     fill="none"
-                    stroke="#2563EB"
+                    stroke="#1E293B"
                     strokeWidth="4.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   {/* Tiny Metallic Lanyard Clip */}
                   <rect x="67.5" y="97.5" width="5" height="4" rx="1.2" fill="#94A3B8" />
-                  {/* Mini CAT ID Card with Signature Coral Red Checkmark */}
+                  {/* Mini CAT ID Card with Signature Warm Orange Checkmark */}
                   <rect
                     x="60.5"
                     y="100.5"
@@ -443,14 +443,14 @@ export function MochiCharacter({
                     height="15.5"
                     rx="4"
                     fill="#FFFFFF"
-                    stroke="#2563EB"
+                    stroke="#1E293B"
                     strokeWidth="1.8"
                   />
                   <path
                     d="M65.8 108.4 L68.8 111.3 L74.6 105.2"
                     fill="none"
-                    stroke="#FF4A4A"
-                    strokeWidth="2.3"
+                    stroke="#EA580C"
+                    strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -899,7 +899,7 @@ export function MochiCharacter({
                   transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                   style={{ transformOrigin: '116px 24px' }}
                 >
-                  <circle cx="116" cy="24" r="10.5" fill="#2563EB" />
+                  <circle cx="116" cy="24" r="10.5" fill="#EA580C" />
                   <text
                     x="116"
                     y="28.5"

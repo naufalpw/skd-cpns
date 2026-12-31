@@ -217,7 +217,7 @@ export function Navbar() {
                 to="/auth?tab=register"
                 onMouseEnter={() => prefetchRoute('/auth')}
                 onFocus={() => prefetchRoute('/auth')}
-                className="skd-tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#1D4ED8] lg:px-4 lg:text-sm"
+                className="skd-tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#EA580C] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#C2410C] lg:px-4 lg:text-sm"
               >
                 <UserPlus className="h-3.5 w-3.5 shrink-0" />
                 Daftar Gratis
@@ -353,7 +353,7 @@ export function Navbar() {
                     <Link
                       to="/auth?tab=register"
                       onClick={() => setMobileOpen(false)}
-                      className="skd-tap flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-2.5 text-sm font-semibold text-white"
+                      className="skd-tap flex items-center justify-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-2.5 text-sm font-semibold text-white"
                     >
                       <UserPlus className="h-4 w-4" />
                       Daftar

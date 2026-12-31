@@ -28,7 +28,7 @@ export function NotFoundPage() {
           type="button"
           onClick={handleMochiClick}
           aria-label="Mochi bingung mencari halaman, klik untuk menyapa"
-          className="mx-auto inline-flex cursor-pointer items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="mx-auto inline-flex cursor-pointer items-center justify-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
         >
           <MochiCharacter
             size="lg"

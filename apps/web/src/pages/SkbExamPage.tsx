@@ -626,7 +626,7 @@ export function SkbExamPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium text-slate-600">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-indigo-600" aria-hidden="true" />
+          <span className="h-3 w-3 rounded bg-emerald-600" aria-hidden="true" />
           Terjawab ({stats.answered})
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -653,7 +653,7 @@ export function SkbExamPage() {
             toneClass = 'border-amber-400 bg-amber-100 text-amber-950 hover:bg-amber-200/70';
             statusText = isAnswered ? 'terjawab, ragu-ragu' : 'kosong, ragu-ragu';
           } else if (isAnswered) {
-            toneClass = 'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700';
+            toneClass = 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700';
             statusText = 'terjawab';
           }
 

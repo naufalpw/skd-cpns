@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
   Send,
   XCircle,
 } from 'lucide-react';
+import { MochiCharacter } from '../mascot/MochiCharacter';
 import { DUR_FAST, EASE_OUT, SlidingPill } from '../ui/MotionPrimitives';
 
 export type PreviewTabId = 'cat' | 'scoring' | 'review' | 'progress';
@@ -263,6 +264,18 @@ export function InteractivePlatformPreview({
   const tkpPass = tkpScore >= 166;
   const skdPassed = twkPass && tiuPass && tkpPass;
   const skdTotal = twkScore + tiuScore + tkpScore;
+
+  const prevSkdPassedRef = useRef(skdPassed);
+  const [scoringMochiNonce, setScoringMochiNonce] = useState(0);
+  const [scoringMochiPurr, setScoringMochiPurr] = useState(false);
+
+  useEffect(() => {
+    if (prevSkdPassedRef.current !== skdPassed) {
+      prevSkdPassedRef.current = skdPassed;
+      setScoringMochiPurr(false);
+      setScoringMochiNonce((n) => n + 1);
+    }
+  }, [skdPassed]);
 
   // Checklist mastery calculation
   const checkedCount = STUDY_CHECKLIST_DEMO.filter((m) => checkedModules[m.id]).length;
@@ -744,29 +757,48 @@ export function InteractivePlatformPreview({
                             : 'border-rose-300 bg-rose-50/90 text-rose-950'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <span
-                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
-                                skdPassed
-                                  ? 'bg-emerald-600 text-white'
-                                  : 'bg-[#FF4A4A] text-white'
-                              }`}
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setScoringMochiPurr((p) => !p);
+                                setScoringMochiNonce((n) => n + 1);
+                              }}
+                              aria-label="Mochi bereaksi terhadap status kelulusan skor"
+                              className="shrink-0 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                             >
-                              {skdPassed ? (
-                                <CheckCircle2 className="h-3.5 w-3.5" />
-                              ) : (
-                                <XCircle className="h-3.5 w-3.5" />
-                              )}
-                              {skdPassed ? 'LULUS NILAI MINIMAL' : 'BELUM LULUS NILAI MINIMAL'}
-                            </span>
-                            <p className="mt-2 text-xs opacity-85">
-                              {skdPassed
-                                ? 'Semua subtes lolos nilai minimal.'
-                                : 'Ketiga subtes harus lolos nilai minimal semua ya.'}
-                            </p>
+                              <MochiCharacter
+                                size="xs"
+                                mood={scoringMochiPurr ? 'purr' : skdPassed ? 'celebrate' : 'encourage'}
+                                nonce={scoringMochiNonce}
+                                enableConfetti={skdPassed}
+                                enablePurrParticles
+                              />
+                            </button>
+                            <div className="min-w-0">
+                              <span
+                                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                                  skdPassed
+                                    ? 'bg-emerald-600 text-white'
+                                    : 'bg-[#FF4A4A] text-white'
+                                }`}
+                              >
+                                {skdPassed ? (
+                                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                                ) : (
+                                  <XCircle className="h-3.5 w-3.5 shrink-0" />
+                                )}
+                                {skdPassed ? 'LULUS NILAI MINIMAL' : 'BELUM LULUS NILAI MINIMAL'}
+                              </span>
+                              <p className="mt-1.5 text-xs opacity-85">
+                                {skdPassed
+                                  ? 'Semua subtes lolos nilai minimal.'
+                                  : 'Ketiga subtes harus lolos nilai minimal semua ya.'}
+                              </p>
+                            </div>
                           </div>
-                          <div className="text-right">
+                          <div className="shrink-0 text-right">
                             <div className="text-[10px] font-bold uppercase opacity-70">Total</div>
                             <div className="font-mono-timer text-2xl font-extrabold leading-none sm:text-3xl">
                               {skdTotal}

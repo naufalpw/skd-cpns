@@ -18,6 +18,7 @@ import {
   InteractiveSampleCard,
   type SampleReactionPayload,
 } from '../components/landing/InteractiveSampleCard';
+import { MochiCharacter, type MochiMood } from '../components/mascot/MochiCharacter';
 import { BrandLockup } from '../components/ui/BrandLogo';
 import { EASE_OUT, SkeletonBlock } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
@@ -67,9 +68,14 @@ export function LandingPage() {
   const normY = useMotionValue(0);
   const pointerActive = useMotionValue(0);
 
-  // Mascot live state synced with InteractiveSampleCard & direct clicks
+  // Mascot live state synced with InteractiveSampleCard, direct clicks, & 5x Purr Easter egg
   const [streak, setStreak] = useState(0);
   const tipIndexRef = useRef(0);
+  const rapidPokeTimestampsRef = useRef<number[]>([]);
+  const [footerCtaHover, setFooterCtaHover] = useState(false);
+  const [footerPurr, setFooterPurr] = useState(false);
+  const [footerNonce, setFooterNonce] = useState(0);
+  const footerPurrTimerRef = useRef<number | null>(null);
   const [reaction, setReaction] = useState<MascotReactionState>({
     mood: 'idle',
     message: 'Pilih jawaban berikut, yuk!',
@@ -137,6 +143,21 @@ export function LandingPage() {
   }, []);
 
   const handlePokeMascot = useCallback(() => {
+    const now = Date.now();
+    const recent = rapidPokeTimestampsRef.current.filter((t) => now - t < 4000);
+    recent.push(now);
+
+    if (recent.length >= 5) {
+      rapidPokeTimestampsRef.current = [];
+      setReaction((prev) => ({
+        mood: 'purr',
+        message: 'Hehe geli! Mochi jadi makin semangat — udah siap tryout belum?',
+        nonce: prev.nonce + 1,
+      }));
+      return;
+    }
+
+    rapidPokeTimestampsRef.current = recent;
     const tip = MASCOT_TIPS[tipIndexRef.current % MASCOT_TIPS.length]!;
     tipIndexRef.current += 1;
     setReaction((prev) => ({
@@ -145,6 +166,25 @@ export function LandingPage() {
       nonce: prev.nonce + 1,
     }));
   }, []);
+
+  const handleFooterMochiClick = useCallback(() => {
+    setFooterPurr(true);
+    setFooterNonce((n) => n + 1);
+    if (footerPurrTimerRef.current) window.clearTimeout(footerPurrTimerRef.current);
+    footerPurrTimerRef.current = window.setTimeout(() => setFooterPurr(false), 1600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (footerPurrTimerRef.current) window.clearTimeout(footerPurrTimerRef.current);
+    };
+  }, []);
+
+  const footerMochiMood: MochiMood = footerPurr
+    ? 'purr'
+    : footerCtaHover
+      ? 'wave'
+      : 'idle';
 
   const jumpToLandingSection = useCallback((sectionId: string) => {
     if (sectionId === 'penilaian') {
@@ -383,7 +423,7 @@ export function LandingPage() {
 
       {/* Section 2: Adaptive — 4-Tab Interactive Preview (Guest) OR 3 Quick Workspace Cards (Logged In) */}
       <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-[84px] pt-8 sm:px-6 sm:pb-[88px] sm:pt-10 lg:px-8">
           {!user ? (
             <InteractivePlatformPreview
               activeTab={previewTab}
@@ -668,9 +708,31 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Clean Editorial Light Footer with Encouraging Slogan & Login/Try CTA */}
-      <footer className="border-t border-slate-200 bg-[#F8FAFC]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      {/* Clean Editorial Light Footer with Peeking Mochi & Encouraging CTA */}
+      <footer className="relative border-t border-slate-200 bg-[#F8FAFC]">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          {/* Peek-a-Boo Mochi gripping the top border of the footer */}
+          <motion.button
+            type="button"
+            onClick={handleFooterMochiClick}
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.32, ease: EASE_OUT }}
+            aria-label="Mochi mengintip di bagian footer, klik untuk menyapa"
+            data-mochi-footer-peek="true"
+            className="absolute -top-[52px] right-4 z-10 cursor-pointer rounded-t-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] sm:-top-[58px] sm:right-8"
+          >
+            <MochiCharacter
+              variant="peek"
+              size="sm"
+              mood={footerMochiMood}
+              nonce={footerNonce}
+              enableConfetti={false}
+              enablePurrParticles
+            />
+          </motion.button>
+
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-lg">
               <BrandLockup layout="horizontal" />
@@ -684,8 +746,16 @@ export function LandingPage() {
                 <>
                   <Link
                     to="/simulasi"
-                    onMouseEnter={() => prefetchRoute('/simulasi')}
-                    onFocus={() => prefetchRoute('/simulasi')}
+                    onMouseEnter={() => {
+                      prefetchRoute('/simulasi');
+                      setFooterCtaHover(true);
+                    }}
+                    onMouseLeave={() => setFooterCtaHover(false)}
+                    onFocus={() => {
+                      prefetchRoute('/simulasi');
+                      setFooterCtaHover(true);
+                    }}
+                    onBlur={() => setFooterCtaHover(false)}
                     className="skd-tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
                   >
                     <span>Pilih Paket Tryout</span>
@@ -704,8 +774,16 @@ export function LandingPage() {
                 <>
                   <Link
                     to={registerLink}
-                    onMouseEnter={() => prefetchRoute('/auth')}
-                    onFocus={() => prefetchRoute('/auth')}
+                    onMouseEnter={() => {
+                      prefetchRoute('/auth');
+                      setFooterCtaHover(true);
+                    }}
+                    onMouseLeave={() => setFooterCtaHover(false)}
+                    onFocus={() => {
+                      prefetchRoute('/auth');
+                      setFooterCtaHover(true);
+                    }}
+                    onBlur={() => setFooterCtaHover(false)}
                     className="skd-tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
                   >
                     <span>Daftar Gratis &amp; Mulai</span>

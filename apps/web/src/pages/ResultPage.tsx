@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
@@ -18,6 +18,7 @@ import {
 import { CATEGORY_LABELS, CATEGORIES, parseOptionRationale, type Category } from '@skd/shared';
 import { apiFetch, getFriendlyErrorMessage, resolveMediaUrl } from '../api/client';
 import type { SessionResultResponse, SessionReviewResponse } from '../api/types';
+import { MochiCharacter } from '../components/mascot/MochiCharacter';
 import { DUR_FAST, EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { RichContent } from '../components/ui/RichContent';
 import { useAuth } from '../context/AuthContext';
@@ -27,6 +28,22 @@ export function ResultPage() {
   const { user } = useAuth();
   const [selectedOrder, setSelectedOrder] = useState<number>(1);
   const [previewCategoryFilter, setPreviewCategoryFilter] = useState<'ALL' | Category>('ALL');
+  const [mochiPurr, setMochiPurr] = useState(false);
+  const [mochiNonce, setMochiNonce] = useState(0);
+  const purrTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    };
+  }, []);
+
+  const handleResultMochiClick = () => {
+    setMochiPurr(true);
+    setMochiNonce((n) => n + 1);
+    if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    purrTimerRef.current = window.setTimeout(() => setMochiPurr(false), 1400);
+  };
 
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['session-result', sessionId],
@@ -139,45 +156,69 @@ export function ResultPage() {
           }`}
         >
           <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide">
-                  {data.mode === 'full_cat'
-                    ? 'Tryout Penuh'
-                    : data.mode === 'mini_tryout'
-                      ? 'Tryout Cepat'
-                      : 'Latihan'}
-                </span>
-                {ruleSnapshot.editionLabel && (
-                  <span className="rounded-md bg-white/25 px-2.5 py-1 text-[11px] font-bold">
-                    {ruleSnapshot.editionLabel}
+            <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+              <button
+                type="button"
+                onClick={handleResultMochiClick}
+                aria-label="Mochi merayakan atau menyemangati hasil tryout kamu"
+                className="shrink-0 cursor-pointer rounded-2xl bg-white/15 p-1 backdrop-blur-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <MochiCharacter
+                  size="sm"
+                  mood={
+                    mochiPurr
+                      ? 'purr'
+                      : scores.passedOverall === true
+                        ? 'celebrate'
+                        : scores.passedOverall === false
+                          ? 'encourage'
+                          : 'wave'
+                  }
+                  nonce={mochiNonce}
+                  enableConfetti={scores.passedOverall === true}
+                  enablePurrParticles
+                />
+              </button>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide">
+                    {data.mode === 'full_cat'
+                      ? 'Tryout Penuh'
+                      : data.mode === 'mini_tryout'
+                        ? 'Tryout Cepat'
+                        : 'Latihan'}
                   </span>
-                )}
-                {data.status === 'auto_submitted' && (
-                  <span className="rounded-md bg-amber-400/90 px-2.5 py-1 text-[11px] font-bold text-amber-950">
-                    Waktu Habis
-                  </span>
-                )}
-              </div>
-              <h1 className="mt-2.5 break-words text-xl font-extrabold sm:mt-3 sm:text-3xl">
-                {ruleSnapshot.ruleName}
-              </h1>
-
-              {scores.passedOverall !== null && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white/20 px-3 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 sm:text-sm">
-                  {scores.passedOverall ? (
-                    <>
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-200 sm:h-5 sm:w-5" />
-                      Lulus Nilai Minimal
-                    </>
-                  ) : (
-                    <>
-                      <XCircle className="h-4 w-4 shrink-0 text-white sm:h-5 sm:w-5" />
-                      Belum Lulus
-                    </>
+                  {ruleSnapshot.editionLabel && (
+                    <span className="rounded-md bg-white/25 px-2.5 py-1 text-[11px] font-bold">
+                      {ruleSnapshot.editionLabel}
+                    </span>
+                  )}
+                  {data.status === 'auto_submitted' && (
+                    <span className="rounded-md bg-amber-400/90 px-2.5 py-1 text-[11px] font-bold text-amber-950">
+                      Waktu Habis
+                    </span>
                   )}
                 </div>
-              )}
+                <h1 className="mt-2.5 break-words text-xl font-extrabold sm:mt-3 sm:text-3xl">
+                  {ruleSnapshot.ruleName}
+                </h1>
+
+                {scores.passedOverall !== null && (
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-xl bg-white/20 px-3 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 sm:text-sm">
+                    {scores.passedOverall ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-200 sm:h-5 sm:w-5" />
+                        Lulus Nilai Minimal
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-4 w-4 shrink-0 text-white sm:h-5 sm:w-5" />
+                        Belum Lulus
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="w-full shrink-0 rounded-2xl bg-white/15 px-5 py-3.5 text-center backdrop-blur-xs sm:w-auto sm:px-6 sm:py-4">

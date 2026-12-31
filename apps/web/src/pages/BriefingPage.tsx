@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
@@ -17,6 +17,7 @@ import {
 import { CATEGORY_LABELS, type Category } from '@skd/shared';
 import { apiFetch, getFriendlyErrorMessage } from '../api/client';
 import type { ActiveRulesResponse, TryoutPackagesResponse } from '../api/types';
+import { MochiCharacter } from '../components/mascot/MochiCharacter';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
@@ -30,6 +31,23 @@ export function BriefingPage() {
 
   const [wantFullscreen, setWantFullscreen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [startHover, setStartHover] = useState(false);
+  const [mochiPurr, setMochiPurr] = useState(false);
+  const [mochiNonce, setMochiNonce] = useState(0);
+  const purrTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    };
+  }, []);
+
+  const handleBriefingMochiClick = () => {
+    setMochiPurr(true);
+    setMochiNonce((n) => n + 1);
+    if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    purrTimerRef.current = window.setTimeout(() => setMochiPurr(false), 1400);
+  };
 
   const requestedPackageId = resolvedMode === 'full_cat' ? searchParams.get('package') : null;
 
@@ -255,9 +273,25 @@ export function BriefingPage() {
         {/* Single Prominent Primary Action Card */}
         {rule && (
           <div className="mt-5 space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
-            <p className="text-sm text-slate-700">
-              Jawaban tersimpan otomatis. Klik Selesai kalau semua soal sudah diisi, atau otomatis terkirim pas waktu habis.
-            </p>
+            <div className="flex items-center gap-3.5">
+              <button
+                type="button"
+                onClick={handleBriefingMochiClick}
+                aria-label="Mochi menyemangati sebelum mulai tryout"
+                className="shrink-0 cursor-pointer rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <MochiCharacter
+                  size="sm"
+                  mood={mochiPurr ? 'purr' : startHover ? 'wave' : 'focus'}
+                  nonce={mochiNonce}
+                  enableConfetti={false}
+                  enablePurrParticles
+                />
+              </button>
+              <p className="text-sm text-slate-700">
+                Jawaban tersimpan otomatis. Klik Selesai kalau semua soal sudah diisi, atau otomatis terkirim pas waktu habis.
+              </p>
+            </div>
 
             {isBankSmallerThanTarget && (
               <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950">
@@ -299,6 +333,10 @@ export function BriefingPage() {
               <button
                 type="button"
                 disabled={isLoading || startMutation.isPending}
+                onMouseEnter={() => setStartHover(true)}
+                onMouseLeave={() => setStartHover(false)}
+                onFocus={() => setStartHover(true)}
+                onBlur={() => setStartHover(false)}
                 onClick={() => startMutation.mutate()}
                 className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-7 py-3 text-sm font-bold text-white shadow-md shadow-indigo-700/20 hover:bg-indigo-800 disabled:opacity-60 sm:w-auto"
               >

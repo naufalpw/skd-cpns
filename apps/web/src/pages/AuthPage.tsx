@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, Info, LogIn, UserPlus } from 'lucide-react';
 import { getFriendlyErrorMessage } from '../api/client';
+import { MochiCharacter, type MochiMood } from '../components/mascot/MochiCharacter';
 import { BrandLockup } from '../components/ui/BrandLogo';
 import { EASE_OUT, SlidingPill } from '../components/ui/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
@@ -21,10 +22,39 @@ export function AuthPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [focusedField, setFocusedField] = useState<'none' | 'text' | 'password'>('none');
+  const [mochiPurr, setMochiPurr] = useState(false);
+  const [mochiNonce, setMochiNonce] = useState(0);
+  const purrTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setTab(requestedTab);
   }, [requestedTab]);
+
+  useEffect(() => {
+    return () => {
+      if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    };
+  }, []);
+
+  const authMochiMood: MochiMood =
+    focusedField === 'password'
+      ? 'coverEyes'
+      : mochiPurr
+        ? 'purr'
+        : error
+          ? 'oops'
+          : focusedField === 'text'
+            ? 'curious'
+            : 'idle';
+
+  const handleAuthMochiClick = () => {
+    if (focusedField === 'password') return;
+    setMochiPurr(true);
+    setMochiNonce((n) => n + 1);
+    if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    purrTimerRef.current = window.setTimeout(() => setMochiPurr(false), 1400);
+  };
 
   const rawNext = searchParams.get('next') || '/';
   // Strictly allow only same-origin relative paths (blocks protocol-relative //evil.com)
@@ -63,13 +93,39 @@ export function AuthPage() {
     <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center px-3.5 py-8 sm:px-4 sm:py-12">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50 sm:p-7">
         <div className="flex flex-col items-center text-center">
-          <BrandLockup layout="stacked" />
-          <h1 className="mt-5 text-lg font-extrabold text-slate-900">
+          <BrandLockup layout="horizontal" />
+          <motion.button
+            type="button"
+            onClick={handleAuthMochiClick}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label="Mochi menemani kamu masuk atau daftar"
+            className="mt-4 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          >
+            <MochiCharacter
+              size="md"
+              mood={authMochiMood}
+              nonce={mochiNonce}
+              enableConfetti={false}
+              enablePurrParticles
+            />
+          </motion.button>
+          <div className="mt-1 min-h-[1.125rem] text-[11px] font-medium text-slate-500" aria-live="polite">
+            {focusedField === 'password' ? (
+              <span className="font-semibold text-[#2563EB]">
+                Mochi tutup mata dulu biar password kamu aman.
+              </span>
+            ) : mochiPurr ? (
+              <span className="font-semibold text-[#EA580C]">
+                Hehe, semangat belajarnya ya!
+              </span>
+            ) : (
+              <span>Buka tryout SKD, SKB, materi, dan riwayat skor kamu.</span>
+            )}
+          </div>
+          <h1 className="mt-2.5 text-lg font-extrabold text-slate-900">
             {tab === 'login' ? 'Masuk' : 'Daftar Gratis'}
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            Buka tryout SKD, SKB, materi, dan riwayat skor kamu.
-          </p>
         </div>
 
         {authRequiredNotice && (
@@ -157,6 +213,8 @@ export function AuthPage() {
                     minLength={2}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    onFocus={() => setFocusedField('text')}
+                    onBlur={() => setFocusedField('none')}
                     placeholder="Nama lengkap"
                     className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                   />
@@ -175,6 +233,8 @@ export function AuthPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onFocus={() => setFocusedField('text')}
+              onBlur={() => setFocusedField('none')}
               placeholder="nama@email.com"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
@@ -191,6 +251,8 @@ export function AuthPage() {
               minLength={tab === 'register' ? 8 : 1}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onFocus={() => setFocusedField('password')}
+              onBlur={() => setFocusedField('none')}
               placeholder={tab === 'register' ? 'Min. 8 karakter' : 'Password'}
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />

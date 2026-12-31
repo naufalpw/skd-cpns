@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -15,12 +16,29 @@ import {
 } from 'lucide-react';
 import { apiFetch, getFriendlyErrorMessage } from '../api/client';
 import type { SkbResultResponse } from '../api/types';
+import { MochiCharacter } from '../components/mascot/MochiCharacter';
 import { SkeletonBlock } from '../components/ui/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 
 export function SkbResultPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const { user, isLoading: authLoading } = useAuth();
+  const [mochiPurr, setMochiPurr] = useState(false);
+  const [mochiNonce, setMochiNonce] = useState(0);
+  const purrTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    };
+  }, []);
+
+  const handleSkbMochiClick = () => {
+    setMochiPurr(true);
+    setMochiNonce((n) => n + 1);
+    if (purrTimerRef.current) window.clearTimeout(purrTimerRef.current);
+    purrTimerRef.current = window.setTimeout(() => setMochiPurr(false), 1400);
+  };
 
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['skb-session-result', sessionId],
@@ -105,19 +123,35 @@ export function SkbResultPage() {
       {/* Main Score Banner */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-col justify-between gap-5 bg-gradient-to-r from-indigo-700 to-indigo-900 px-5 py-6 text-white sm:flex-row sm:items-center sm:px-8 sm:py-7">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-white/20 px-2.5 py-0.5 text-xs font-bold">
-                {data.scoreLabel}
-              </span>
-              <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-xs font-semibold">
-                {data.status === 'auto_submitted' ? 'Waktu Habis (Otomatis)' : 'Selesai'}
-              </span>
+          <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={handleSkbMochiClick}
+              aria-label="Mochi merayakan atau menyemangati hasil tryout SKB kamu"
+              className="shrink-0 cursor-pointer rounded-2xl bg-white/15 p-1 backdrop-blur-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <MochiCharacter
+                size="sm"
+                mood={mochiPurr ? 'purr' : percent >= 70 ? 'celebrate' : 'encourage'}
+                nonce={mochiNonce}
+                enableConfetti={percent >= 70}
+                enablePurrParticles
+              />
+            </button>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-white/20 px-2.5 py-0.5 text-xs font-bold">
+                  {data.scoreLabel}
+                </span>
+                <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-xs font-semibold">
+                  {data.status === 'auto_submitted' ? 'Waktu Habis (Otomatis)' : 'Selesai'}
+                </span>
+              </div>
+              <h1 className="mt-2.5 text-xl font-extrabold sm:text-2xl">
+                {data.packageTitle} · {data.positionLabel}
+              </h1>
+              <p className="mt-1 text-xs text-indigo-100 sm:text-sm">{data.agencyName}</p>
             </div>
-            <h1 className="mt-2.5 text-xl font-extrabold sm:text-2xl">
-              {data.packageTitle} · {data.positionLabel}
-            </h1>
-            <p className="mt-1 text-xs text-indigo-100 sm:text-sm">{data.agencyName}</p>
           </div>
 
           <div className="shrink-0 rounded-2xl bg-white/15 px-6 py-4 text-center backdrop-blur-sm">

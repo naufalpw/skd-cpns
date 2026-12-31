@@ -32,14 +32,14 @@ export function isRetryableApiError(err: unknown): boolean {
 
 export function getFriendlyErrorMessage(
   err: unknown,
-  fallback = 'Terjadi kesalahan. Silakan coba lagi.',
+  fallback = 'Ada kendala nih. Coba lagi ya.',
 ): string {
   if (err instanceof ApiError && err.message) {
     return err.message;
   }
   if (err instanceof Error && err.message) {
     if (/failed to fetch|networkerror|load failed/i.test(err.message)) {
-      return 'Koneksi internet terputus. Periksa jaringan Anda lalu coba lagi.';
+      return 'Internet kamu lagi putus. Cek koneksi dulu lalu coba lagi ya.';
     }
     return err.message;
   }
@@ -63,16 +63,16 @@ export interface ApiFetchOptions extends RequestInit {
 }
 
 function fallbackStatusMessage(status: number): string {
-  if (status === 401) return 'Sesi login Anda sudah berakhir. Silakan masuk kembali.';
-  if (status === 403) return 'Anda tidak memiliki akses untuk tindakan ini.';
-  if (status === 404) return 'Data yang diminta tidak ditemukan.';
-  if (status === 408) return 'Permintaan melebihi batas waktu. Silakan coba lagi.';
+  if (status === 401) return 'Sesi login kamu sudah habis. Masuk lagi ya.';
+  if (status === 403) return 'Kamu nggak punya akses buat tindakan ini.';
+  if (status === 404) return 'Data yang dicari nggak ketemu.';
+  if (status === 408) return 'Permintaan kelamaan nih. Coba lagi ya.';
   if (status === 413) return 'Ukuran data atau file melebihi batas maksimum.';
-  if (status === 429) return 'Terlalu banyak permintaan. Coba lagi dalam beberapa detik.';
+  if (status === 429) return 'Terlalu banyak permintaan. Tunggu beberapa detik lalu coba lagi ya.';
   if (status === 502 || status === 503 || status === 504) {
-    return 'Server sedang sibuk atau memulai ulang. Silakan coba beberapa saat lagi.';
+    return 'Server lagi sibuk atau baru mulai ulang. Coba sebentar lagi ya.';
   }
-  if (status >= 500) return 'Terjadi gangguan sementara pada server. Silakan coba lagi.';
+  if (status >= 500) return 'Server lagi gangguan sebentar. Coba lagi ya.';
   return `Permintaan gagal (${status}).`;
 }
 
@@ -119,7 +119,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       throw new ApiError(
         408,
         'TIMEOUT',
-        'Permintaan melebihi batas waktu. Periksa koneksi Anda lalu coba lagi.',
+        'Permintaan kelamaan nih. Cek koneksi kamu lalu coba lagi ya.',
         undefined,
         { retryable: true },
       );
@@ -132,8 +132,8 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       0,
       'NETWORK_ERROR',
       isOffline
-        ? 'Koneksi internet terputus. Periksa jaringan Anda lalu coba lagi.'
-        : 'Tidak dapat terhubung ke server. Periksa koneksi Anda lalu coba lagi.',
+        ? 'Internet kamu lagi putus. Cek koneksi dulu lalu coba lagi ya.'
+        : 'Belum bisa nyambung ke server. Cek koneksi kamu lalu coba lagi ya.',
       undefined,
       { retryable: true },
     );

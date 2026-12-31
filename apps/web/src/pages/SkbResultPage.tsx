@@ -35,7 +35,7 @@ export function SkbResultPage() {
           <AlertCircle className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-lg font-bold text-slate-900">Perlu Masuk Akun</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk melihat hasil simulasi SKB milik Anda.
+            Masuk dulu ya buat lihat hasil tryout SKB kamu.
           </p>
           <div className="mt-5 flex justify-center gap-2.5">
             <Link
@@ -111,7 +111,7 @@ export function SkbResultPage() {
                 {data.scoreLabel}
               </span>
               <span className="rounded-md bg-white/15 px-2.5 py-0.5 text-xs font-semibold">
-                {data.status === 'auto_submitted' ? 'Waktu Habis (Otomatis)' : 'Dikumpulkan'}
+                {data.status === 'auto_submitted' ? 'Waktu Habis (Otomatis)' : 'Selesai'}
               </span>
             </div>
             <h1 className="mt-2.5 text-xl font-extrabold sm:text-2xl">
@@ -197,7 +197,7 @@ export function SkbResultPage() {
 
           <p className="inline-flex items-center gap-1.5 text-xs text-slate-500">
             <Info className="h-3.5 w-3.5 shrink-0" />
-            Skor latihan aplikasi · bukan penentu kelulusan resmi BKN.
+            Ini nilai latihan ya, bukan penentu kelulusan resmi BKN.
           </p>
         </div>
       </div>

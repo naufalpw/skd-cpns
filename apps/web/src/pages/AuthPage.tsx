@@ -53,7 +53,7 @@ export function AuthPage() {
         navigate(nextUrl);
       }
     } catch (err) {
-      setError(getFriendlyErrorMessage(err, 'Terjadi kesalahan. Silakan coba lagi.'));
+      setError(getFriendlyErrorMessage(err, 'Ada kendala nih. Coba lagi sebentar ya.'));
     } finally {
       setSubmitting(false);
     }
@@ -68,14 +68,14 @@ export function AuthPage() {
             {tab === 'login' ? 'Masuk' : 'Daftar Gratis'}
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            Tryout SKD, SKB, materi, dan riwayat.
+            Buka tryout SKD, SKB, materi, dan riwayat skor kamu.
           </p>
         </div>
 
         {authRequiredNotice && (
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/90 px-3.5 py-2.5 text-xs text-blue-900">
             <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
-            <span>Masuk atau daftar untuk membuka halaman ini.</span>
+            <span>Masuk atau daftar dulu ya buat buka halaman ini.</span>
           </div>
         )}
 

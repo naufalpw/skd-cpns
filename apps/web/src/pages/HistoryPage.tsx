@@ -116,7 +116,7 @@ export function HistoryPage() {
           <ShieldAlert className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-xl font-bold text-slate-900">Perlu Masuk</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk melihat riwayat dan tren skor.
+            Masuk dulu ya buat lihat riwayat dan tren skor kamu.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
@@ -129,7 +129,7 @@ export function HistoryPage() {
               to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700"
             >
-              Simulasi Singkat
+              Tryout Cepat
             </Link>
           </div>
         </div>
@@ -260,7 +260,7 @@ export function HistoryPage() {
                   Belum ada riwayat simulasi SKB.
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  Mulai salah satu paket Tryout SKB untuk melatih kompetensi jabatan dengan timer server.
+                  Coba salah satu paket Tryout SKB pakai timer otomatis buat latihan sesuai jabatan kamu.
                 </p>
                 <Link
                   to="/simulasi?type=skb"
@@ -288,7 +288,7 @@ export function HistoryPage() {
                         {row.status === 'in_progress' ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                             <Clock className="h-3 w-3" />
-                            Sedang Berjalan
+                            Belum Selesai
                           </span>
                         ) : row.status === 'auto_submitted' ? (
                           <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
@@ -320,7 +320,7 @@ export function HistoryPage() {
                           className="skd-tap inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400"
                         >
                           <Play className="h-3.5 w-3.5 fill-current" />
-                          Lanjutkan Simulasi
+                          Lanjut Kerjakan
                         </Link>
                       ) : (
                         <>
@@ -497,7 +497,7 @@ export function HistoryPage() {
                 to="/briefing/mini_tryout"
                 className="mt-3 text-xs font-bold text-indigo-700 hover:underline"
               >
-                Mulai Simulasi Singkat →
+                Mulai Tryout Cepat →
               </Link>
             </div>
           ) : (
@@ -710,7 +710,7 @@ export function HistoryPage() {
                     <div className="shrink-0">
                       {row.status === 'in_progress' ? (
                         <span className="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                          Berlangsung
+                          Belum Selesai
                         </span>
                       ) : row.passedOverall === true ? (
                         <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
@@ -761,7 +761,7 @@ export function HistoryPage() {
                         to={`/exam/${row.id}`}
                         className="flex w-full items-center justify-center rounded-lg bg-indigo-700 px-3 py-2 text-xs font-bold text-white"
                       >
-                        Lanjutkan
+                        Lanjut Kerjakan
                       </Link>
                     ) : (
                       <div className="grid grid-cols-2 gap-2">
@@ -830,7 +830,7 @@ export function HistoryPage() {
                       <td className="whitespace-nowrap px-2.5 py-3.5">
                         {row.status === 'in_progress' ? (
                           <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
-                            Berlangsung
+                            Belum Selesai
                           </span>
                         ) : row.passedOverall === true ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
@@ -852,7 +852,7 @@ export function HistoryPage() {
                             to={`/exam/${row.id}`}
                             className="rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-bold text-white"
                           >
-                            Lanjutkan
+                            Lanjut Kerjakan
                           </Link>
                         ) : (
                           <div className="inline-flex gap-2">

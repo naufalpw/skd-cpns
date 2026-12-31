@@ -463,7 +463,7 @@ export function LearningPage() {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold">
               <span className="inline-flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
-                <span>Acuan historis 2024 · diperiksa {position.asOf}</span>
+                <span>Referensi kisi-kisi 2024 · dicek {position.asOf}</span>
               </span>
               <span className="shrink-0 font-bold text-indigo-800 hover:underline">
                 Sumber ({position.sources.length})
@@ -478,7 +478,7 @@ export function LearningPage() {
                       {src.verificationStatus === 'verified'
                         ? 'Terverifikasi'
                         : src.verificationStatus === 'historical'
-                          ? 'Acuan Historis'
+                          ? 'Referensi 2024'
                           : 'Perlu Verifikasi'}
                     </span>
                     {isSafeExternalHttpUrl(src.url) ? (
@@ -533,7 +533,7 @@ export function LearningPage() {
               className="font-bold text-indigo-700 hover:underline"
               to={`/materi?tab=skb&agency=${encodeURIComponent(agency.id)}&position=${encodeURIComponent(position.id)}`}
             >
-              Pengayaan instansi &amp; statistik lengkap →
+              Materi tambahan instansi &amp; statistik lengkap →
             </Link>
           </div>
         </>
@@ -609,7 +609,7 @@ export function LearningPage() {
                   quizId={`${position.id}-${skbModule.id}`}
                   scopeKey={`skb:primary:${position.id}`}
                   title={`Kuis Submateri · ${skbModule.title}`}
-                  subtitle="Soal khusus submateri ini. Jawaban tersimpan otomatis ke progres latihan Anda."
+                  subtitle="Soal khusus submateri ini. Jawaban otomatis tersimpan di progres latihan kamu."
                   modules={[skbModule]}
                   questions={position.miniQuiz.filter((item) => item.moduleId === skbModule.id)}
                   moduleFilter={null}
@@ -624,7 +624,7 @@ export function LearningPage() {
                     </h2>
                     <p className="mt-0.5 text-xs text-indigo-900/80">
                       {position.miniQuiz.filter((item) => item.moduleId === skbModule.id).length}{' '}
-                      soal latihan orisinal lengkap dengan pembahasan.
+                      soal latihan baru lengkap sama pembahasannya.
                     </p>
                   </div>
                   <button
@@ -892,7 +892,7 @@ function SkdSubmaterialQuizSection({
       >
         <h3 className="text-base font-extrabold text-slate-900">Ulang Kuis Submateri?</h3>
         <p className="mt-2 text-sm text-slate-600">
-          Jawaban Anda pada kuis <strong>{moduleTitle}</strong> akan dihapus agar Anda bisa mencoba lagi dari awal.
+          Jawaban kamu di kuis <strong>{moduleTitle}</strong> bakal direset biar bisa coba lagi dari awal.
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <button

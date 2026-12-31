@@ -489,7 +489,7 @@ export function BrandMascot({
                 {streak} benar beruntun
               </span>
             ) : (
-              <span className="text-[10px] font-medium text-slate-400">Ketuk untuk tips</span>
+              <span className="text-[10px] font-medium text-slate-400">Klik buat tips</span>
             )}
           </div>
           <AnimatePresence mode="wait">

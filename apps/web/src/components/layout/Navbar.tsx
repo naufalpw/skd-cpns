@@ -24,8 +24,8 @@ import { EASE_OUT, SkeletonBlock, SlidingPill } from '../ui/MotionPrimitives';
 
 const GUEST_SECTION_LINKS = [
   { id: 'coba-soal', label: 'Coba Soal', icon: Sparkles },
-  { id: 'pratinjau-cat', label: 'Pratinjau CAT', icon: MonitorPlay },
-  { id: 'penilaian', label: 'Penilaian', icon: Calculator },
+  { id: 'pratinjau-cat', label: 'Lihat Tampilan', icon: MonitorPlay },
+  { id: 'penilaian', label: 'Nilai Minimal', icon: Calculator },
 ] as const;
 
 export function Navbar() {

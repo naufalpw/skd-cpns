@@ -38,7 +38,7 @@ export function NetworkStatusBanner() {
         >
           <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold text-amber-950">
             <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-700" />
-            <span>Koneksi internet terputus. Beberapa fitur akan otomatis pulih saat online.</span>
+            <span>Internet kamu lagi putus. Tenang, nanti otomatis tersambung lagi pas online.</span>
           </div>
         </motion.div>
       )}

@@ -182,7 +182,7 @@ export function SkbExamPage() {
     if (!sessionId || !initialized || flushingRef.current) return;
     if (!navigator.onLine) {
       setSyncStatus('offline');
-      setSyncMessage('Koneksi terputus. Jawaban disimpan sementara dan akan dikirim saat tersambung.');
+      setSyncMessage('Internet lagi putus. Jawaban kamu disimpan sementara dan dikirim otomatis pas online.');
       return;
     }
 
@@ -244,11 +244,11 @@ export function SkbExamPage() {
       }
       if (!navigator.onLine) {
         setSyncStatus('offline');
-        setSyncMessage('Koneksi terputus. Jawaban menunggu jaringan kembali.');
+        setSyncMessage('Internet lagi putus. Jawaban kamu disimpan sementara dan dikirim otomatis pas online.');
       } else {
         setSyncStatus('error');
         setSyncMessage(
-          getFriendlyErrorMessage(err, 'Gagal menyimpan jawaban ke server. Ketuk Coba Lagi.'),
+          getFriendlyErrorMessage(err, 'Gagal simpan jawaban ke server. Klik Coba Lagi ya.'),
         );
       }
     } finally {
@@ -275,7 +275,7 @@ export function SkbExamPage() {
         navigate(`/simulasi/skb/${sessionId}/result`, { replace: true });
         return;
       }
-      setSubmitError(getFriendlyErrorMessage(err, 'Gagal mengumpulkan jawaban. Silakan coba lagi.'));
+      setSubmitError(getFriendlyErrorMessage(err, 'Gagal kirim jawaban. Coba lagi ya.'));
     },
   });
 
@@ -300,7 +300,7 @@ export function SkbExamPage() {
     };
     const onOffline = () => {
       setSyncStatus('offline');
-      setSyncMessage('Koneksi terputus. Jawaban menunggu jaringan kembali.');
+      setSyncMessage('Internet lagi putus. Jawaban kamu disimpan sementara dan dikirim otomatis pas online.');
     };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible' && sessionId) {
@@ -347,11 +347,11 @@ export function SkbExamPage() {
 
       if (nextRemaining <= 300 && nextRemaining > 60 && !warned5Ref.current) {
         warned5Ref.current = true;
-        setWarningToast('Waktu tersisa 5 menit. Periksa kembali jawaban Anda.');
+        setWarningToast('Sisa waktu 5 menit lagi, cek lagi jawaban kamu ya.');
         window.setTimeout(() => setWarningToast(null), 6000);
       } else if (nextRemaining <= 60 && nextRemaining > 0 && !warned1Ref.current) {
         warned1Ref.current = true;
-        setWarningToast('Waktu tersisa kurang dari 1 menit. Sesi akan dikumpulkan otomatis.');
+        setWarningToast('Sisa waktu kurang dari 1 menit. Jawaban bakal terkirim otomatis ya.');
         window.setTimeout(() => setWarningToast(null), 6000);
       }
 
@@ -521,7 +521,7 @@ export function SkbExamPage() {
           <AlertCircle className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-lg font-bold text-slate-900">Perlu Masuk Akun</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk dengan akun pemilik sesi untuk melanjutkan simulasi SKB ini.
+            Masuk pakai akun kamu dulu ya buat lanjutin tryout SKB ini.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
@@ -552,7 +552,7 @@ export function SkbExamPage() {
             <p className="mt-2 text-sm text-slate-600">
               {getFriendlyErrorMessage(
                 loadError,
-                'Sesi tidak ditemukan atau bukan milik akun Anda.',
+                'Sesi nggak ketemu atau bukan milik akun kamu.',
               )}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
@@ -827,7 +827,7 @@ export function SkbExamPage() {
 
         {storageBlocked && (
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs text-slate-600">
-            Penyimpanan browser dibatasi, namun jawaban tetap dikirim langsung ke server selama koneksi aktif.
+            Penyimpanan browser lagi dibatasi, tapi tenang — jawaban kamu tetap dikirim langsung ke server selama online.
           </div>
         )}
       </div>
@@ -942,7 +942,7 @@ export function SkbExamPage() {
                   className="skd-tap inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
                 >
                   <Send className="h-4 w-4" />
-                  Kumpulkan
+                  Selesai
                 </button>
               )}
             </div>
@@ -1003,7 +1003,7 @@ export function SkbExamPage() {
               className="skd-tap mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-800"
             >
               <Send className="h-4 w-4" />
-              Kumpulkan Jawaban
+              Selesai &amp; Kirim
             </button>
           </div>
         </aside>
@@ -1025,7 +1025,7 @@ export function SkbExamPage() {
             className="skd-tap inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-800"
           >
             <Send className="h-3.5 w-3.5" />
-            Kumpulkan
+            Selesai
           </button>
         </div>
       </div>
@@ -1059,7 +1059,7 @@ export function SkbExamPage() {
             className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-800"
           >
             <Send className="h-4 w-4" />
-            Kumpulkan Jawaban
+            Selesai &amp; Kirim
           </button>
         </div>
       </AnimatedDrawer>
@@ -1071,9 +1071,9 @@ export function SkbExamPage() {
         ariaLabel="Konfirmasi pengumpulan simulasi SKB"
         panelClassName="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
       >
-        <h2 className="text-lg font-extrabold text-slate-900">Kumpulkan Simulasi SKB?</h2>
+        <h2 className="text-lg font-extrabold text-slate-900">Selesai dan Kirim Jawaban?</h2>
         <p className="mt-1.5 text-sm text-slate-600">
-          Setelah dikumpulkan, jawaban dikunci dan Anda dapat melihat skor latihan serta pembahasan lengkap.
+          Kalau sudah dikirim, jawabannya nggak bisa diubah lagi ya. Skor latihan dan pembahasan langsung muncul setelah ini.
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center text-xs">
@@ -1100,7 +1100,7 @@ export function SkbExamPage() {
         {stats.empty > 0 && (
           <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
             <p className="font-bold">
-              Masih ada {stats.empty} soal yang belum dijawab. Anda tetap bisa mengumpulkan sekarang atau cek cepat nomor kosong berikut:
+              Masih ada {stats.empty} soal yang belum diisi. Kamu tetap bisa selesai sekarang atau cek cepat nomor kosongnya:
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {stats.emptyIndices.slice(0, 12).map((idx) => (
@@ -1149,12 +1149,12 @@ export function SkbExamPage() {
             {submitMutation.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Mengumpulkan...
+                Mengirim...
               </>
             ) : (
               <>
                 <Send className="h-4 w-4" />
-                Ya, Kumpulkan
+                Selesai &amp; Kirim
               </>
             )}
           </button>

@@ -351,7 +351,7 @@ export function CatExamPage() {
       navigate(`/exam/${sessionId}/result`, { replace: true });
     },
     onError: (err) => {
-      setSubmitError(getFriendlyErrorMessage(err, 'Gagal mengumpulkan ujian. Silakan coba lagi.'));
+      setSubmitError(getFriendlyErrorMessage(err, 'Gagal kirim jawaban. Coba lagi ya.'));
     },
   });
 
@@ -374,11 +374,11 @@ export function CatExamPage() {
       // Subtle warnings at 15 min (900s) and 5 min (300s)
       if (session.durationSeconds > 900 && rem <= 900 && rem > 300 && !warned15Ref.current) {
         warned15Ref.current = true;
-        setWarningToast('Sisa waktu 15 menit.');
+        setWarningToast('Sisa waktu 15 menit lagi ya.');
       }
       if (session.durationSeconds > 300 && rem <= 300 && rem > 0 && !warned5Ref.current) {
         warned5Ref.current = true;
-        setWarningToast('Sisa waktu 5 menit. Periksa soal kosong.');
+        setWarningToast('Sisa waktu 5 menit lagi, cek lagi ya kalau ada yang kosong.');
       }
 
       // Increment active reading seconds in ref (0 unnecessary re-renders / 0 API write spam)
@@ -536,7 +536,7 @@ export function CatExamPage() {
             <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
             <h1 className="mt-4 text-lg font-bold text-slate-900">Sesi Tidak Dapat Dimuat</h1>
             <p className="mt-2 text-sm text-slate-600">
-              {getFriendlyErrorMessage(loadError, 'Terjadi kesalahan memuat sesi ujian.')}
+              {getFriendlyErrorMessage(loadError, 'Sesi tryout lagi gagal dimuat. Coba lagi ya.')}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
               <button
@@ -622,7 +622,7 @@ export function CatExamPage() {
   const allAnswered = stats.empty === 0 && session.totalQuestions > 0;
   const canManualSubmit = allAnswered;
   const submitDisabledTooltip = allAnswered
-    ? 'Kumpulkan jawaban'
+    ? 'Selesai & kirim jawaban'
     : `Masih ada ${stats.empty} soal kosong`;
 
   const renderNumberGrid = (closeDrawerOnPick: boolean) => {
@@ -772,7 +772,7 @@ export function CatExamPage() {
               ) : (
                 <Lock className="h-3.5 w-3.5" />
               )}
-              Kumpulkan
+              Selesai
             </button>
           </div>
         </div>
@@ -1037,7 +1037,7 @@ export function CatExamPage() {
                   ) : (
                     <Lock className="h-3.5 w-3.5" />
                   )}
-                  Kumpulkan
+                  Selesai
                 </button>
               </div>
             </div>
@@ -1150,7 +1150,7 @@ export function CatExamPage() {
                   ) : (
                     <Lock className="h-3.5 w-3.5" />
                   )}
-                  Kumpulkan
+                  Selesai
                 </button>
               </div>
             </div>
@@ -1185,7 +1185,7 @@ export function CatExamPage() {
           ) : (
             <Lock className="h-3.5 w-3.5" />
           )}
-          Kumpulkan
+          Selesai
         </button>
       </div>
 
@@ -1227,9 +1227,9 @@ export function CatExamPage() {
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">Kumpulkan Jawaban?</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">Selesai dan Kirim Jawaban?</h2>
             <p className="mt-1 text-xs text-slate-600">
-              Jawaban tidak dapat diubah setelah dikumpulkan.
+              Kalau sudah dikirim, jawabannya nggak bisa diubah lagi ya.
             </p>
           </div>
           <button
@@ -1319,7 +1319,7 @@ export function CatExamPage() {
             className="skd-tap inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
           >
             <Send className="h-3.5 w-3.5" />
-            {submitMutation.isPending ? 'Menilai...' : 'Kumpulkan'}
+            {submitMutation.isPending ? 'Menghitung...' : 'Selesai & Kirim'}
           </button>
         </div>
       </AnimatedModal>

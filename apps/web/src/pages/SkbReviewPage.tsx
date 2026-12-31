@@ -57,7 +57,7 @@ export function SkbReviewPage() {
           <AlertCircle className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-lg font-bold text-slate-900">Perlu Masuk Akun</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk membuka pembahasan simulasi SKB milik Anda.
+            Masuk dulu ya buat buka pembahasan tryout SKB kamu.
           </p>
           <Link
             to={`/auth?next=${encodeURIComponent(`/simulasi/skb/${sessionId ?? ''}/review`)}`}

@@ -85,7 +85,7 @@ export function PracticePage() {
             <div>
               <h1 className="text-2xl font-extrabold text-slate-900">Latihan Soal SKB</h1>
               <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                Pembahasan langsung muncul setelah memilih jawaban.
+                Pembahasan langsung keluar habis kamu pilih jawaban.
               </p>
             </div>
             <Link
@@ -128,7 +128,7 @@ export function PracticePage() {
 
             <div className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-xs text-amber-950">
               <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
-              <span>Acuan historis 2024 · soal latihan orisinal.</span>
+              <span>Referensi kisi-kisi 2024 · soal latihan baru.</span>
             </div>
 
             {/* Distinct Competency vs Optional Institutional Enrichment Toggle */}
@@ -155,7 +155,7 @@ export function PracticePage() {
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
-                Pengayaan Instansi ({agency.supportingMaterial.optionalQuiz.length})
+                Materi Tambahan Instansi ({agency.supportingMaterial.optionalQuiz.length})
               </button>
             </div>
           </section>
@@ -166,13 +166,13 @@ export function PracticePage() {
             variant={supporting ? 'supporting' : 'primary'}
             title={
               supporting
-                ? `Pengayaan Instansi · ${agency.shortName}`
+                ? `Materi Tambahan Instansi · ${agency.shortName}`
                 : position.positionLabel
             }
             subtitle={
               supporting
                 ? 'Materi tambahan konteks kelembagaan (opsional).'
-                : 'Soal orisinal berbasis kisi-kisi jabatan.'
+                : 'Soal latihan baru sesuai kisi-kisi jabatan.'
             }
             modules={modules}
             questions={questions}

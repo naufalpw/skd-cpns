@@ -32,7 +32,7 @@ const PREVIEW_TABS: ReadonlyArray<{
   icon: typeof MonitorPlay;
 }> = [
   { id: 'cat', label: 'Ruang Ujian CAT', shortLabel: 'Ujian CAT', icon: MonitorPlay },
-  { id: 'scoring', label: 'Penilaian & Ambang Batas', shortLabel: 'Penilaian', icon: Calculator },
+  { id: 'scoring', label: 'Nilai & Kelulusan', shortLabel: 'Nilai', icon: Calculator },
   { id: 'review', label: 'Pembahasan Soal', shortLabel: 'Pembahasan', icon: FileCheck2 },
   { id: 'progress', label: 'Materi & Riwayat', shortLabel: 'Materi & Skor', icon: BarChart3 },
 ];
@@ -242,18 +242,18 @@ export function InteractivePlatformPreview({
     if (catTrack === 'skd') {
       if (emptyInDemo > 0) {
         setSubmitPreviewMsg(
-          `SKD: masih ada ${emptyInDemo} soal kosong. Kumpulkan saat 100% terjawab atau waktu habis.`,
+          `SKD: masih ada ${emptyInDemo} soal kosong. Klik Selesai pas semua sudah diisi atau waktu habis.`,
         );
       } else {
-        setSubmitPreviewMsg('Semua contoh terjawab. Klik Kumpulkan di ujian asli langsung menampilkan skor.');
+        setSubmitPreviewMsg('Semua contoh sudah diisi! Pas tryout asli, klik Selesai langsung keluar skornya.');
       }
       return;
     }
 
     if (emptyInDemo > 0) {
-      setSubmitPreviewMsg(`SKB: masih ada ${emptyInDemo} soal kosong — muncul konfirmasi sebelum dikumpulkan.`);
+      setSubmitPreviewMsg(`SKB: masih ada ${emptyInDemo} soal kosong — nanti muncul konfirmasi dulu sebelum dikirim.`);
     } else {
-      setSubmitPreviewMsg('Semua contoh SKB terjawab dan tersimpan di server.');
+      setSubmitPreviewMsg('Semua contoh SKB sudah diisi dan otomatis tersimpan.');
     }
   };
 
@@ -274,14 +274,14 @@ export function InteractivePlatformPreview({
       {/* Section Header */}
       <div className="flex flex-col gap-3.5">
         <h2 className="text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
-          Pratinjau Aplikasi
+          Tampilan Aplikasi
         </h2>
 
         {/* 4-Tab Bar (2x2 on narrow mobile, crisp single horizontal pill bar on sm+) */}
         <div
           id="penilaian"
           role="tablist"
-          aria-label="Pilih pratinjau fitur aplikasi"
+          aria-label="Pilih tampilan fitur aplikasi"
           className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:self-start"
         >
           {PREVIEW_TABS.map((tab) => {
@@ -333,13 +333,13 @@ export function InteractivePlatformPreview({
             <span className="ml-1 font-mono-timer text-[11px] font-semibold text-slate-500">
               {activeTab === 'cat'
                 ? catTrack === 'skd'
-                  ? 'Pratinjau · /exam/tryout-skd-01'
-                  : 'Pratinjau · /simulasi/skb/to-01'
+                  ? 'Contoh · /exam/tryout-skd-01'
+                  : 'Contoh · /simulasi/skb/to-01'
                 : activeTab === 'scoring'
-                  ? 'Pratinjau · /result (Kalkulator Skor)'
+                  ? 'Contoh · /result (Kalkulator Skor)'
                   : activeTab === 'review'
-                    ? 'Pratinjau · /review (Pembahasan)'
-                    : 'Pratinjau · /materi & /history'}
+                    ? 'Contoh · /review (Pembahasan)'
+                    : 'Contoh · /materi & /history'}
             </span>
           </div>
         </div>
@@ -391,7 +391,7 @@ export function InteractivePlatformPreview({
                     </div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200/70">
                       <Cloud className="h-3 w-3" />
-                      Tersimpan otomatis
+                      Otomatis tersimpan
                     </span>
                   </div>
 
@@ -406,7 +406,7 @@ export function InteractivePlatformPreview({
                       className="skd-tap inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#1D4ED8]"
                     >
                       <Send className="h-3 w-3" />
-                      Kumpulkan
+                      Selesai
                     </button>
                   </div>
                 </div>
@@ -597,7 +597,7 @@ export function InteractivePlatformPreview({
                   >
                     {(
                       [
-                        { id: 'skd', label: 'Skor SKD (Ambang Batas)' },
+                        { id: 'skd', label: 'Skor SKD (Nilai Minimal)' },
                         { id: 'skb', label: 'Skor Latihan SKB' },
                       ] as const
                     ).map((m) => (
@@ -715,7 +715,7 @@ export function InteractivePlatformPreview({
                                     : 'bg-rose-50 text-rose-700'
                                 }`}
                               >
-                                PG {item.pg}
+                                Min. {item.pg}
                               </span>
                             </span>
                           </div>
@@ -758,12 +758,12 @@ export function InteractivePlatformPreview({
                               ) : (
                                 <XCircle className="h-3.5 w-3.5" />
                               )}
-                              {skdPassed ? 'LULUS AMBANG BATAS' : 'BELUM MEMENUHI AMBANG BATAS'}
+                              {skdPassed ? 'LULUS NILAI MINIMAL' : 'BELUM LULUS NILAI MINIMAL'}
                             </span>
                             <p className="mt-2 text-xs opacity-85">
                               {skdPassed
-                                ? 'Semua subtes memenuhi batas lulus.'
-                                : 'Wajib memenuhi batas lulus di ketiga subtes.'}
+                                ? 'Semua subtes lolos nilai minimal.'
+                                : 'Ketiga subtes harus lolos nilai minimal semua ya.'}
                             </p>
                           </div>
                           <div className="text-right">
@@ -796,7 +796,7 @@ export function InteractivePlatformPreview({
                                     row.pass ? 'text-emerald-700' : 'text-rose-700'
                                   }`}
                                 >
-                                  {row.pass ? 'Memenuhi PG' : `Kurang ${row.pg - row.val} poin`}
+                                  {row.pass ? 'Lulus' : `Kurang ${row.pg - row.val} poin`}
                                 </span>
                               </div>
                               <div className="relative mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-100">
@@ -808,7 +808,7 @@ export function InteractivePlatformPreview({
                                 />
                                 <div
                                   aria-hidden="true"
-                                  title={`Ambang batas ${row.pg}`}
+                                  title={`Nilai minimal ${row.pg}`}
                                   className="absolute inset-y-0 w-0.5 bg-[#0F172A]/70"
                                   style={{ left: `${pgPct}%` }}
                                 />
@@ -872,7 +872,7 @@ export function InteractivePlatformPreview({
                         <div className="mt-1 font-mono-timer text-2xl font-extrabold text-rose-900">
                           {skbPreviewFormation === 'pranata' ? '4' : '5'}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-rose-800/80">Tersedia di filter Salah</div>
+                        <div className="mt-0.5 text-[11px] text-rose-800/80">Bisa dicek di filter Salah</div>
                       </div>
                       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                         <div className="text-[11px] font-bold text-slate-600">Kosong</div>
@@ -1180,7 +1180,7 @@ export function InteractivePlatformPreview({
                           strokeWidth="1.2"
                         />
                         <text x="298" y="77" textAnchor="end" fill="#64748B" fontSize="9" fontWeight="600">
-                          Target PG (311+)
+                          Target Min. (311+)
                         </text>
 
                         {/* Polyline connecting TO 1..5 */}
@@ -1244,7 +1244,7 @@ export function InteractivePlatformPreview({
                             : 'bg-rose-100 text-rose-800'
                         }`}
                       >
-                        {selectedSession.passed ? 'Lulus PG' : 'Belum Lulus'}
+                        {selectedSession.passed ? 'Lulus' : 'Belum Lulus'}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5 font-mono-timer text-[11px] font-semibold text-slate-700">

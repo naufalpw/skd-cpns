@@ -25,11 +25,11 @@ import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
 
 const MASCOT_TIPS: ReadonlyArray<string> = [
-  'Tekan A–E di keyboard agar jawab lebih cepat.',
-  'Soal TKP bernilai 1–5, jangan dikosongkan.',
-  'Buntu? Tekan R untuk tandai Ragu, lalu lanjut.',
-  'Target 2026: TWK 65 · TIU 80 · TKP 166.',
-  '10 paket SKD & 6 paket SKB siap dicoba.',
+  'Pakai tombol A–E di keyboard biar jawab lebih cepat.',
+  'Soal TKP ada nilainya semua (1–5), jadi jangan dikosongin ya.',
+  'Kalau bingung, tekan R buat tandai Ragu dulu lalu lanjut.',
+  'Nilai minimal 2026: TWK 65 · TIU 80 · TKP 166.',
+  'Ada 10 paket SKD & 6 paket SKB yang bisa langsung kamu coba.',
 ];
 
 export function LandingPage() {
@@ -213,7 +213,7 @@ export function LandingPage() {
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-blue-950 sm:px-6 lg:px-8">
               <div className="flex items-center gap-2">
                 <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                <span>Masuk atau daftar untuk membuka halaman tersebut.</span>
+                <span>Masuk atau daftar dulu ya buat buka halaman ini.</span>
               </div>
               <div className="flex items-center gap-2">
                 <Link
@@ -273,11 +273,11 @@ export function LandingPage() {
                 </div>
 
               <h1 className="mt-3.5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl">
-                Latihan CAT CPNS yang langsung terasa nyata.
+                Latihan CAT CPNS yang mirip tes aslinya.
               </h1>
 
               <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[#475569] sm:text-base">
-                Simulasi tryout SKD &amp; SKB bertimer server dengan pembahasan.
+                Coba tryout SKD &amp; SKB pakai timer otomatis, lengkap sama pembahasannya.
               </p>
 
               {/* 2 Clean Adaptive CTAs */}
@@ -320,7 +320,7 @@ export function LandingPage() {
                       className="skd-tap inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-white sm:w-auto"
                     >
                       <MonitorPlay className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                      Lihat Pratinjau CAT
+                      Lihat Tampilan CAT
                     </button>
                   </>
                 )}
@@ -439,7 +439,7 @@ export function LandingPage() {
                   Simulasi Tryout
                 </h2>
                 <p className="mt-1 text-xs text-[#64748B]">
-                  10 SKD (110 soal) · 6 SKB bertimer server.
+                  10 SKD (110 soal) · 6 SKB pakai timer otomatis.
                 </p>
               </div>
               <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
@@ -593,7 +593,7 @@ export function LandingPage() {
             ) : rulesError && !activeRules ? (
               <QueryErrorBanner
                 error={rulesError}
-                title="Gagal memuat info ambang batas SKD"
+                title="Gagal memuat info nilai minimal SKD"
                 onRetry={() => void refetchRules()}
                 retrying={fetchingRules}
               />
@@ -601,7 +601,7 @@ export function LandingPage() {
               <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold text-[#0F172A]">
-                    Ambang Batas SKD ({activeEditionLabel})
+                    Nilai Minimal SKD ({activeEditionLabel})
                   </span>
                   {editions.length > 1 && (
                     <div
@@ -633,21 +633,21 @@ export function LandingPage() {
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#475569]">
                   <span>
                     <strong className="font-bold text-[#0F172A]">TWK</strong>{' '}
-                    <span className="font-mono-timer">{twkCfg?.count ?? 30}</span> soal · PG{' '}
+                    <span className="font-mono-timer">{twkCfg?.count ?? 30}</span> soal · Min.{' '}
                     <strong className="font-mono-timer text-[#0F172A]">
                       {twkCfg?.passingGrade ?? 65}
                     </strong>
                   </span>
                   <span>
                     <strong className="font-bold text-[#0F172A]">TIU</strong>{' '}
-                    <span className="font-mono-timer">{tiuCfg?.count ?? 35}</span> soal · PG{' '}
+                    <span className="font-mono-timer">{tiuCfg?.count ?? 35}</span> soal · Min.{' '}
                     <strong className="font-mono-timer text-[#0F172A]">
                       {tiuCfg?.passingGrade ?? 80}
                     </strong>
                   </span>
                   <span>
                     <strong className="font-bold text-[#0F172A]">TKP</strong>{' '}
-                    <span className="font-mono-timer">{tkpCfg?.count ?? 45}</span> soal · PG{' '}
+                    <span className="font-mono-timer">{tkpCfg?.count ?? 45}</span> soal · Min.{' '}
                     <strong className="font-mono-timer text-[#0F172A]">
                       {tkpCfg?.passingGrade ?? 166}
                     </strong>
@@ -675,7 +675,7 @@ export function LandingPage() {
             <div className="max-w-lg">
               <BrandLockup layout="horizontal" />
               <p className="mt-3 text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
-                Latihan terukur hari ini, lebih tenang saat hari tes CAT.
+                Mulai latihan dari sekarang, biar lebih siap pas hari tes nanti.
               </p>
             </div>
 
@@ -708,7 +708,7 @@ export function LandingPage() {
                     onFocus={() => prefetchRoute('/auth')}
                     className="skd-tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
                   >
-                    <span>Daftar Gratis &amp; Mulai Coba</span>
+                    <span>Daftar Gratis &amp; Mulai</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
@@ -717,7 +717,7 @@ export function LandingPage() {
                     onFocus={() => prefetchRoute('/auth')}
                     className="skd-tap inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
                   >
-                    Masuk Akun
+                    Masuk
                   </Link>
                 </>
               )}
@@ -756,14 +756,14 @@ export function LandingPage() {
                     onClick={() => jumpToLandingSection('pratinjau-cat')}
                     className="cursor-pointer hover:text-[#0F172A]"
                   >
-                    Pratinjau CAT
+                    Lihat Tampilan
                   </button>
                   <button
                     type="button"
                     onClick={() => jumpToLandingSection('penilaian')}
                     className="cursor-pointer hover:text-[#0F172A]"
                   >
-                    Penilaian
+                    Nilai Minimal
                   </button>
                   <Link to={loginLink} className="font-semibold text-[#2563EB] hover:underline">
                     Masuk

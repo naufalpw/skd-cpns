@@ -617,11 +617,11 @@ export function SkbMiniQuizSection({
         >
           <h3 className="text-base font-extrabold text-slate-900">Ulang Latihan Ini?</h3>
           <p className="mt-2 text-sm text-slate-600">
-            Seluruh jawaban Anda ({allTrackScore.answered} soal) pada{' '}
-            <strong>{title}</strong> akan dihapus sehingga Anda dapat mengerjakan ulang dari awal.
+            Semua jawaban kamu ({allTrackScore.answered} soal) di{' '}
+            <strong>{title}</strong> bakal direset biar bisa coba lagi dari awal.
             {isSupporting
-              ? ' Progres kompetensi jabatan tidak terpengaruh.'
-              : ' Progres pengayaan instansi dan riwayat SKD tidak terpengaruh.'}
+              ? ' Progres kompetensi jabatan tetap aman.'
+              : ' Progres materi tambahan instansi dan riwayat SKD tetap aman.'}
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <button
@@ -1470,8 +1470,8 @@ export function StudyHubPage() {
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
             <div>
               <strong>Terpisah dari SKD:</strong> Materi kompetensi jabatan dan mini-kuis SKB di
-              bawah ini berdiri sendiri sehingga tidak mengubah bank soal, ambang batas, timer,
-              maupun riwayat simulasi SKD Anda.
+              bawah ini terpisah ya, jadi nggak ngubah bank soal, nilai minimal, timer,
+              maupun riwayat tryout SKD kamu.
             </div>
           </div>
 
@@ -1933,7 +1933,7 @@ export function StudyHubPage() {
               {filteredSkbModules.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
                   <p className="text-sm font-semibold text-slate-700">
-                    Tidak ada modul kompetensi yang cocok dengan pencarian Anda.
+                    Belum ada modul yang cocok sama pencarian kamu.
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     Coba kata kunci lain atau tampilkan kembali seluruh modul.
@@ -2252,10 +2252,10 @@ export function StudyHubPage() {
                           <Info className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
                           <div className="space-y-1 leading-relaxed">
                             <p>
-                              <strong>Catatan Pengayaan Opsional:</strong> Konten di bawah ini
+                              <strong>Catatan Materi Tambahan (Opsional):</strong> Konten di bawah ini
                               adalah pengetahuan umum instansi {selectedAgency.shortName}. Progres
-                              checklist dicatat <strong>terpisah</strong> dari persentase kesiapan
-                              kompetensi jabatan utama, dan soal tambahannya tidak dicampurkan ke
+                              checklist-nya dicatat <strong>terpisah</strong> dari kesiapan
+                              kompetensi jabatan utama, dan soal tambahannya nggak dicampur ke
                               Mini-Kuis Gabungan Jabatan.
                             </p>
                             <p className="text-[11px] text-slate-500">
@@ -2454,7 +2454,7 @@ export function StudyHubPage() {
                             quizId={`support-${supportingMaterial.id}`}
                             variant="supporting"
                             title={`Latihan Tambahan Instansi (Opsional) • ${selectedAgency.shortName}`}
-                            subtitle="Soal pengayaan konteks instansi saja — terpisah dari Mini-Kuis Gabungan Kompetensi Jabatan dan tidak memengaruhi riwayat SKD."
+                            subtitle="Soal tambahan konteks instansi aja — terpisah dari Mini-Kuis Gabungan Jabatan dan nggak memengaruhi riwayat SKD."
                             modules={supportingMaterial.modules}
                             questions={supportingMaterial.optionalQuiz}
                             moduleFilter={supportingQuizModFilter}

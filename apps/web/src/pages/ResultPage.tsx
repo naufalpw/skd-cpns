@@ -143,9 +143,9 @@ export function ResultPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide">
                   {data.mode === 'full_cat'
-                    ? 'Simulasi Penuh'
+                    ? 'Tryout Penuh'
                     : data.mode === 'mini_tryout'
-                      ? 'Simulasi Singkat'
+                      ? 'Tryout Cepat'
                       : 'Latihan'}
                 </span>
                 {ruleSnapshot.editionLabel && (
@@ -168,7 +168,7 @@ export function ResultPage() {
                   {scores.passedOverall ? (
                     <>
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-200 sm:h-5 sm:w-5" />
-                      Lulus Batas Lulus
+                      Lulus Nilai Minimal
                     </>
                   ) : (
                     <>
@@ -286,7 +286,7 @@ export function ResultPage() {
                     {info.passed !== null && (
                       <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                         <span className="inline-flex shrink-0 items-center gap-1">
-                          <Award className="h-3.5 w-3.5 shrink-0 text-slate-400" /> Batas Lulus
+                          <Award className="h-3.5 w-3.5 shrink-0 text-slate-400" /> Nilai Minimal
                         </span>
                         <strong className="shrink-0 text-slate-900">{info.passingGrade}</strong>
                       </div>
@@ -622,7 +622,7 @@ export function ResultPage() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-bold text-indigo-800 hover:bg-indigo-100 sm:w-auto"
                 >
                   <Clock className="h-4 w-4 shrink-0" />
-                  Masuk untuk Simpan Riwayat
+                  Masuk buat Simpan Riwayat
                 </Link>
               )}
             </div>

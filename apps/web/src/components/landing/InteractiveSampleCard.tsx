@@ -310,20 +310,20 @@ export function InteractiveSampleCard({
           mood: 'celebrate',
           message:
             nextStreak >= 2
-              ? `Keren! ${nextStreak} benar beruntun (+5).`
-              : 'Tepat! Skor penuh +5.',
+              ? `Keren! ${nextStreak} kali benar beruntun (+5).`
+              : 'Pas banget! Skor penuh +5.',
           streak: nextStreak,
         });
       } else if (weight >= 3) {
         onReaction?.({
           mood: 'encourage',
-          message: `Skor +${weight}. Cek opsi ${sample.correctLabel} untuk +5.`,
+          message: `Skor +${weight}, lumayan! Cek opsi ${sample.correctLabel} buat +5.`,
           streak: nextStreak,
         });
       } else {
         onReaction?.({
           mood: 'oops',
-          message: `Skor +${weight}. Lihat pembahasan di bawah.`,
+          message: `Skor +${weight}. Cek pembahasannya di bawah ya.`,
           streak: nextStreak,
         });
       }
@@ -335,14 +335,14 @@ export function InteractiveSampleCard({
         mood: 'celebrate',
         message:
           nextStreak >= 2
-            ? `Mantap! ${nextStreak} benar beruntun (+5).`
-            : `Tepat! Jawaban ${label} (+5).`,
+            ? `Mantap! ${nextStreak} kali benar beruntun (+5).`
+            : `Benar! Jawaban ${label} (+5).`,
         streak: nextStreak,
       });
     } else {
       onReaction?.({
         mood: 'oops',
-        message: `Belum tepat. Jawaban benar ${sample.correctLabel}.`,
+        message: `Belum pas, jawaban benarnya ${sample.correctLabel}.`,
         streak: nextStreak,
       });
     }
@@ -381,7 +381,7 @@ export function InteractiveSampleCard({
       onKeyDown={handleCardKeyDown}
       onPointerMove={handleCardPointerMove}
       onPointerLeave={handleCardPointerLeave}
-      aria-label="Pratinjau coba 1 soal interaktif. Pilih tab kategori lalu tekan A sampai E atau klik opsi jawaban."
+      aria-label="Coba 1 soal langsung. Pilih tab kategori lalu tekan A sampai E atau klik opsi jawaban."
       className="relative rounded-2xl bg-slate-200 p-[1px] shadow-lg shadow-slate-900/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
     >
       {/* Pointer-following Electric Blue border highlight */}
@@ -603,7 +603,7 @@ export function InteractiveSampleCard({
                     transition={{ duration: 0.14, ease: EASE_OUT }}
                     className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-slate-200/90 bg-[#F8FAFC]/75 px-4 py-3 text-center text-xs text-slate-400"
                   >
-                    Pilih opsi A–E untuk cek skor dan pembahasan.
+                    Pilih jawaban A–E buat lihat skor dan pembahasannya.
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -636,8 +636,8 @@ export function InteractiveSampleCard({
           {isAuthenticated
             ? sample.ctaLabel
             : sample.tab === 'SKB'
-              ? 'Daftar untuk Tryout SKB'
-              : 'Daftar untuk mulai tryout'}
+              ? 'Daftar buat Tryout SKB'
+              : 'Daftar buat mulai tryout'}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

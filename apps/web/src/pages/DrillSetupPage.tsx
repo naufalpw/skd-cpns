@@ -107,7 +107,7 @@ export function DrillSetupPage() {
       navigate(`/exam/${res.sessionId}`);
     },
     onError: (err) => {
-      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi latihan.'));
+      setError(getFriendlyErrorMessage(err, 'Gagal mulai latihan. Coba lagi ya.'));
     },
   });
 
@@ -146,7 +146,7 @@ export function DrillSetupPage() {
           <ShieldAlert className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-xl font-bold text-slate-900">Perlu Masuk</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk menggunakan fitur latihan soal.
+            Masuk dulu ya buat mulai latihan soal.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
@@ -159,7 +159,7 @@ export function DrillSetupPage() {
               to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
-              Simulasi Singkat
+              Tryout Cepat
             </Link>
           </div>
         </div>
@@ -187,7 +187,7 @@ export function DrillSetupPage() {
           <div className="min-w-0">
             <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Latihan Soal SKD</h1>
             <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-              Atur topik, jumlah soal, dan durasi. Pembahasan terbuka setelah selesai.
+              Pilih topik, jumlah soal, dan waktu latihan. Pembahasan keluar setelah selesai.
             </p>
           </div>
         </div>

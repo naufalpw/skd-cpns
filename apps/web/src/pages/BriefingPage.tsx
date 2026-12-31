@@ -102,7 +102,7 @@ export function BriefingPage() {
       navigate(`/exam/${res.sessionId}`);
     },
     onError: (err) => {
-      setError(getFriendlyErrorMessage(err, 'Gagal memulai sesi ujian. Silakan coba lagi.'));
+      setError(getFriendlyErrorMessage(err, 'Gagal mulai tryout. Coba lagi ya.'));
     },
   });
 
@@ -129,7 +129,7 @@ export function BriefingPage() {
           <ShieldAlert className="mx-auto h-10 w-10 text-indigo-600" />
           <h1 className="mt-4 text-xl font-bold text-slate-900">Perlu Masuk Akun</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk untuk mengerjakan {selectedPackage ? selectedPackage.title : 'Simulasi Penuh SKD'} dan menyimpan riwayat skor.
+            Masuk dulu ya buat kerjakan {selectedPackage ? selectedPackage.title : 'Tryout Penuh SKD'} dan simpan riwayat skor kamu.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3">
             <Link
@@ -142,7 +142,7 @@ export function BriefingPage() {
               to="/briefing/mini_tryout"
               className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
-              Coba Simulasi Singkat
+              Coba Tryout Cepat
             </Link>
           </div>
         </div>
@@ -191,9 +191,9 @@ export function BriefingPage() {
                     {selectedPackage.title}
                   </>
                 ) : resolvedMode === 'full_cat' ? (
-                  'Simulasi Penuh SKD'
+                  'Tryout Penuh SKD'
                 ) : (
-                  'Simulasi Singkat SKD'
+                  'Tryout Cepat SKD'
                 )}
               </span>
               {selectedEdition && (
@@ -204,7 +204,7 @@ export function BriefingPage() {
               )}
             </div>
             <h1 className="mt-2.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
-              {selectedPackage ? `Persiapan ${selectedPackage.title}` : 'Persiapan Ujian SKD'}
+              {selectedPackage ? `Siap-Siap ${selectedPackage.title}` : 'Siap-Siap Tryout SKD'}
             </h1>
             <p className="mt-1 break-words text-sm text-slate-600">
               {isLoading
@@ -256,7 +256,7 @@ export function BriefingPage() {
         {rule && (
           <div className="mt-5 space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
             <p className="text-sm text-slate-700">
-              Simpan otomatis · kumpulkan saat semua soal terjawab atau waktu habis.
+              Jawaban tersimpan otomatis. Klik Selesai kalau semua soal sudah diisi, atau otomatis terkirim pas waktu habis.
             </p>
 
             {isBankSmallerThanTarget && (
@@ -293,7 +293,7 @@ export function BriefingPage() {
                   className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                 />
                 <Maximize2 className="h-4 w-4 text-slate-500" />
-                Mulai layar penuh
+                Buka layar penuh
               </label>
 
               <button
@@ -307,7 +307,7 @@ export function BriefingPage() {
                 ) : (
                   <>
                     <Play className="h-4 w-4 fill-current" />
-                    Mulai Ujian
+                    Mulai Tryout
                   </>
                 )}
               </button>
@@ -396,7 +396,7 @@ export function BriefingPage() {
         {rule && (
           <details className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
             <summary className="cursor-pointer text-sm font-bold text-indigo-700 hover:underline">
-              Lihat aturan ujian (komposisi soal, penilaian, dan batas lulus)
+              Lihat aturan &amp; nilai minimal (komposisi soal dan skema nilai)
             </summary>
 
             <motion.div
@@ -423,7 +423,7 @@ export function BriefingPage() {
                         )}
                       </div>
                       <span className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/70">
-                        Batas Lulus: {cfg.passingGrade}
+                        Nilai Minimal: {cfg.passingGrade}
                       </span>
                     </div>
                     <div className="mt-1 text-xs text-slate-500">{CATEGORY_LABELS[cat]}</div>
@@ -445,7 +445,7 @@ export function BriefingPage() {
                       <th className="px-4 py-3">Kategori</th>
                       <th className="px-4 py-3">Jumlah</th>
                       <th className="px-4 py-3">Skema Nilai</th>
-                      <th className="px-4 py-3">Batas Lulus</th>
+                      <th className="px-4 py-3">Nilai Minimal</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -487,16 +487,16 @@ export function BriefingPage() {
                   <div>
                     <div className="font-bold">Simpan Otomatis</div>
                     <p className="mt-0.5 text-sky-900/80">
-                      Jawaban disimpan otomatis di perangkat & server sehingga aman bila muat ulang atau jaringan putus.
+                      Jawaban tersimpan otomatis di perangkat &amp; server, jadi tetap aman kalau refresh atau internet putus.
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
                   <div>
-                    <div className="font-bold">Pengumpulan & Pembahasan</div>
+                    <div className="font-bold">Selesai &amp; Pembahasan</div>
                     <p className="mt-0.5">
-                      Pembahasan baru terbuka setelah sesi dikumpulkan. Pintasan keyboard: A–E, ←/→, dan R (ragu).
+                      Pembahasan baru kebuka setelah kamu klik Selesai. Pintasan keyboard: A–E, ←/→, dan R (ragu).
                     </p>
                   </div>
                 </div>

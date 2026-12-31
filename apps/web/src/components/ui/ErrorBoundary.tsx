@@ -62,12 +62,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <AlertTriangle className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">
-            {this.state.isChunkError ? 'Aplikasi Baru Diperbarui' : 'Terjadi Kesalahan Tampilan'}
+            {this.state.isChunkError ? 'Aplikasi Baru Diupdate' : 'Tampilan Lagi Bermasalah'}
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
             {this.state.isChunkError
-              ? 'Versi terbaru sudah tersedia. Muat ulang halaman untuk melanjutkan dengan lancar.'
-              : 'Halaman mengalami kendala tak terduga. Data tersimpan Anda tetap aman.'}
+              ? 'Versi terbaru sudah siap. Refresh halaman ini biar lanjut lancar ya.'
+              : 'Halaman lagi mengalami kendala sebentar. Tenang, data kamu tetap aman kok.'}
           </p>
           <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
             <button

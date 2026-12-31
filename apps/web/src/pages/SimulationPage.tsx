@@ -160,7 +160,7 @@ export function SimulationPage() {
     },
     onError: (err) => {
       setStartingCode(null);
-      setStartError(getFriendlyErrorMessage(err, 'Gagal memulai simulasi SKB. Silakan coba lagi.'));
+      setStartError(getFriendlyErrorMessage(err, 'Gagal mulai tryout SKB. Coba lagi ya.'));
     },
   });
 
@@ -191,7 +191,7 @@ export function SimulationPage() {
     },
     onError: (err) => {
       setStartError(
-        getFriendlyErrorMessage(err, 'Gagal memindahkan sesi SKB lama ke akun Anda.'),
+        getFriendlyErrorMessage(err, 'Gagal mindahin sesi SKB lama ke akun kamu.'),
       );
     },
   });
@@ -219,7 +219,7 @@ export function SimulationPage() {
     <main className="mx-auto max-w-6xl space-y-6 px-3.5 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Header & Track Switcher */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Simulasi Ujian</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Simulasi Tryout</h1>
 
         <div
           role="tablist"
@@ -265,9 +265,9 @@ export function SimulationPage() {
             <div className="min-w-0 space-y-1">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-800">
                 <Zap className="h-3.5 w-3.5" />
-                Sesi Cepat
+                Latihan Cepat
               </div>
-              <h2 className="text-lg font-extrabold text-slate-900">Simulasi Singkat SKD</h2>
+              <h2 className="text-lg font-extrabold text-slate-900">Tryout Cepat SKD</h2>
               <p className="text-sm text-slate-600">15 soal acak · 15 menit</p>
             </div>
             <Link
@@ -296,7 +296,7 @@ export function SimulationPage() {
                   className="inline-flex items-center gap-1.5 self-start rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
                 >
                   <Lock className="h-3.5 w-3.5" />
-                  Perlu masuk akun untuk mengerjakan
+                  Masuk akun dulu buat mulai
                 </Link>
               )}
             </div>
@@ -319,13 +319,13 @@ export function SimulationPage() {
             ) : skdData && skdData.packages.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
                 <p className="text-sm font-semibold text-slate-700">
-                  Daftar paket tryout belum tersedia. Anda tetap dapat memulai simulasi penuh standar.
+                  Daftar paket tryout belum tersedia. Kamu tetap bisa mulai tryout penuh standar kok.
                 </p>
                 <Link
                   to="/briefing/full_cat"
                   className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-bold text-white"
                 >
-                  Buka Simulasi Penuh
+                  Buka Tryout Penuh
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -353,7 +353,7 @@ export function SimulationPage() {
 
                           {hasActive ? (
                             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
-                              Sedang Berjalan
+                              Belum Selesai
                             </span>
                           ) : hasCompleted ? (
                             passed ? (
@@ -369,7 +369,7 @@ export function SimulationPage() {
                             )
                           ) : (
                             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                              Belum Dikerjakan
+                              Belum Dicoba
                             </span>
                           )}
                         </div>
@@ -407,7 +407,7 @@ export function SimulationPage() {
                             className="skd-tap inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-800"
                           >
                             <Lock className="h-3.5 w-3.5" />
-                            Masuk untuk Mulai
+                            Masuk buat Mulai
                           </Link>
                         ) : hasActive && prog?.activeSessionId ? (
                           <Link
@@ -415,7 +415,7 @@ export function SimulationPage() {
                             className="skd-tap inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
                           >
                             <Play className="h-3.5 w-3.5 fill-current" />
-                            Lanjutkan Simulasi
+                            Lanjut Kerjakan
                           </Link>
                         ) : (
                           <>
@@ -463,7 +463,7 @@ export function SimulationPage() {
             <section className="space-y-2.5 rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5">
               <div className="flex items-center gap-2 text-sm font-extrabold text-amber-950">
                 <Clock className="h-4 w-4 text-amber-700" />
-                Sesi Simulasi SKB Sedang Berjalan
+                Tryout SKB yang Belum Selesai
               </div>
               <div className="space-y-2">
                 {skbData!.activeSessions.map((act) => (
@@ -484,7 +484,7 @@ export function SimulationPage() {
                       className="skd-tap inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
-                      Lanjutkan Simulasi
+                      Lanjut Kerjakan
                     </Link>
                   </div>
                 ))}
@@ -502,7 +502,7 @@ export function SimulationPage() {
                     Ditemukan Sesi SKB Lokal Sebelumnya
                   </div>
                   <p className="text-xs text-sky-900">
-                    Ada {Object.keys(legacyAttempt.answers).length} jawaban tersimpan di browser ini dari versi sebelumnya. Pindahkan ke akun server agar pekerjaan Anda tidak hilang.
+                    Ada {Object.keys(legacyAttempt.answers).length} jawaban tersimpan di browser ini dari versi sebelumnya. Pindahin ke akun biar kerjaan kamu nggak hilang.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -525,7 +525,7 @@ export function SimulationPage() {
                       to="/auth?next=%2Fsimulasi%3Ftype%3Dskb"
                       className="skd-tap inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white hover:bg-sky-800"
                     >
-                      Masuk untuk Memulihkan
+                      Masuk buat Pulihkan
                     </Link>
                   )}
                   <button
@@ -572,7 +572,7 @@ export function SimulationPage() {
                       className="inline-flex items-center gap-1.5 self-start rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
                     >
                       <Lock className="h-3.5 w-3.5" />
-                      Perlu masuk akun untuk memulai
+                      Masuk akun dulu buat mulai
                     </Link>
                   )}
                 </div>
@@ -610,10 +610,10 @@ export function SimulationPage() {
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold">
                     <span className="inline-flex items-center gap-2">
                       <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" />
-                      <span>Acuan historis 2024 · soal latihan orisinal · 1 mnt/soal</span>
+                      <span>Referensi kisi-kisi 2024 · soal latihan baru · 1 mnt/soal</span>
                     </span>
                     <span className="shrink-0 font-bold text-indigo-800 hover:underline">
-                      Sumber ({selectedPosition.sources.length})
+                      Lihat sumber ({selectedPosition.sources.length})
                     </span>
                   </summary>
                   <div className="mt-2.5 space-y-2 border-t border-amber-200/70 pt-2.5 text-[11px]">
@@ -627,7 +627,7 @@ export function SimulationPage() {
                             {src.verificationStatus === 'verified'
                               ? 'Terverifikasi'
                               : src.verificationStatus === 'historical'
-                                ? 'Acuan Historis'
+                                ? 'Referensi 2024'
                                 : 'Perlu Verifikasi'}
                           </span>
                           {isSafeExternalHttpUrl(src.url) ? (
@@ -668,7 +668,7 @@ export function SimulationPage() {
                     Soal Simulasi Belum Tersedia
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Formasi ini belum memiliki paket soal simulasi. Silakan pilih formasi lain atau pelajari materinya terlebih dahulu.
+                    Formasi ini belum punya paket soal tryout. Pilih formasi lain atau baca materinya dulu ya.
                   </p>
                   <button
                     type="button"
@@ -716,7 +716,7 @@ export function SimulationPage() {
                               </span>
                               {hasActive ? (
                                 <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
-                                  Berlangsung
+                                  Belum Selesai
                                 </span>
                               ) : hasCompleted ? (
                                 <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200">
@@ -724,7 +724,7 @@ export function SimulationPage() {
                                 </span>
                               ) : (
                                 <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                                  Baru
+                                  Belum Dicoba
                                 </span>
                               )}
                             </div>
@@ -767,7 +767,7 @@ export function SimulationPage() {
                                 className="skd-tap inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-800"
                               >
                                 <Lock className="h-3.5 w-3.5" />
-                                Masuk untuk Mulai
+                                Masuk buat Mulai
                               </Link>
                             ) : hasActive && prog?.activeSessionId ? (
                               <Link
@@ -775,7 +775,7 @@ export function SimulationPage() {
                                 className="skd-tap inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
                               >
                                 <Play className="h-3.5 w-3.5 fill-current" />
-                                Lanjutkan Simulasi
+                                Lanjut Kerjakan
                               </Link>
                             ) : (
                               <>
@@ -804,7 +804,7 @@ export function SimulationPage() {
                                   ) : (
                                     <>
                                       <Play className="h-3.5 w-3.5 fill-current" />
-                                      Mulai Simulasi
+                                      Mulai Tryout
                                     </>
                                   )}
                                 </button>

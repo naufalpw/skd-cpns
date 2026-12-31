@@ -12,10 +12,10 @@ export function NotFoundPage() {
           Error 404
         </div>
         <h1 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
-          Halaman Tidak Ditemukan
+          Halaman Nggak Ketemu
         </h1>
         <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          Tautan yang Anda buka mungkin sudah berpindah atau tidak tersedia.
+          Link yang kamu buka mungkin sudah pindah atau memang nggak ada.
         </p>
 
         <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">

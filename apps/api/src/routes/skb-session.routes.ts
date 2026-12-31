@@ -24,10 +24,14 @@ export function registerSkbSessionRoutes(
     skbSessionService: ReturnType<typeof createSkbSessionService>;
   },
 ) {
-  app.get('/api/v1/skb/packages', async (request, reply) => {
-    reply.header('Cache-Control', 'no-store');
-    return deps.skbSessionService.listSkbPackages(request.actor);
-  });
+  app.get(
+    '/api/v1/skb/packages',
+    { preHandler: [requireAuthenticatedUser] },
+    async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
+      return deps.skbSessionService.listSkbPackages(request.actor);
+    },
+  );
 
   app.post(
     '/api/v1/skb/sessions',

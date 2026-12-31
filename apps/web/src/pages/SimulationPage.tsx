@@ -266,16 +266,16 @@ export function SimulationPage() {
       {/* ==================== TAB 1: SIMULASI SKD ==================== */}
       {activeType === 'skd' && (
         <div className="space-y-6">
-          {/* Quick Tryout Banner (No Login Required) */}
+          {/* Quick Tryout Banner */}
           <section className="flex flex-col justify-between gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-sky-50/70 p-5 shadow-xs sm:flex-row sm:items-center sm:p-6">
             <div className="min-w-0 space-y-1">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-bold text-indigo-800">
                 <Zap className="h-3.5 w-3.5" />
-                Tanpa Akun · Mulai &lt; 30 Detik
+                Sesi Cepat · 15 Soal
               </div>
               <h2 className="text-lg font-extrabold text-slate-900">Simulasi Singkat SKD</h2>
               <p className="text-sm text-slate-600">
-                15 soal acak (TWK, TIU, TKP) · 15 menit. Cocok untuk mencoba tampilan CAT langsung tanpa daftar.
+                15 soal acak (TWK, TIU, TKP) · 15 menit. Cocok untuk pemanasan cepat sebelum tryout penuh 110 soal.
               </p>
             </div>
             <Link

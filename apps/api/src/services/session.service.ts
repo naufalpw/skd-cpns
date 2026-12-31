@@ -110,23 +110,13 @@ export function createSessionService(db: AppDatabase, opts: SessionServiceOption
   }
 
   async function createSession(actor: RequestActor, input: CreateSessionInput) {
-    // RBAC enforcement
-    if (input.mode === 'full_cat' && !actor.user) {
+    // RBAC enforcement: all exam & practice sessions require an authenticated account
+    if (!actor.user) {
       throw new AppError(
         401,
         ERROR_CODES.UNAUTHORIZED,
-        'Simulasi CAT Penuh memerlukan login agar riwayat dan progres tersimpan.',
+        'Masuk atau daftar akun terlebih dahulu untuk memulai sesi simulasi.',
       );
-    }
-    if (input.mode === 'drill' && !actor.user) {
-      throw new AppError(
-        401,
-        ERROR_CODES.UNAUTHORIZED,
-        'Mode Latihan memerlukan login agar progres tiap materi tersimpan.',
-      );
-    }
-    if (input.mode === 'mini_tryout' && !actor.user && !actor.guestTokenHash) {
-      throw new AppError(400, ERROR_CODES.VALIDATION_ERROR, 'Token sesi guest tidak tersedia.');
     }
 
     const allSubTopics = await db.select().from(subTopics).where(eq(subTopics.isActive, true));

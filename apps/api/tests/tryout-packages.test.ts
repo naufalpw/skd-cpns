@@ -74,9 +74,16 @@ describe('Structured SKD Tryout Packages (TO 1..10, Zero Overlap, Deterministic 
   });
 
   it('1. Seeds 10 non-overlapping 110-question SKD Tryout packages (1,100 unique questions, TWK 30 -> TIU 35 -> TKP 45)', async () => {
+    const guestRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/tryout-packages',
+    });
+    expect(guestRes.statusCode).toBe(401);
+
     const res = await app.inject({
       method: 'GET',
       url: '/api/v1/tryout-packages',
+      headers: { cookie: userCookie },
     });
     expect(res.statusCode).toBe(200);
     const body = res.json();
@@ -92,7 +99,18 @@ describe('Structured SKD Tryout Packages (TO 1..10, Zero Overlap, Deterministic 
       expect(pkg.title).toBe(`Tryout SKD ${i + 1}`);
       expect(pkg.totalQuestions).toBe(110);
       expect(pkg.durationMinutes).toBe(100);
-      expect(pkg.userProgress).toBeNull();
+      expect(pkg.userProgress).toMatchObject({
+        attemptCount: 0,
+        bestScore: null,
+        passedBest: null,
+        lastSessionId: null,
+        lastStatus: null,
+        lastScoreTotal: null,
+        lastPassedOverall: null,
+        lastSubmittedAt: null,
+        activeSessionId: null,
+        activeExpiresAt: null,
+      });
 
       const rows = await dbConn.db
         .select({

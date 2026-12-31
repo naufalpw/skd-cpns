@@ -114,24 +114,44 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     return extractCookieHeader(res.headers['set-cookie']);
   }
 
-  it('3. Guarantees ZERO answer leakage during in_progress session, locks /review, and returns full explanations & A-E rationales after submit', async () => {
+  it('3. Guarantees ZERO answer leakage during in_progress session, enforces auth on guest sessions, locks /review, and returns full explanations & A-E rationales after submit', async () => {
     currentNow = new Date('2026-12-21T08:00:00.000Z');
 
-    // Guest starts Mini-Tryout without login
-    const startRes = await app.inject({
+    // Guest (unauthenticated) is blocked from starting even Mini-Tryout or reading private catalogs
+    const guestMiniRes = await app.inject({
       method: 'POST',
       url: '/api/v1/sessions',
       payload: { mode: 'mini_tryout' },
     });
+    expect(guestMiniRes.statusCode).toBe(401);
+
+    const guestTaxRes = await app.inject({ method: 'GET', url: '/api/v1/taxonomy' });
+    expect(guestTaxRes.statusCode).toBe(401);
+
+    const guestTryoutRes = await app.inject({ method: 'GET', url: '/api/v1/tryout-packages' });
+    expect(guestTryoutRes.statusCode).toBe(401);
+
+    const guestSkbPkgRes = await app.inject({ method: 'GET', url: '/api/v1/skb/packages' });
+    expect(guestSkbPkgRes.statusCode).toBe(401);
+
+    const userCookie = await loginAs(env.SEED_USER_EMAIL, env.SEED_USER_PASSWORD);
+    const otherUserCookie = await loginAs(env.SEED_ADMIN_EMAIL, env.SEED_ADMIN_PASSWORD);
+
+    // Authenticated user starts Mini-Tryout
+    const startRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/sessions',
+      headers: { cookie: userCookie },
+      payload: { mode: 'mini_tryout' },
+    });
     expect(startRes.statusCode).toBe(201);
-    const guestCookie = extractCookieHeader(startRes.headers['set-cookie']);
     const { sessionId } = startRes.json() as { sessionId: string };
 
     // Fetch live CAT session payload
     const catRes = await app.inject({
       method: 'GET',
       url: `/api/v1/sessions/${sessionId}`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(catRes.statusCode).toBe(200);
     const catBody = catRes.json() as {
@@ -163,22 +183,16 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const lockedReview = await app.inject({
       method: 'GET',
       url: `/api/v1/sessions/${sessionId}/review`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(lockedReview.statusCode).toBe(403);
     expect(lockedReview.json().error.code).toBe('REVIEW_LOCKED');
 
-    // Another guest CANNOT access this session (RBAC / ownership isolation)
-    const otherStart = await app.inject({
-      method: 'POST',
-      url: '/api/v1/sessions',
-      payload: { mode: 'mini_tryout' },
-    });
-    const otherGuestCookie = extractCookieHeader(otherStart.headers['set-cookie']);
+    // Another authenticated user CANNOT access this session (RBAC / ownership isolation)
     const stolenRes = await app.inject({
       method: 'GET',
       url: `/api/v1/sessions/${sessionId}`,
-      headers: { cookie: otherGuestCookie },
+      headers: { cookie: otherUserCookie },
     });
     expect(stolenRes.statusCode).toBe(403);
 
@@ -187,7 +201,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const earlyEmptySubmit = await app.inject({
       method: 'POST',
       url: `/api/v1/sessions/${sessionId}/submit`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(earlyEmptySubmit.statusCode).toBe(409);
     expect(earlyEmptySubmit.json().error.code).toBe('SUBMIT_NOT_READY');
@@ -196,7 +210,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const answerAllExceptLast = await app.inject({
       method: 'PUT',
       url: `/api/v1/sessions/${sessionId}/answers`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
       payload: {
         items: catBody.items.slice(0, -1).map((it) => ({
           itemId: it.id,
@@ -213,7 +227,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const nearEndIncomplete = await app.inject({
       method: 'POST',
       url: `/api/v1/sessions/${sessionId}/submit`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(nearEndIncomplete.statusCode).toBe(409);
     expect(nearEndIncomplete.json().error.code).toBe('SUBMIT_NOT_READY');
@@ -224,7 +238,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     await app.inject({
       method: 'PUT',
       url: `/api/v1/sessions/${sessionId}/answers`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
       payload: {
         items: [
           {
@@ -240,7 +254,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const submitRes = await app.inject({
       method: 'POST',
       url: `/api/v1/sessions/${sessionId}/submit`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(submitRes.statusCode).toBe(200);
     expect(submitRes.json().status).toBe('submitted');
@@ -249,7 +263,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const unlockedReview = await app.inject({
       method: 'GET',
       url: `/api/v1/sessions/${sessionId}/review`,
-      headers: { cookie: guestCookie },
+      headers: { cookie: userCookie },
     });
     expect(unlockedReview.statusCode).toBe(200);
     const reviewBody = unlockedReview.json() as {
@@ -713,6 +727,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const tax2019Res = await app.inject({
       method: 'GET',
       url: '/api/v1/taxonomy?edition=2019',
+      headers: { cookie: userCookie },
     });
     expect(tax2019Res.statusCode).toBe(200);
     const tax2019 = tax2019Res.json() as {
@@ -821,6 +836,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     const tax2026Res = await app.inject({
       method: 'GET',
       url: '/api/v1/taxonomy?edition=2026',
+      headers: { cookie: userCookie },
     });
     expect(tax2026Res.statusCode).toBe(200);
     const tax2026 = tax2026Res.json() as {
@@ -1066,8 +1082,14 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
   });
 
   it('12. Seeds all 1,363 questions idempotently, exposes official Empat Konsensus Kebangsaan name, and enforces KepmenPANRB 674/2026 isolation', async () => {
+    const userCookie = await loginAs(env.SEED_USER_EMAIL, env.SEED_USER_PASSWORD);
+
     // 1. All-editions taxonomy exposes >= 1,363 published questions and official 2026 TWK sub-topic name
-    const taxAllRes = await app.inject({ method: 'GET', url: '/api/v1/taxonomy' });
+    const taxAllRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/taxonomy',
+      headers: { cookie: userCookie },
+    });
     expect(taxAllRes.statusCode).toBe(200);
     const taxAll = taxAllRes.json() as {
       totalPublished: number;
@@ -1082,7 +1104,11 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     expect(empatKonsensus?.name).toBe('Empat Konsensus Kebangsaan');
 
     // 2. Per-edition taxonomy counts reflect KepmenPANRB 674/2026 (including +60 gap-fill questions)
-    const tax2026Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2026' });
+    const tax2026Res = await app.inject({
+      method: 'GET',
+      url: '/api/v1/taxonomy?edition=2026',
+      headers: { cookie: userCookie },
+    });
     expect(tax2026Res.statusCode).toBe(200);
     const tax2026 = tax2026Res.json() as {
       totalPublished: number;
@@ -1093,11 +1119,19 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     expect(tax2026.categoryTotals.TIU).toBeGreaterThanOrEqual(396);
     expect(tax2026.categoryTotals.TKP).toBeGreaterThanOrEqual(517);
 
-    const tax2024Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2024' });
+    const tax2024Res = await app.inject({
+      method: 'GET',
+      url: '/api/v1/taxonomy?edition=2024',
+      headers: { cookie: userCookie },
+    });
     expect(tax2024Res.statusCode).toBe(200);
     expect(tax2024Res.json().totalPublished).toBeGreaterThanOrEqual(1332);
 
-    const tax2019Res = await app.inject({ method: 'GET', url: '/api/v1/taxonomy?edition=2019' });
+    const tax2019Res = await app.inject({
+      method: 'GET',
+      url: '/api/v1/taxonomy?edition=2019',
+      headers: { cookie: userCookie },
+    });
     expect(tax2019Res.statusCode).toBe(200);
     const tax2019 = tax2019Res.json() as {
       totalPublished: number;
@@ -1222,6 +1256,8 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
   });
 
   it('14. Enforces unified error handler (404/400/malformed JSON), cache headers, and 2-query active rules parity', async () => {
+    const userCookie = await loginAs(env.SEED_USER_EMAIL, env.SEED_USER_PASSWORD);
+
     // 1. Unknown API route returns unified Indonesian 404 JSON + x-request-id
     const notFoundRes = await app.inject({ method: 'GET', url: '/api/v1/tidak-ada' });
     expect(notFoundRes.statusCode).toBe(404);
@@ -1233,10 +1269,17 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
       },
     });
 
-    // 2. Invalid UUID param returns 400 VALIDATION_ERROR (never 500)
+    // 2. Invalid UUID param returns 400 VALIDATION_ERROR for authenticated user (and 401 for guest)
+    const guestBadUuidRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/sessions/bukan-uuid-valid',
+    });
+    expect(guestBadUuidRes.statusCode).toBe(401);
+
     const badUuidRes = await app.inject({
       method: 'GET',
       url: '/api/v1/sessions/bukan-uuid-valid',
+      headers: { cookie: userCookie },
     });
     expect(badUuidRes.statusCode).toBe(400);
     expect(badUuidRes.json().error.code).toBe('VALIDATION_ERROR');
@@ -1252,7 +1295,7 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
     expect(badJsonRes.json().error.code).toBe('VALIDATION_ERROR');
     expect(badJsonRes.json().error.message).toContain('Format JSON');
 
-    // 4. Public read endpoints emit Edge CDN Cache-Control + consolidated 2-query counts match taxonomy
+    // 4. Public /rules/active emits Edge CDN Cache-Control + consolidated 2-query counts match private taxonomy
     const activeRulesRes = await app.inject({ method: 'GET', url: '/api/v1/rules/active' });
     expect(activeRulesRes.statusCode).toBe(200);
     expect(String(activeRulesRes.headers['cache-control'])).toContain('s-maxage=60');
@@ -1270,9 +1313,10 @@ describe('HTTP API Integration Tests (Zero Leakage, Timer Auto-Close, Submit Gua
       const taxRes = await app.inject({
         method: 'GET',
         url: `/api/v1/taxonomy?edition=${encodeURIComponent(ed.editionCode)}`,
+        headers: { cookie: userCookie },
       });
       expect(taxRes.statusCode).toBe(200);
-      expect(String(taxRes.headers['cache-control'])).toContain('s-maxage=60');
+      expect(String(taxRes.headers['cache-control'])).toContain('private');
       const tax = taxRes.json() as {
         categoryTotals: { TWK: number; TIU: number; TKP: number };
         totalPublished: number;

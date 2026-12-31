@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
 import { isRetryableApiError } from './api/client';
+import { RequireAuth } from './components/auth/RequireAuth';
 import { Navbar } from './components/layout/Navbar';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { PageTransition, SkeletonBlock } from './components/ui/MotionPrimitives';
@@ -45,11 +46,13 @@ const queryClient = new QueryClient({
 });
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
 
   return null;
 }
@@ -78,20 +81,106 @@ function AnimatedRoutes() {
         <Suspense fallback={<RouteLoadingFallback />}>
           <Routes location={location}>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/materi" element={<LearningPage />} />
-            <Route path="/simulasi" element={<SimulationPage />} />
-            <Route path="/simulasi/skb/:sessionId" element={<SkbExamPage />} />
-            <Route path="/simulasi/skb/:sessionId/result" element={<SkbResultPage />} />
-            <Route path="/simulasi/skb/:sessionId/review" element={<SkbReviewPage />} />
             <Route path="/auth" element={<AuthPage />} />
-            <Route path="/briefing/:mode" element={<BriefingPage />} />
-            <Route path="/drill" element={<PracticePage />} />
-            <Route path="/exam/:sessionId" element={<CatExamPage />} />
-            <Route path="/exam/:sessionId/result" element={<ResultPage />} />
-            <Route path="/exam/:sessionId/review" element={<ReviewPage />} />
-            <Route path="/history" element={<HistoryPage />} />
 
-            <Route path="/admin" element={<AdminLayout />}>
+            {/* Authenticated-only workspace routes */}
+            <Route
+              path="/materi"
+              element={
+                <RequireAuth>
+                  <LearningPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/simulasi"
+              element={
+                <RequireAuth>
+                  <SimulationPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/simulasi/skb/:sessionId"
+              element={
+                <RequireAuth>
+                  <SkbExamPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/simulasi/skb/:sessionId/result"
+              element={
+                <RequireAuth>
+                  <SkbResultPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/simulasi/skb/:sessionId/review"
+              element={
+                <RequireAuth>
+                  <SkbReviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/briefing/:mode"
+              element={
+                <RequireAuth>
+                  <BriefingPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/drill"
+              element={
+                <RequireAuth>
+                  <PracticePage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/exam/:sessionId"
+              element={
+                <RequireAuth>
+                  <CatExamPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/exam/:sessionId/result"
+              element={
+                <RequireAuth>
+                  <ResultPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/exam/:sessionId/review"
+              element={
+                <RequireAuth>
+                  <ReviewPage />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/history"
+              element={
+                <RequireAuth>
+                  <HistoryPage />
+                </RequireAuth>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                <RequireAuth>
+                  <AdminLayout />
+                </RequireAuth>
+              }
+            >
               <Route index element={<AdminDashboardPage />} />
               <Route path="questions" element={<AdminQuestionsPage />} />
               <Route path="import" element={<AdminImportPage />} />

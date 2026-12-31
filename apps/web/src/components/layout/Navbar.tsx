@@ -6,17 +6,27 @@ import {
   BarChart3,
   BookOpen,
   BookOpenCheck,
+  Calculator,
   ClipboardCheck,
   LogIn,
   LogOut,
   Menu,
+  MonitorPlay,
   ShieldCheck,
+  Sparkles,
+  UserPlus,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { prefetchRoute } from '../../utils/lazyWithRetry';
 import { BrandLockup } from '../ui/BrandLogo';
 import { EASE_OUT, SkeletonBlock, SlidingPill } from '../ui/MotionPrimitives';
+
+const GUEST_SECTION_LINKS = [
+  { id: 'coba-soal', label: 'Coba Soal', icon: Sparkles },
+  { id: 'pratinjau-cat', label: 'Pratinjau CAT', icon: MonitorPlay },
+  { id: 'penilaian', label: 'Penilaian', icon: Calculator },
+] as const;
 
 export function Navbar() {
   const { user, isLoading: authLoading, logout } = useAuth();
@@ -32,7 +42,7 @@ export function Navbar() {
     return null;
   }
 
-  const navLinks = [
+  const workspaceLinks = [
     { to: '/', label: 'Beranda', icon: Award, matchPrefix: '/' },
     { to: '/materi', label: 'Materi', icon: BookOpen, matchPrefix: '/materi' },
     {
@@ -55,11 +65,24 @@ export function Navbar() {
     return location.pathname.startsWith(prefix);
   };
 
+  const handleGuestSectionClick = (sectionId: (typeof GUEST_SECTION_LINKS)[number]['id']) => {
+    setMobileOpen(false);
+    if (location.pathname === '/') {
+      window.dispatchEvent(new CustomEvent('skd-landing-jump', { detail: sectionId }));
+      const targetId = sectionId === 'penilaian' ? 'pratinjau-cat' : sectionId;
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      navigate(`/#${sectionId}`);
+    }
+  };
+
   const handleLogout = async () => {
     await logout();
     setMobileOpen(false);
     navigate('/');
   };
+
+  const showWorkspaceNav = Boolean(user);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
@@ -69,57 +92,83 @@ export function Navbar() {
         </Link>
 
         {/* Desktop & Tablet Nav */}
-        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1">
-          {navLinks.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.matchPrefix);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onMouseEnter={() => prefetchRoute(item.to)}
-                onFocus={() => prefetchRoute(item.to)}
-                className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
-                  active
-                    ? 'text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                }`}
-              >
-                {active && (
-                  <SlidingPill
-                    layoutId="navbar-active-pill"
-                    className="absolute inset-0 z-0 rounded-lg bg-indigo-50"
-                  />
-                )}
-                <Icon className="relative z-10 h-4 w-4 shrink-0" />
-                <span className="relative z-10">{item.label}</span>
-              </Link>
-            );
-          })}
-          {user?.role === 'admin' && (
-            <Link
-              to="/admin"
-              onMouseEnter={() => prefetchRoute('/admin')}
-              onFocus={() => prefetchRoute('/admin')}
-              className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
-                isActive('/admin')
-                  ? 'text-amber-800'
-                  : 'text-amber-700 hover:bg-amber-50/70'
-              }`}
-            >
-              {isActive('/admin') && (
-                <SlidingPill
-                  layoutId="navbar-active-pill"
-                  className="absolute inset-0 z-0 rounded-lg bg-amber-50"
-                />
+        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Navigasi utama">
+          {authLoading ? (
+            <div className="flex items-center gap-2">
+              <SkeletonBlock className="h-8 w-20 rounded-lg" />
+              <SkeletonBlock className="h-8 w-24 rounded-lg" />
+              <SkeletonBlock className="h-8 w-20 rounded-lg" />
+            </div>
+          ) : showWorkspaceNav ? (
+            <>
+              {workspaceLinks.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.matchPrefix);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onMouseEnter={() => prefetchRoute(item.to)}
+                    onFocus={() => prefetchRoute(item.to)}
+                    className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
+                      active
+                        ? 'text-indigo-700'
+                        : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                    }`}
+                  >
+                    {active && (
+                      <SlidingPill
+                        layoutId="navbar-active-pill"
+                        className="absolute inset-0 z-0 rounded-lg bg-indigo-50"
+                      />
+                    )}
+                    <Icon className="relative z-10 h-4 w-4 shrink-0" />
+                    <span className="relative z-10">{item.label}</span>
+                  </Link>
+                );
+              })}
+              {user?.role === 'admin' && (
+                <Link
+                  to="/admin"
+                  onMouseEnter={() => prefetchRoute('/admin')}
+                  onFocus={() => prefetchRoute('/admin')}
+                  className={`skd-tap relative isolate inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium lg:gap-2 lg:px-3.5 lg:text-sm ${
+                    isActive('/admin')
+                      ? 'text-amber-800'
+                      : 'text-amber-700 hover:bg-amber-50/70'
+                  }`}
+                >
+                  {isActive('/admin') && (
+                    <SlidingPill
+                      layoutId="navbar-active-pill"
+                      className="absolute inset-0 z-0 rounded-lg bg-amber-50"
+                    />
+                  )}
+                  <ShieldCheck className="relative z-10 h-4 w-4 shrink-0" />
+                  <span className="relative z-10">Admin</span>
+                </Link>
               )}
-              <ShieldCheck className="relative z-10 h-4 w-4 shrink-0" />
-              <span className="relative z-10">Admin</span>
-            </Link>
+            </>
+          ) : (
+            /* Clean Guest Landing Navigation */
+            GUEST_SECTION_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleGuestSectionClick(item.id)}
+                  className="skd-tap inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-slate-600 transition hover:bg-slate-100/80 hover:text-[#0F172A] lg:gap-2 lg:px-3.5 lg:text-sm"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-slate-400" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })
           )}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-3">
+        <div className="hidden shrink-0 items-center gap-2 md:flex lg:gap-2.5">
           {authLoading ? (
             <div className="flex items-center gap-2">
               <SkeletonBlock className="h-9 w-24 rounded-lg" />
@@ -153,13 +202,25 @@ export function Navbar() {
               initial={{ opacity: 0.25 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.16, ease: EASE_OUT }}
+              className="flex items-center gap-2"
             >
               <Link
                 to="/auth"
-                className="skd-tap inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-800 lg:px-4 lg:text-sm"
+                onMouseEnter={() => prefetchRoute('/auth')}
+                onFocus={() => prefetchRoute('/auth')}
+                className="skd-tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50 lg:px-3.5 lg:text-sm"
               >
-                <LogIn className="h-4 w-4 shrink-0" />
+                <LogIn className="h-3.5 w-3.5 shrink-0" />
                 Masuk
+              </Link>
+              <Link
+                to="/auth?tab=register"
+                onMouseEnter={() => prefetchRoute('/auth')}
+                onFocus={() => prefetchRoute('/auth')}
+                className="skd-tap inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#1D4ED8] lg:px-4 lg:text-sm"
+              >
+                <UserPlus className="h-3.5 w-3.5 shrink-0" />
+                Daftar Gratis
               </Link>
             </motion.div>
           )}
@@ -211,41 +272,63 @@ export function Navbar() {
             className="overflow-hidden border-t border-slate-200 bg-white md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-3">
-              {navLinks.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileOpen(false)}
-                    className={`skd-tap flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium ${
-                      isActive(item.matchPrefix)
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </Link>
-                );
-              })}
-              {user?.role === 'admin' && (
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="skd-tap flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-50"
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                  Admin
-                </Link>
+              {showWorkspaceNav ? (
+                <>
+                  {workspaceLinks.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setMobileOpen(false)}
+                        className={`skd-tap flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                          isActive(item.matchPrefix)
+                            ? 'bg-indigo-50 text-indigo-700'
+                            : 'text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                  {user?.role === 'admin' && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMobileOpen(false)}
+                      className="skd-tap flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-amber-800 hover:bg-amber-50"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      Admin
+                    </Link>
+                  )}
+                </>
+              ) : (
+                GUEST_SECTION_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleGuestSectionClick(item.id)}
+                      className="skd-tap flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      <Icon className="h-4 w-4 text-slate-500" />
+                      {item.label}
+                    </button>
+                  );
+                })
               )}
+
               <div className="mt-2 border-t border-slate-100 pt-2">
                 {authLoading ? (
                   <SkeletonBlock className="h-10 w-full rounded-lg" />
                 ) : user ? (
                   <div className="flex items-center justify-between gap-3 px-3 py-1">
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-slate-900">{user.name}</div>
+                      <div className="truncate text-sm font-semibold text-slate-900">
+                        {user.name}
+                      </div>
                       <div className="truncate text-xs text-slate-500">{user.email}</div>
                     </div>
                     <button
@@ -258,14 +341,24 @@ export function Navbar() {
                     </button>
                   </div>
                 ) : (
-                  <Link
-                    to="/auth"
-                    onClick={() => setMobileOpen(false)}
-                    className="skd-tap flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white"
-                  >
-                    <LogIn className="h-4 w-4" />
-                    Masuk
-                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      to="/auth"
+                      onClick={() => setMobileOpen(false)}
+                      className="skd-tap flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700"
+                    >
+                      <LogIn className="h-4 w-4" />
+                      Masuk
+                    </Link>
+                    <Link
+                      to="/auth?tab=register"
+                      onClick={() => setMobileOpen(false)}
+                      className="skd-tap flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-2.5 text-sm font-semibold text-white"
+                    >
+                      <UserPlus className="h-4 w-4" />
+                      Daftar
+                    </Link>
+                  </div>
                 )}
               </div>
             </div>

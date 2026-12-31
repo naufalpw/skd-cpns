@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertCircle, LogIn, UserPlus } from 'lucide-react';
+import { AlertCircle, Info, LogIn, UserPlus } from 'lucide-react';
 import { getFriendlyErrorMessage } from '../api/client';
 import { BrandLockup } from '../components/ui/BrandLogo';
 import { EASE_OUT, SlidingPill } from '../components/ui/MotionPrimitives';
@@ -10,18 +10,31 @@ import { useAuth } from '../context/AuthContext';
 export function AuthPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { login, register } = useAuth();
+  const { user, isLoading: authLoading, login, register } = useAuth();
 
-  const [tab, setTab] = useState<'login' | 'register'>('login');
+  const requestedTab = searchParams.get('tab') === 'register' ? 'register' : 'login';
+  const authRequiredNotice = searchParams.get('reason') === 'auth_required';
+
+  const [tab, setTab] = useState<'login' | 'register'>(requestedTab);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  useEffect(() => {
+    setTab(requestedTab);
+  }, [requestedTab]);
+
   const rawNext = searchParams.get('next') || '/';
   // Strictly allow only same-origin relative paths (blocks protocol-relative //evil.com)
   const nextUrl = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
+
+  if (!authLoading && user) {
+    const destination =
+      nextUrl === '/' ? (user.role === 'admin' ? '/admin' : '/simulasi') : nextUrl;
+    return <Navigate to={destination} replace />;
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -52,12 +65,21 @@ export function AuthPage() {
         <div className="flex flex-col items-center text-center">
           <BrandLockup layout="stacked" />
           <h1 className="mt-5 text-lg font-extrabold text-slate-900">
-            {tab === 'login' ? 'Masuk' : 'Daftar'}
+            {tab === 'login' ? 'Masuk ke Akun' : 'Daftar Akun Gratis'}
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            Akses simulasi penuh, latihan, dan riwayat.
+            Akses 10 Tryout SKD, 6 Tryout SKB, materi, latihan, dan riwayat skor.
           </p>
         </div>
+
+        {authRequiredNotice && (
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50/90 px-3.5 py-2.5 text-xs text-blue-900">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+            <span>
+              Masuk atau daftar akun gratis untuk membuka materi, latihan soal, dan simulasi ujian.
+            </span>
+          </div>
+        )}
 
         {/* Tabs */}
         <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1">

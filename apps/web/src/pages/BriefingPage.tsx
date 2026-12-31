@@ -203,11 +203,6 @@ export function BriefingPage() {
                   {selectedEdition.editionLabel}
                 </span>
               )}
-              {resolvedMode === 'mini_tryout' && !user && (
-                <span className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                  Tanpa Akun
-                </span>
-              )}
             </div>
             <h1 className="mt-2.5 text-xl font-extrabold text-slate-900 sm:text-2xl">
               {selectedPackage ? `Persiapan ${selectedPackage.title}` : 'Persiapan Ujian SKD'}

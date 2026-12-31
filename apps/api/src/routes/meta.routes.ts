@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { sql } from 'drizzle-orm';
 import type { AppDatabase } from '../db/index';
+import { requireAuthenticatedUser } from '../middleware/auth';
 import type { StorageProvider } from '../services/storage.service';
 import type { createRuleService } from '../services/rule.service';
 import type { createTryoutPackageService } from '../services/tryout-package.service';
@@ -26,13 +27,18 @@ export function registerMetaRoutes(
     };
   });
 
-  app.get('/api/v1/taxonomy', async (request, reply) => {
-    reply.header('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
-    reply.header('Vary', 'Origin');
-    const query = request.query as { edition?: string };
-    const edition = typeof query?.edition === 'string' && query.edition.trim() ? query.edition.trim() : undefined;
-    return deps.ruleService.getTaxonomyWithCounts(edition);
-  });
+  app.get(
+    '/api/v1/taxonomy',
+    { preHandler: [requireAuthenticatedUser] },
+    async (request, reply) => {
+      reply.header('Cache-Control', 'private, max-age=30');
+      reply.header('Vary', 'Origin');
+      const query = request.query as { edition?: string };
+      const edition =
+        typeof query?.edition === 'string' && query.edition.trim() ? query.edition.trim() : undefined;
+      return deps.ruleService.getTaxonomyWithCounts(edition);
+    },
+  );
 
   app.get('/api/v1/rules/active', async (_request, reply) => {
     reply.header('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
@@ -40,10 +46,14 @@ export function registerMetaRoutes(
     return deps.ruleService.getActiveRules();
   });
 
-  app.get('/api/v1/tryout-packages', async (request, reply) => {
-    reply.header('Cache-Control', 'no-store');
-    return deps.tryoutPackageService.listTryoutPackages(request.actor);
-  });
+  app.get(
+    '/api/v1/tryout-packages',
+    { preHandler: [requireAuthenticatedUser] },
+    async (request, reply) => {
+      reply.header('Cache-Control', 'no-store');
+      return deps.tryoutPackageService.listTryoutPackages(request.actor);
+    },
+  );
 
   // Safe static media handler for figural SVG/images
   app.get('/media/*', async (request, reply) => {

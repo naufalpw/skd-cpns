@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { MotionConfig, motion, useMotionValue } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, Clock, Pause, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Clock, MonitorPlay, Pause, Play } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import {
@@ -10,6 +10,10 @@ import {
   type MascotReactionState,
 } from '../components/landing/BrandMascot';
 import { DynamicHeroBackdrop } from '../components/landing/DynamicHeroBackdrop';
+import {
+  InteractivePlatformPreview,
+  type PreviewTabId,
+} from '../components/landing/InteractivePlatformPreview';
 import {
   InteractiveSampleCard,
   type SampleReactionPayload,
@@ -31,9 +35,13 @@ const MASCOT_TIPS: ReadonlyArray<string> = [
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
   const [hoveredTrack, setHoveredTrack] = useState<'01' | '02' | '03' | null>(null);
+  const [previewTab, setPreviewTab] = useState<PreviewTabId>(() =>
+    location.hash === '#penilaian' ? 'scoring' : 'cat',
+  );
   const [motionPaused, setMotionPaused] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(LANDING_MOTION_STORAGE_KEY) === '1';
@@ -148,6 +156,39 @@ export function LandingPage() {
     }));
   }, []);
 
+  const jumpToLandingSection = useCallback((sectionId: string) => {
+    if (sectionId === 'penilaian') {
+      setPreviewTab('scoring');
+      document.getElementById('pratinjau-cat')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (sectionId === 'pratinjau-cat') {
+      setPreviewTab('cat');
+      document.getElementById('pratinjau-cat')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  // Sync Navbar quick-jump hashes & repeated section clicks
+  useEffect(() => {
+    const hashId = location.hash.replace(/^#/, '');
+    if (hashId === 'penilaian' || hashId === 'pratinjau-cat' || hashId === 'coba-soal') {
+      const timer = window.setTimeout(() => jumpToLandingSection(hashId), 60);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [location.hash, jumpToLandingSection]);
+
+  useEffect(() => {
+    const onJump = (e: Event) => {
+      const sectionId = (e as CustomEvent<string>).detail;
+      if (sectionId) jumpToLandingSection(sectionId);
+    };
+    window.addEventListener('skd-landing-jump', onJump);
+    return () => window.removeEventListener('skd-landing-jump', onJump);
+  }, [jumpToLandingSection]);
+
   const {
     data: activeRules,
     isLoading: loadingRules,
@@ -165,10 +206,8 @@ export function LandingPage() {
     editions.find((e) => e.editionCode === activeEditionCode) ?? editions[0] ?? null;
 
   const fullRule = currentEdition?.fullCat ?? activeRules?.fullCat;
-  const miniRule = currentEdition?.miniTryout ?? activeRules?.miniTryout;
   const availableQuestionsCount =
     currentEdition?.totalAvailableQuestions ?? activeRules?.totalAvailableQuestions ?? 1256;
-  const editionQuery = `?edition=${encodeURIComponent(activeEditionCode)}`;
   const activeEditionLabel = currentEdition?.editionLabel ?? `CPNS ${activeEditionCode}`;
 
   const twkCfg = fullRule?.blueprintConfig.categories.TWK;
@@ -180,8 +219,9 @@ export function LandingPage() {
       <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC] text-[#0F172A]">
         {/* Section 1: Pointer-Reactive Dynamic Hero + Mascot + Live 1-Question Preview */}
         <section
+          id="coba-soal"
           ref={heroRef}
-          className="relative overflow-hidden bg-[#F8FAFC]"
+          className="relative scroll-mt-16 overflow-hidden bg-[#F8FAFC]"
         >
           <DynamicHeroBackdrop
             mouseX={mouseX}
@@ -271,24 +311,23 @@ export function LandingPage() {
                   </>
                 ) : (
                   <>
-                    <button
-                      type="button"
-                      onMouseEnter={() => prefetchRoute('/briefing/mini_tryout')}
-                      onFocus={() => prefetchRoute('/briefing/mini_tryout')}
-                      onClick={() => navigate(`/briefing/mini_tryout${editionQuery}`)}
+                    <Link
+                      to="/auth?tab=register"
+                      onMouseEnter={() => prefetchRoute('/auth')}
+                      onFocus={() => prefetchRoute('/auth')}
                       className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-[#2563EB]/25 hover:bg-[#1D4ED8] sm:w-auto"
                     >
-                      <span>Coba {miniRule?.totalQuestions ?? 15} Soal Gratis</span>
+                      <span>Daftar Gratis</span>
                       <ArrowRight className="h-4 w-4 shrink-0" />
-                    </button>
-                    <Link
-                      to="/simulasi"
-                      onMouseEnter={() => prefetchRoute('/simulasi')}
-                      onFocus={() => prefetchRoute('/simulasi')}
-                      className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-white sm:w-auto"
-                    >
-                      Lihat Paket Tryout
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => jumpToLandingSection('pratinjau-cat')}
+                      className="skd-tap inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#0F172A] hover:border-slate-400 hover:bg-white sm:w-auto"
+                    >
+                      <MonitorPlay className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                      Lihat Pratinjau CAT
+                    </button>
                   </>
                 )}
               </div>
@@ -296,7 +335,7 @@ export function LandingPage() {
               <p className="mt-2.5 text-xs text-[#64748B]">
                 {user
                   ? `Masuk sebagai ${user.name} · progres latihan dan timer simulasi tersimpan di akun.`
-                  : 'Mulai 15 soal singkat & baca materi tanpa akun. Masuk hanya untuk Tryout penuh dan Riwayat.'}
+                  : 'Daftar akun gratis untuk membuka 10 Tryout SKD, 6 Tryout SKB, materi, dan riwayat skor.'}
               </p>
 
               {/* Interactive Brand Mascot Companion */}
@@ -343,16 +382,24 @@ export function LandingPage() {
                 onReaction={handleSampleReaction}
                 onHoverOption={handleOptionHover}
                 motionPaused={motionPaused}
+                isAuthenticated={Boolean(user)}
               />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: 3 Interactive Editorial Track Cards + Compact Passing Grade Strip */}
+      {/* Section 2: Adaptive — 4-Tab Interactive Preview (Guest) OR 3 Quick Workspace Cards (Logged In) */}
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <div className="grid gap-4 md:grid-cols-3">
+          {!user ? (
+            <InteractivePlatformPreview
+              activeTab={previewTab}
+              onTabChange={setPreviewTab}
+              motionPaused={motionPaused}
+            />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-3">
             {/* 01 Simulasi Tryout — Interactive mini timer + progress bar preview */}
             <Link
               to="/simulasi"
@@ -539,6 +586,7 @@ export function LandingPage() {
               </span>
             </Link>
           </div>
+          )}
 
           {/* Compact Single-Row Passing Grade Strip */}
           <div className="mt-7 border-t border-slate-200 pt-5">

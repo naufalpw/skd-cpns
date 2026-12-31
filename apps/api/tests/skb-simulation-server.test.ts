@@ -158,7 +158,13 @@ describe('SKB Server Simulation, Multi-Tryout Catalog (198 Qs), Security, Concur
   });
 
   it('2. Enforces login requirement (401), strict owner isolation (403), zero answer leakage, and review lock while in_progress', async () => {
-    // Guest cannot create SKB session
+    // Guest cannot list SKB packages or create SKB session
+    const guestPackages = await app.inject({
+      method: 'GET',
+      url: '/api/v1/skb/packages',
+    });
+    expect(guestPackages.statusCode).toBe(401);
+
     const guestCreate = await app.inject({
       method: 'POST',
       url: '/api/v1/skb/sessions',

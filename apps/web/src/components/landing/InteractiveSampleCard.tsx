@@ -239,12 +239,14 @@ interface InteractiveSampleCardProps {
   onReaction?: (payload: SampleReactionPayload) => void;
   onHoverOption?: (hovering: boolean) => void;
   motionPaused?: boolean;
+  isAuthenticated?: boolean;
 }
 
 export function InteractiveSampleCard({
   onReaction,
   onHoverOption,
   motionPaused = false,
+  isAuthenticated = false,
 }: InteractiveSampleCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const cardMouseX = useMotionValue(0);
@@ -623,12 +625,20 @@ export function InteractiveSampleCard({
         </button>
 
         <Link
-          to={sample.ctaTo}
-          onMouseEnter={() => prefetchRoute(sample.ctaTo)}
-          onFocus={() => prefetchRoute(sample.ctaTo)}
+          to={
+            isAuthenticated
+              ? sample.ctaTo
+              : `/auth?tab=register&next=${encodeURIComponent(sample.ctaTo)}`
+          }
+          onMouseEnter={() => prefetchRoute(isAuthenticated ? sample.ctaTo : '/auth')}
+          onFocus={() => prefetchRoute(isAuthenticated ? sample.ctaTo : '/auth')}
           className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:underline"
         >
-          {sample.ctaLabel}
+          {isAuthenticated
+            ? sample.ctaLabel
+            : sample.tab === 'SKB'
+              ? 'Daftar untuk Tryout SKB'
+              : 'Daftar untuk mulai tryout'}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

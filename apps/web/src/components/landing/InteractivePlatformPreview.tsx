@@ -282,7 +282,7 @@ export function InteractivePlatformPreview({
   return (
     <div id="pratinjau-cat" className="scroll-mt-20">
       {/* Section Header */}
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div className="flex flex-col gap-4">
         <div>
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
             Pratinjau Interaktif Aplikasi
@@ -295,12 +295,12 @@ export function InteractivePlatformPreview({
           </p>
         </div>
 
-        {/* 4-Tab Bar */}
+        {/* 4-Tab Bar (2x2 on narrow mobile, crisp single horizontal pill bar on sm+) */}
         <div
           id="penilaian"
           role="tablist"
           aria-label="Pilih pratinjau fitur aplikasi"
-          className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center"
+          className="grid w-full grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:self-start"
         >
           {PREVIEW_TABS.map((tab) => {
             const Icon = tab.icon;

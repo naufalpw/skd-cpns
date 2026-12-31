@@ -12,7 +12,6 @@ interface DynamicHeroBackdropProps {
   normX: MotionValue<number>;
   normY: MotionValue<number>;
   pointerActive: MotionValue<number>;
-  motionPaused: boolean;
 }
 
 /**
@@ -26,7 +25,6 @@ export function DynamicHeroBackdrop({
   normX,
   normY,
   pointerActive,
-  motionPaused,
 }: DynamicHeroBackdropProps) {
   const smoothX = useSpring(mouseX, { stiffness: 260, damping: 28, mass: 0.35 });
   const smoothY = useSpring(mouseY, { stiffness: 260, damping: 28, mass: 0.35 });
@@ -63,38 +61,34 @@ export function DynamicHeroBackdrop({
       />
 
       {/* Layer 2: Interactive Electric Blue dot spotlight + aura + architectural ring */}
-      {!motionPaused && (
-        <>
-          <motion.div
-            data-hero-spotlight="dots"
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(37, 99, 235, 0.94) 1.95px, transparent 1.95px)',
-              backgroundSize: '24px 24px',
-              maskImage: dotMask,
-              WebkitMaskImage: dotMask,
-              opacity: smoothActive,
-            }}
-          />
-          <motion.div
-            data-hero-spotlight="glow"
-            className="absolute inset-0"
-            style={{
-              backgroundImage: ambientGlow,
-              opacity: smoothActive,
-            }}
-          />
-          <motion.div
-            data-hero-spotlight="ring"
-            className="absolute left-0 top-0 h-[168px] w-[168px] rounded-full border border-[#2563EB]/20 bg-[#2563EB]/[0.025]"
-            style={{
-              x: ringX,
-              y: ringY,
-              opacity: smoothActive,
-            }}
-          />
-        </>
-      )}
+      <motion.div
+        data-hero-spotlight="dots"
+        className="absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(37, 99, 235, 0.94) 1.95px, transparent 1.95px)',
+          backgroundSize: '24px 24px',
+          maskImage: dotMask,
+          WebkitMaskImage: dotMask,
+          opacity: smoothActive,
+        }}
+      />
+      <motion.div
+        data-hero-spotlight="glow"
+        className="absolute inset-0"
+        style={{
+          backgroundImage: ambientGlow,
+          opacity: smoothActive,
+        }}
+      />
+      <motion.div
+        data-hero-spotlight="ring"
+        className="absolute left-0 top-0 h-[168px] w-[168px] rounded-full border border-[#2563EB]/20 bg-[#2563EB]/[0.025]"
+        style={{
+          x: ringX,
+          y: ringY,
+          opacity: smoothActive,
+        }}
+      />
 
       {/* Soft top/bottom edge fade so blueprint merges cleanly into navbar and Section 2 */}
       <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#F8FAFC] to-transparent" />
@@ -104,11 +98,11 @@ export function DynamicHeroBackdrop({
       {/* 1. Top-left blue outline triangle */}
       <motion.div
         data-parallax-shape="1"
-        style={motionPaused ? undefined : { x: nearX, y: nearY }}
+        style={{ x: nearX, y: nearY }}
         className="absolute left-[3%] top-6 hidden opacity-65 lg:block xl:left-[3.5%] xl:top-9"
       >
         <motion.div
-          animate={motionPaused ? undefined : { y: [0, -7, 0], rotate: [-5, 5, -5] }}
+          animate={{ y: [0, -7, 0], rotate: [-5, 5, -5] }}
           transition={{ duration: 7.2, repeat: Infinity, ease: 'easeInOut' }}
         >
           <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
@@ -126,11 +120,11 @@ export function DynamicHeroBackdrop({
       {/* 2. Top-center coral concentric ring */}
       <motion.div
         data-parallax-shape="2"
-        style={motionPaused ? undefined : { x: midX, y: midY }}
+        style={{ x: midX, y: midY }}
         className="absolute left-[46%] top-7 hidden opacity-65 lg:block"
       >
         <motion.div
-          animate={motionPaused ? undefined : { y: [0, 7, 0], scale: [1, 1.06, 1] }}
+          animate={{ y: [0, 7, 0], scale: [1, 1.06, 1] }}
           transition={{ duration: 8.2, repeat: Infinity, ease: 'easeInOut' }}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -143,11 +137,11 @@ export function DynamicHeroBackdrop({
       {/* 3. Right peripheral mini CAT keycap chip */}
       <motion.div
         data-parallax-shape="3"
-        style={motionPaused ? undefined : { x: farX, y: farY }}
+        style={{ x: farX, y: farY }}
         className="absolute right-[2.5%] top-12 hidden xl:block"
       >
         <motion.div
-          animate={motionPaused ? undefined : { y: [0, -6, 0], rotate: [5, 0, 5] }}
+          animate={{ y: [0, -6, 0], rotate: [5, 0, 5] }}
           transition={{ duration: 8.8, repeat: Infinity, ease: 'easeInOut' }}
           className="flex items-center gap-1 rounded-lg border border-slate-200/90 bg-white/90 px-2 py-1 font-mono-timer text-[10px] font-bold text-slate-500 shadow-xs"
         >
@@ -163,11 +157,11 @@ export function DynamicHeroBackdrop({
       {/* 4. Bottom-left geometric diamond */}
       <motion.div
         data-parallax-shape="4"
-        style={motionPaused ? undefined : { x: midX, y: farY }}
+        style={{ x: midX, y: farY }}
         className="absolute bottom-10 left-[2%] hidden opacity-60 md:block"
       >
         <motion.div
-          animate={motionPaused ? undefined : { y: [0, 6, 0], rotate: [0, 14, 0] }}
+          animate={{ y: [0, 6, 0], rotate: [0, 14, 0] }}
           transition={{ duration: 7.8, repeat: Infinity, ease: 'easeInOut' }}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -189,11 +183,11 @@ export function DynamicHeroBackdrop({
       {/* 5. Bottom-right coral checkmark spark */}
       <motion.div
         data-parallax-shape="5"
-        style={motionPaused ? undefined : { x: nearX, y: midY }}
+        style={{ x: nearX, y: midY }}
         className="absolute bottom-8 right-[3%] opacity-70"
       >
         <motion.div
-          animate={motionPaused ? undefined : { y: [0, -6, 0], scale: [1, 1.07, 1] }}
+          animate={{ y: [0, -6, 0], scale: [1, 1.07, 1] }}
           transition={{ duration: 6.6, repeat: Infinity, ease: 'easeInOut' }}
         >
           <svg width="24" height="24" viewBox="0 0 26 26" fill="none">

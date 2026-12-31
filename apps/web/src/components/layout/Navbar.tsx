@@ -77,9 +77,9 @@ export function Navbar() {
   };
 
   const handleLogout = async () => {
-    await logout();
     setMobileOpen(false);
-    navigate('/');
+    navigate('/', { replace: true });
+    await logout();
   };
 
   const showWorkspaceNav = Boolean(user);

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -17,7 +16,6 @@ import {
   Send,
   XCircle,
 } from 'lucide-react';
-import { prefetchRoute } from '../../utils/lazyWithRetry';
 import { DUR_FAST, EASE_OUT, SlidingPill } from '../ui/MotionPrimitives';
 
 export type PreviewTabId = 'cat' | 'scoring' | 'review' | 'progress';
@@ -25,7 +23,6 @@ export type PreviewTabId = 'cat' | 'scoring' | 'review' | 'progress';
 interface InteractivePlatformPreviewProps {
   activeTab: PreviewTabId;
   onTabChange: (tab: PreviewTabId) => void;
-  motionPaused: boolean;
 }
 
 const PREVIEW_TABS: ReadonlyArray<{
@@ -191,7 +188,6 @@ const STUDY_CHECKLIST_DEMO = [
 export function InteractivePlatformPreview({
   activeTab,
   onTabChange,
-  motionPaused,
 }: InteractivePlatformPreviewProps) {
   // Tab 1: Interactive CAT Workspace state
   const [catTrack, setCatTrack] = useState<'skd' | 'skb'>('skd');
@@ -357,9 +353,6 @@ export function InteractivePlatformPreview({
                     : 'Pratinjau · /materi & /history'}
             </span>
           </div>
-          <span className="rounded-full bg-[#2563EB]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#2563EB]">
-            Mode Pratinjau Interaktif
-          </span>
         </div>
 
         {/* Dynamic Tab Body */}
@@ -369,10 +362,10 @@ export function InteractivePlatformPreview({
             {activeTab === 'cat' && (
               <motion.div
                 key="tab-cat"
-                initial={motionPaused ? false : { opacity: 0.25, y: 5 }}
+                initial={{ opacity: 0.25, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={motionPaused ? undefined : { opacity: 0.25 }}
-                transition={{ duration: motionPaused ? 0 : DUR_FAST, ease: EASE_OUT }}
+                exit={{ opacity: 0.25 }}
+                transition={{ duration: DUR_FAST, ease: EASE_OUT }}
                 className="space-y-4"
               >
                 {/* CAT Top Workspace Header */}
@@ -605,10 +598,10 @@ export function InteractivePlatformPreview({
             {activeTab === 'scoring' && (
               <motion.div
                 key="tab-scoring"
-                initial={motionPaused ? false : { opacity: 0.25, y: 5 }}
+                initial={{ opacity: 0.25, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={motionPaused ? undefined : { opacity: 0.25 }}
-                transition={{ duration: motionPaused ? 0 : DUR_FAST, ease: EASE_OUT }}
+                exit={{ opacity: 0.25 }}
+                transition={{ duration: DUR_FAST, ease: EASE_OUT }}
                 className="space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -927,10 +920,10 @@ export function InteractivePlatformPreview({
             {activeTab === 'review' && (
               <motion.div
                 key="tab-review"
-                initial={motionPaused ? false : { opacity: 0.25, y: 5 }}
+                initial={{ opacity: 0.25, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={motionPaused ? undefined : { opacity: 0.25 }}
-                transition={{ duration: motionPaused ? 0 : DUR_FAST, ease: EASE_OUT }}
+                exit={{ opacity: 0.25 }}
+                transition={{ duration: DUR_FAST, ease: EASE_OUT }}
                 className="space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1121,10 +1114,10 @@ export function InteractivePlatformPreview({
             {activeTab === 'progress' && (
               <motion.div
                 key="tab-progress"
-                initial={motionPaused ? false : { opacity: 0.25, y: 5 }}
+                initial={{ opacity: 0.25, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={motionPaused ? undefined : { opacity: 0.25 }}
-                transition={{ duration: motionPaused ? 0 : DUR_FAST, ease: EASE_OUT }}
+                exit={{ opacity: 0.25 }}
+                transition={{ duration: DUR_FAST, ease: EASE_OUT }}
                 className="grid gap-4 lg:grid-cols-12"
               >
                 {/* Left: Interactive Study Checklist */}
@@ -1313,32 +1306,6 @@ export function InteractivePlatformPreview({
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-
-        {/* Clean Bottom Account Invitation Bar inside Preview */}
-        <div className="flex flex-col justify-between gap-3 border-t border-slate-200 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
-          <p className="text-xs text-[#475569]">
-            <strong className="font-bold text-[#0F172A]">Siap mencoba penuh?</strong> Buat akun gratis untuk membuka 10 Tryout SKD, 6 Tryout SKB, materi, dan riwayat skor.
-          </p>
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              to="/auth"
-              onMouseEnter={() => prefetchRoute('/auth')}
-              onFocus={() => prefetchRoute('/auth')}
-              className="skd-tap rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-50"
-            >
-              Masuk
-            </Link>
-            <Link
-              to="/auth?tab=register"
-              onMouseEnter={() => prefetchRoute('/auth')}
-              onFocus={() => prefetchRoute('/auth')}
-              className="skd-tap inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
-            >
-              Daftar Gratis
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
         </div>
       </div>
     </div>

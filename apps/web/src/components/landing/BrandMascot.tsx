@@ -19,7 +19,6 @@ export interface MascotReactionState {
 interface BrandMascotProps {
   reaction: MascotReactionState;
   streak: number;
-  motionPaused: boolean;
   onPoke: () => void;
 }
 
@@ -53,7 +52,6 @@ const CONFETTI_PIECES: ReadonlyArray<{
 export function BrandMascot({
   reaction,
   streak,
-  motionPaused,
   onPoke,
 }: BrandMascotProps) {
   const mascotRef = useRef<HTMLDivElement | null>(null);
@@ -77,12 +75,6 @@ export function BrandMascot({
 
   // Track pointer globally relative to Cekki's own face center
   useEffect(() => {
-    if (motionPaused) {
-      lookX.set(0);
-      lookY.set(0);
-      return;
-    }
-
     const handlePointerMove = (e: globalThis.PointerEvent) => {
       if (e.pointerType === 'touch') return;
       const el = mascotRef.current;
@@ -122,24 +114,20 @@ export function BrandMascot({
       document.removeEventListener('mouseleave', handlePointerReset);
       window.removeEventListener('blur', handlePointerReset);
     };
-  }, [motionPaused, lookX, lookY]);
+  }, [lookX, lookY]);
 
   // Periodic natural blink every ~4.1 seconds
   useEffect(() => {
-    if (motionPaused) {
-      setBlinking(false);
-      return;
-    }
     let blinkTimeout: number | undefined;
     const interval = window.setInterval(() => {
       setBlinking(true);
-      blinkTimeout = window.setTimeout(() => setBlinking(false), 145);
+      blinkTimeout = window.setTimeout(() => setBlinking(false), 150);
     }, 4100);
     return () => {
       window.clearInterval(interval);
       if (blinkTimeout) window.clearTimeout(blinkTimeout);
     };
-  }, [motionPaused]);
+  }, []);
 
   const { mood, message, nonce } = reaction;
   const isCelebrate = mood === 'celebrate';
@@ -149,19 +137,17 @@ export function BrandMascot({
   const isPoked = mood === 'poked';
 
   // Inner mood/breathing animation (decoupled from outer cursor tilt/shift group)
-  const bodyAnimate = motionPaused
-    ? undefined
-    : isCelebrate
-      ? { y: [0, -13, 0, -5, 0], rotate: [0, -6, 6, -2, 0], scale: [1, 1.07, 0.97, 1] }
-      : isOops
-        ? { x: [0, -5, 5, -3, 2, 0], rotate: [0, -4, 4, -2, 0] }
-        : isPoked
-          ? { scaleX: [1, 1.13, 0.93, 1.04, 1], scaleY: [1, 0.87, 1.09, 0.97, 1], y: [0, 3, -8, 0] }
-          : isEncourage
-            ? { y: [0, -6, 0], rotate: [0, 4, 0] }
-            : isCurious
-              ? { rotate: 4, x: 3, y: -2 }
-              : { y: [0, -3.5, 0], rotate: 0, x: 0 };
+  const bodyAnimate = isCelebrate
+    ? { y: [0, -13, 0, -5, 0], rotate: [0, -6, 6, -2, 0], scale: [1, 1.07, 0.97, 1] }
+    : isOops
+      ? { x: [0, -5, 5, -3, 2, 0], rotate: [0, -4, 4, -2, 0] }
+      : isPoked
+        ? { scaleX: [1, 1.13, 0.93, 1.04, 1], scaleY: [1, 0.87, 1.09, 0.97, 1], y: [0, 3, -8, 0] }
+        : isEncourage
+          ? { y: [0, -6, 0], rotate: [0, 4, 0] }
+          : isCurious
+            ? { rotate: 4, x: 3, y: -2 }
+            : { y: [0, -3.5, 0], rotate: 0, x: 0 };
 
   const bodyTransition = isCelebrate
     ? { duration: 0.58, ease: EASE_OUT }
@@ -181,15 +167,15 @@ export function BrandMascot({
       <motion.button
         type="button"
         onClick={onPoke}
-        whileHover={motionPaused ? undefined : { scale: 1.05 }}
-        whileTap={motionPaused ? undefined : { scale: 0.95 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         transition={{ duration: 0.16, ease: EASE_OUT }}
         aria-label="Maskot interaktif skd cpns, klik untuk melihat tips CAT singkat"
         className="group relative shrink-0 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
       >
         {/* Crisp Vector Confetti Burst on Celebrate */}
         <AnimatePresence>
-          {isCelebrate && !motionPaused && (
+          {isCelebrate && (
             <div
               key={`confetti-${nonce}`}
               aria-hidden="true"
@@ -231,11 +217,9 @@ export function BrandMascot({
               ry="5.5"
               fill="#0F172A"
               animate={
-                motionPaused
-                  ? { opacity: 0.1 }
-                  : isCelebrate
-                    ? { scaleX: [1, 0.72, 1], opacity: [0.12, 0.05, 0.12] }
-                    : { scaleX: [1, 0.94, 1], opacity: [0.11, 0.08, 0.11] }
+                isCelebrate
+                  ? { scaleX: [1, 0.72, 1], opacity: [0.12, 0.05, 0.12] }
+                  : { scaleX: [1, 0.94, 1], opacity: [0.11, 0.08, 0.11] }
               }
               transition={
                 isCelebrate
@@ -248,16 +232,12 @@ export function BrandMascot({
             {/* Outer Group: Smooth 60fps pointer tilt & subtle follow (never overwritten by mood) */}
             <motion.g
               data-mascot-tilt="true"
-              style={
-                motionPaused
-                  ? { transformOrigin: '64px 76px' }
-                  : {
-                      transformOrigin: '64px 76px',
-                      rotate: bodyTilt,
-                      x: bodyShiftX,
-                      y: bodyShiftY,
-                    }
-              }
+              style={{
+                transformOrigin: '64px 76px',
+                rotate: bodyTilt,
+                x: bodyShiftX,
+                y: bodyShiftY,
+              }}
             >
               {/* Inner Group: Mood, bounce, celebrate, and breathing animations */}
               <motion.g
@@ -275,13 +255,11 @@ export function BrandMascot({
                   rx="6.5"
                   fill="#1D4ED8"
                   animate={
-                    motionPaused
-                      ? undefined
-                      : isCelebrate
-                        ? { rotate: [0, -34, 8, -24, 0], y: [0, -8, 0] }
-                        : isPoked
-                          ? { rotate: [0, -25, 10, 0] }
-                          : { rotate: 0, y: 0 }
+                    isCelebrate
+                      ? { rotate: [0, -34, 8, -24, 0], y: [0, -8, 0] }
+                      : isPoked
+                        ? { rotate: [0, -25, 10, 0] }
+                        : { rotate: 0, y: 0 }
                   }
                   transition={{ duration: 0.5 }}
                   style={{ transformOrigin: '22px 74px' }}
@@ -296,13 +274,11 @@ export function BrandMascot({
                   rx="6.5"
                   fill="#1D4ED8"
                   animate={
-                    motionPaused
-                      ? undefined
-                      : isCelebrate || isPoked
-                        ? { rotate: [0, 38, -10, 28, 0], y: [0, -9, 0] }
-                        : isCurious
-                          ? { rotate: 18, y: -3 }
-                          : { rotate: 0, y: 0 }
+                    isCelebrate || isPoked
+                      ? { rotate: [0, 38, -10, 28, 0], y: [0, -9, 0] }
+                      : isCurious
+                        ? { rotate: 18, y: -3 }
+                        : { rotate: 0, y: 0 }
                   }
                   transition={{ duration: 0.45 }}
                   style={{ transformOrigin: '106px 74px' }}
@@ -333,11 +309,9 @@ export function BrandMascot({
                 {/* Signature Coral Red Checkmark Crest sprouting from top-right */}
                 <motion.g
                   animate={
-                    motionPaused
-                      ? undefined
-                      : isCelebrate || isPoked
-                        ? { rotate: [0, 14, -10, 6, 0], scale: [1, 1.14, 1] }
-                        : { rotate: [0, 3.5, 0] }
+                    isCelebrate || isPoked
+                      ? { rotate: [0, 14, -10, 6, 0], scale: [1, 1.14, 1] }
+                      : { rotate: [0, 3.5, 0] }
                   }
                   transition={
                     isCelebrate || isPoked
@@ -367,7 +341,7 @@ export function BrandMascot({
                 {/* 2.5D Shifting Face Visor + Features */}
                 <motion.g
                   data-mascot-face="true"
-                  style={motionPaused ? undefined : { x: faceX, y: faceY }}
+                  style={{ x: faceX, y: faceY }}
                 >
                   {/* Crisp White Face Visor */}
                   <rect
@@ -395,23 +369,54 @@ export function BrandMascot({
                       <path d="M72 67 Q78.5 59 85 67" />
                     </g>
                   ) : (
-                    /* Cursor-tracked pupils + natural periodic blink */
+                    /* Cursor-tracked pupils + natural in-place "-" blink (fixed cx/cy) */
                     <motion.g
                       data-mascot-pupils="true"
-                      style={motionPaused ? undefined : { x: pupilX, y: pupilY }}
+                      style={{ x: pupilX, y: pupilY }}
                     >
-                      <motion.g
-                        animate={{ scaleY: blinking ? 0.1 : 1 }}
-                        transition={{ duration: 0.08 }}
-                        style={{ transformOrigin: '64px 66px' }}
-                      >
-                        {/* Left eye */}
-                        <ellipse cx="49.5" cy="65.5" rx="5.2" ry="6.2" fill="#0F172A" />
-                        <circle cx="51.4" cy="63.3" r="1.8" fill="#FFFFFF" />
-                        {/* Right eye */}
-                        <ellipse cx="78.5" cy="65.5" rx="5.2" ry="6.2" fill="#0F172A" />
-                        <circle cx="80.4" cy="63.3" r="1.8" fill="#FFFFFF" />
-                      </motion.g>
+                      {/* Left eye: smoothly flattens in place to "-" at exact cy=65.5 */}
+                      <motion.ellipse
+                        cx="49.5"
+                        cy="65.5"
+                        fill="#0F172A"
+                        initial={false}
+                        animate={{
+                          rx: blinking ? 6.2 : 5.2,
+                          ry: blinking ? 1.25 : 6.2,
+                        }}
+                        transition={{ duration: 0.085, ease: 'easeInOut' }}
+                      />
+                      <motion.circle
+                        cx="51.4"
+                        cy="63.3"
+                        r="1.8"
+                        fill="#FFFFFF"
+                        initial={false}
+                        animate={{ opacity: blinking ? 0 : 1 }}
+                        transition={{ duration: 0.06 }}
+                      />
+
+                      {/* Right eye: smoothly flattens in place to "-" at exact cy=65.5 */}
+                      <motion.ellipse
+                        cx="78.5"
+                        cy="65.5"
+                        fill="#0F172A"
+                        initial={false}
+                        animate={{
+                          rx: blinking ? 6.2 : 5.2,
+                          ry: blinking ? 1.25 : 6.2,
+                        }}
+                        transition={{ duration: 0.085, ease: 'easeInOut' }}
+                      />
+                      <motion.circle
+                        cx="80.4"
+                        cy="63.3"
+                        r="1.8"
+                        fill="#FFFFFF"
+                        initial={false}
+                        animate={{ opacity: blinking ? 0 : 1 }}
+                        transition={{ duration: 0.06 }}
+                      />
 
                       {/* Empathetic tilted brows when oops */}
                       {isOops && (

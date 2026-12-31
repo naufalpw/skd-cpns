@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { MotionConfig, motion, useMotionValue } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, Clock, MonitorPlay, Pause, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Clock, Info, MonitorPlay, X } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
 import {
@@ -18,12 +18,11 @@ import {
   InteractiveSampleCard,
   type SampleReactionPayload,
 } from '../components/landing/InteractiveSampleCard';
+import { BrandLockup } from '../components/ui/BrandLogo';
 import { EASE_OUT, SkeletonBlock } from '../components/ui/MotionPrimitives';
 import { QueryErrorBanner } from '../components/ui/QueryErrorBanner';
 import { useAuth } from '../context/AuthContext';
 import { prefetchRoute } from '../utils/lazyWithRetry';
-
-const LANDING_MOTION_STORAGE_KEY = 'skd_landing_motion_paused';
 
 const MASCOT_TIPS: ReadonlyArray<string> = [
   'Tip CAT: tekan tombol A–E di keyboard untuk menjawab jauh lebih cepat!',
@@ -36,31 +35,29 @@ const MASCOT_TIPS: ReadonlyArray<string> = [
 export function LandingPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const [selectedEditionCode, setSelectedEditionCode] = useState<string | null>(null);
   const [hoveredTrack, setHoveredTrack] = useState<'01' | '02' | '03' | null>(null);
   const [previewTab, setPreviewTab] = useState<PreviewTabId>(() =>
     location.hash === '#penilaian' ? 'scoring' : 'cat',
   );
-  const [motionPaused, setMotionPaused] = useState<boolean>(() => {
-    try {
-      return window.localStorage.getItem(LANDING_MOTION_STORAGE_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
 
-  const toggleMotionPaused = useCallback(() => {
-    setMotionPaused((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(LANDING_MOTION_STORAGE_KEY, next ? '1' : '0');
-      } catch {
-        // Ignore storage restrictions
-      }
-      return next;
-    });
-  }, []);
+  const needAuthBanner = !user && searchParams.get('needAuth') === '1';
+  const rawNext = searchParams.get('next');
+  const safeNext =
+    rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : null;
+  const loginLink = safeNext ? `/auth?next=${encodeURIComponent(safeNext)}` : '/auth';
+  const registerLink = safeNext
+    ? `/auth?tab=register&next=${encodeURIComponent(safeNext)}`
+    : '/auth?tab=register';
+
+  const dismissAuthBanner = useCallback(() => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('needAuth');
+    nextParams.delete('next');
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   // Shared 60fps pointer MotionValues (0 React re-renders per mouse pixel)
   const heroRef = useRef<HTMLElement | null>(null);
@@ -80,13 +77,6 @@ export function LandingPage() {
   });
 
   useEffect(() => {
-    if (motionPaused) {
-      normX.set(0);
-      normY.set(0);
-      pointerActive.set(0);
-      return;
-    }
-
     const handleWindowPointerMove = (e: globalThis.PointerEvent) => {
       if (e.pointerType === 'touch') return;
       const rect = heroRef.current?.getBoundingClientRect();
@@ -123,7 +113,7 @@ export function LandingPage() {
       document.removeEventListener('mouseleave', handlePointerExit);
       window.removeEventListener('blur', handlePointerExit);
     };
-  }, [motionPaused, mouseX, mouseY, normX, normY, pointerActive]);
+  }, [mouseX, mouseY, normX, normY, pointerActive]);
 
   const handleSampleReaction = useCallback((payload: SampleReactionPayload) => {
     setStreak(payload.streak);
@@ -217,6 +207,42 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="never">
       <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAFC] text-[#0F172A]">
+        {/* Gentle Auth Notice when redirected from a protected URL */}
+        {needAuthBanner && (
+          <div className="border-b border-blue-200/80 bg-blue-50/90">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-blue-950 sm:px-6 lg:px-8">
+              <div className="flex items-center gap-2">
+                <Info className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                <span>
+                  Masuk atau daftar akun gratis untuk membuka halaman tersebut — atau coba pratinjau di bawah dulu.
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Link
+                  to={loginLink}
+                  className="rounded-lg border border-blue-300 bg-white px-2.5 py-1 font-bold text-[#2563EB] hover:bg-blue-50"
+                >
+                  Masuk
+                </Link>
+                <Link
+                  to={registerLink}
+                  className="rounded-lg bg-[#2563EB] px-2.5 py-1 font-bold text-white hover:bg-[#1D4ED8]"
+                >
+                  Daftar Gratis
+                </Link>
+                <button
+                  type="button"
+                  onClick={dismissAuthBanner}
+                  aria-label="Tutup pemberitahuan"
+                  className="cursor-pointer rounded-md p-1 text-blue-700/70 hover:bg-blue-100 hover:text-blue-950"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Section 1: Pointer-Reactive Dynamic Hero + Mascot + Live 1-Question Preview */}
         <section
           id="coba-soal"
@@ -229,7 +255,6 @@ export function LandingPage() {
             normX={normX}
             normY={normY}
             pointerActive={pointerActive}
-            motionPaused={motionPaused}
           />
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
@@ -241,40 +266,12 @@ export function LandingPage() {
                 transition={{ duration: 0.22, ease: EASE_OUT }}
                 className="min-w-0 lg:col-span-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      {!motionPaused && (
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4A4A] opacity-60" />
-                      )}
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4A4A]" />
-                    </span>
-                    <span>SKD &amp; SKB CPNS 2026</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={toggleMotionPaused}
-                    aria-pressed={motionPaused}
-                    title={
-                      motionPaused
-                        ? 'Aktifkan efek animasi dan kursor di halaman ini'
-                        : 'Jeda efek animasi dan kursor di halaman ini'
-                    }
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-[#64748B] shadow-2xs transition hover:border-slate-300 hover:bg-white hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
-                  >
-                    {motionPaused ? (
-                      <>
-                        <Play className="h-3 w-3 text-[#2563EB]" />
-                        <span>Aktifkan Efek</span>
-                      </>
-                    ) : (
-                      <>
-                        <Pause className="h-3 w-3 text-slate-400" />
-                        <span>Jeda Efek</span>
-                      </>
-                    )}
-                  </button>
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF4A4A] opacity-60" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4A4A]" />
+                  </span>
+                  <span>SKD &amp; SKB CPNS 2026</span>
                 </div>
 
               <h1 className="mt-3.5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-5xl">
@@ -312,7 +309,7 @@ export function LandingPage() {
                 ) : (
                   <>
                     <Link
-                      to="/auth?tab=register"
+                      to={registerLink}
                       onMouseEnter={() => prefetchRoute('/auth')}
                       onFocus={() => prefetchRoute('/auth')}
                       className="skd-tap inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-[#2563EB]/25 hover:bg-[#1D4ED8] sm:w-auto"
@@ -343,7 +340,6 @@ export function LandingPage() {
                 <BrandMascot
                   reaction={reaction}
                   streak={streak}
-                  motionPaused={motionPaused}
                   onPoke={handlePokeMascot}
                 />
               </div>
@@ -381,7 +377,6 @@ export function LandingPage() {
               <InteractiveSampleCard
                 onReaction={handleSampleReaction}
                 onHoverOption={handleOptionHover}
-                motionPaused={motionPaused}
                 isAuthenticated={Boolean(user)}
               />
             </motion.div>
@@ -396,7 +391,6 @@ export function LandingPage() {
             <InteractivePlatformPreview
               activeTab={previewTab}
               onTabChange={setPreviewTab}
-              motionPaused={motionPaused}
             />
           ) : (
             <div className="grid gap-4 md:grid-cols-3">
@@ -437,8 +431,8 @@ export function LandingPage() {
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
                     <motion.div
-                      animate={{ width: !motionPaused && hoveredTrack === '01' ? '76%' : '42%' }}
-                      transition={{ duration: motionPaused ? 0 : 0.35, ease: EASE_OUT }}
+                      animate={{ width: hoveredTrack === '01' ? '76%' : '42%' }}
+                      transition={{ duration: 0.35, ease: EASE_OUT }}
                       className="h-full rounded-full bg-[#2563EB]"
                     />
                   </div>
@@ -487,21 +481,21 @@ export function LandingPage() {
                     <motion.span
                       key={chip}
                       animate={{
-                        y: !motionPaused && hoveredTrack === '02' ? -2 : 0,
+                        y: hoveredTrack === '02' ? -2 : 0,
                         backgroundColor:
-                          !motionPaused && hoveredTrack === '02' && idx % 2 === 0
+                          hoveredTrack === '02' && idx % 2 === 0
                             ? '#2563EB'
-                            : !motionPaused && hoveredTrack === '02' && idx === 3
+                            : hoveredTrack === '02' && idx === 3
                               ? '#FF4A4A'
                               : '#F1F5F9',
                         color:
-                          !motionPaused && hoveredTrack === '02' && (idx % 2 === 0 || idx === 3)
+                          hoveredTrack === '02' && (idx % 2 === 0 || idx === 3)
                             ? '#FFFFFF'
                             : '#334155',
                       }}
                       transition={{
-                        duration: motionPaused ? 0 : 0.22,
-                        delay: !motionPaused && hoveredTrack === '02' ? idx * 0.04 : 0,
+                        duration: 0.22,
+                        delay: hoveredTrack === '02' ? idx * 0.04 : 0,
                       }}
                       className="rounded-md px-2 py-0.5 font-mono-timer text-[10px] font-bold"
                     >
@@ -555,9 +549,9 @@ export function LandingPage() {
                       <motion.span
                         key={stepLabel}
                         animate={{
-                          scale: !motionPaused && hoveredTrack === '03' ? [1, 1.05, 1] : 1,
+                          scale: hoveredTrack === '03' ? [1, 1.05, 1] : 1,
                         }}
-                        transition={{ duration: motionPaused ? 0 : 0.25, delay: idx * 0.06 }}
+                        transition={{ duration: 0.25, delay: idx * 0.06 }}
                         className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600"
                       >
                         <span
@@ -676,6 +670,118 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* Clean Editorial Light Footer with Encouraging Slogan & Login/Try CTA */}
+      <footer className="border-t border-slate-200 bg-[#F8FAFC]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-lg">
+              <BrandLockup layout="horizontal" />
+              <p className="mt-3 text-base font-extrabold tracking-tight text-[#0F172A] sm:text-lg">
+                Latihan terukur hari ini, lebih tenang saat hari tes CAT.
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] sm:text-sm">
+                {user
+                  ? 'Lanjutkan paket Tryout SKD & SKB Anda, pantau perkembangan skor, dan matangkan materi setiap hari.'
+                  : 'Masuk atau daftar akun gratis untuk membuka 10 paket Tryout SKD, 6 paket Tryout SKB, latihan topik, dan riwayat skor tersinkron.'}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              {user ? (
+                <>
+                  <Link
+                    to="/simulasi"
+                    onMouseEnter={() => prefetchRoute('/simulasi')}
+                    onFocus={() => prefetchRoute('/simulasi')}
+                    className="skd-tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
+                  >
+                    <span>Pilih Paket Tryout</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to="/history"
+                    onMouseEnter={() => prefetchRoute('/history')}
+                    onFocus={() => prefetchRoute('/history')}
+                    className="skd-tap inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
+                  >
+                    Buka Riwayat
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to={registerLink}
+                    onMouseEnter={() => prefetchRoute('/auth')}
+                    onFocus={() => prefetchRoute('/auth')}
+                    className="skd-tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-xs hover:bg-[#1D4ED8]"
+                  >
+                    <span>Daftar Gratis &amp; Mulai Coba</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to={loginLink}
+                    onMouseEnter={() => prefetchRoute('/auth')}
+                    onFocus={() => prefetchRoute('/auth')}
+                    className="skd-tap inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
+                  >
+                    Masuk Akun
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col justify-between gap-3 border-t border-slate-200/90 pt-5 text-xs text-[#64748B] sm:flex-row sm:items-center">
+            <p>© 2026 skd cpns · Simulasi CAT SKD &amp; SKB CPNS.</p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+              {user ? (
+                <>
+                  <Link to="/materi" className="hover:text-[#0F172A]">
+                    Materi
+                  </Link>
+                  <Link to="/simulasi" className="hover:text-[#0F172A]">
+                    Simulasi
+                  </Link>
+                  <Link to="/drill" className="hover:text-[#0F172A]">
+                    Latihan
+                  </Link>
+                  <Link to="/history" className="hover:text-[#0F172A]">
+                    Riwayat
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => jumpToLandingSection('coba-soal')}
+                    className="cursor-pointer hover:text-[#0F172A]"
+                  >
+                    Coba Soal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => jumpToLandingSection('pratinjau-cat')}
+                    className="cursor-pointer hover:text-[#0F172A]"
+                  >
+                    Pratinjau CAT
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => jumpToLandingSection('penilaian')}
+                    className="cursor-pointer hover:text-[#0F172A]"
+                  >
+                    Penilaian
+                  </button>
+                  <Link to={loginLink} className="font-semibold text-[#2563EB] hover:underline">
+                    Masuk
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
     </MotionConfig>
   );

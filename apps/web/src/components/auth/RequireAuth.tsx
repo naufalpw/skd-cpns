@@ -32,7 +32,7 @@ export function RequireAuth({ children }: RequireAuthProps) {
 
   if (!user) {
     const intended = `${location.pathname}${location.search}`;
-    const target = `/auth?next=${encodeURIComponent(intended)}&reason=auth_required`;
+    const target = `/?needAuth=1&next=${encodeURIComponent(intended)}`;
     return <Navigate to={target} replace />;
   }
 

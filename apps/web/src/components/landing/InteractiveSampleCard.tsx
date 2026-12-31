@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
 import { ArrowRight, CheckCircle2, Flame, RefreshCw, XCircle } from 'lucide-react';
@@ -238,14 +238,12 @@ export interface SampleReactionPayload {
 interface InteractiveSampleCardProps {
   onReaction?: (payload: SampleReactionPayload) => void;
   onHoverOption?: (hovering: boolean) => void;
-  motionPaused?: boolean;
   isAuthenticated?: boolean;
 }
 
 export function InteractiveSampleCard({
   onReaction,
   onHoverOption,
-  motionPaused = false,
   isAuthenticated = false,
 }: InteractiveSampleCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -262,25 +260,19 @@ export function InteractiveSampleCard({
 
   const handleCardPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
-      if (motionPaused || e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch') return;
       const rect = cardRef.current?.getBoundingClientRect();
       if (!rect) return;
       cardMouseX.set(e.clientX - rect.left);
       cardMouseY.set(e.clientY - rect.top);
       cardHoverOpacity.set(1);
     },
-    [motionPaused, cardMouseX, cardMouseY, cardHoverOpacity],
+    [cardMouseX, cardMouseY, cardHoverOpacity],
   );
 
   const handleCardPointerLeave = useCallback(() => {
     cardHoverOpacity.set(0);
   }, [cardHoverOpacity]);
-
-  useEffect(() => {
-    if (motionPaused) {
-      cardHoverOpacity.set(0);
-    }
-  }, [motionPaused, cardHoverOpacity]);
   const [activeTab, setActiveTab] = useState<SampleTab>('TWK');
   const [sampleIndexByTab, setSampleIndexByTab] = useState<Record<SampleTab, number>>({
     TWK: 0,
@@ -392,30 +384,26 @@ export function InteractiveSampleCard({
       className="relative rounded-2xl bg-slate-200 p-[1px] shadow-lg shadow-slate-900/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/40"
     >
       {/* Pointer-following Electric Blue border highlight */}
-      {!motionPaused && (
+      <motion.div
+        aria-hidden="true"
+        data-card-glow="border"
+        className="pointer-events-none absolute inset-0 rounded-2xl"
+        style={{
+          backgroundImage: cardBorderGlow,
+          opacity: smoothCardOpacity,
+        }}
+      />
+
+      <div className="relative overflow-hidden rounded-[15px] bg-white">
         <motion.div
           aria-hidden="true"
-          data-card-glow="border"
-          className="pointer-events-none absolute inset-0 rounded-2xl"
+          data-card-glow="surface"
+          className="pointer-events-none absolute inset-0 z-0"
           style={{
-            backgroundImage: cardBorderGlow,
+            backgroundImage: cardSurfaceGlow,
             opacity: smoothCardOpacity,
           }}
         />
-      )}
-
-      <div className="relative overflow-hidden rounded-[15px] bg-white">
-        {!motionPaused && (
-          <motion.div
-            aria-hidden="true"
-            data-card-glow="surface"
-            className="pointer-events-none absolute inset-0 z-0"
-            style={{
-              backgroundImage: cardSurfaceGlow,
-              opacity: smoothCardOpacity,
-            }}
-          />
-        )}
 
         <div className="relative z-10">
           {/* Top Bar: Category Switcher + Sample Counter */}

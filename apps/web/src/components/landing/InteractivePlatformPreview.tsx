@@ -331,8 +331,11 @@ export function InteractivePlatformPreview({
         </div>
       </div>
 
-      {/* Unified App Preview Window Frame */}
-      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-md shadow-slate-900/[0.04]">
+      {/* Unified App Preview Window Frame (consistent height across all 4 tabs) */}
+      <div
+        data-preview-frame="true"
+        className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-md shadow-slate-900/[0.04]"
+      >
         {/* Crisp Window Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 sm:px-5">
           <div className="flex items-center gap-2">
@@ -356,7 +359,7 @@ export function InteractivePlatformPreview({
         </div>
 
         {/* Dynamic Tab Body */}
-        <div className="p-4 sm:p-6">
+        <div className="skd-scroll-subtle min-h-[480px] p-4 sm:p-6 lg:h-[580px] lg:overflow-y-auto">
           <AnimatePresence mode="wait">
             {/* ==================== TAB 1: CAT EXAM WORKSPACE ==================== */}
             {activeTab === 'cat' && (
@@ -430,56 +433,58 @@ export function InteractivePlatformPreview({
 
                 {/* CAT Main 2-Column Area */}
                 <div className="grid gap-4 lg:grid-cols-12">
-                  {/* Question Pane */}
-                  <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:col-span-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                      <span className="inline-flex items-center gap-2">
-                        <span className="rounded-md bg-[#0F172A] px-2 py-0.5 font-mono-timer text-[11px] font-bold text-white">
-                          No. {catIndex + 1}
+                  {/* Question Pane (consistent height across Q1..Q5 and SKD/SKB) */}
+                  <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:col-span-8 lg:min-h-[430px]">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <span className="inline-flex items-center gap-2">
+                          <span className="rounded-md bg-[#0F172A] px-2 py-0.5 font-mono-timer text-[11px] font-bold text-white">
+                            No. {catIndex + 1}
+                          </span>
+                          <span className="text-xs font-semibold text-[#2563EB]">{activeQ.tag}</span>
                         </span>
-                        <span className="text-xs font-semibold text-[#2563EB]">{activeQ.tag}</span>
-                      </span>
-                      {catDoubtful[activeQ.id] && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
-                          <Flag className="h-3 w-3" />
-                          Ditandai Ragu
-                        </span>
-                      )}
-                    </div>
+                        {catDoubtful[activeQ.id] && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                            <Flag className="h-3 w-3" />
+                            Ditandai Ragu
+                          </span>
+                        )}
+                      </div>
 
-                    <p className="mt-3.5 text-sm font-medium leading-relaxed text-[#0F172A]">
-                      {activeQ.stem}
-                    </p>
+                      <p className="mt-3.5 text-sm font-medium leading-relaxed text-[#0F172A] sm:min-h-[3.25rem]">
+                        {activeQ.stem}
+                      </p>
 
-                    <div className="mt-4 space-y-2" role="radiogroup" aria-label="Pilihan contoh ruang ujian">
-                      {activeQ.options.map((opt) => {
-                        const selected = catAnswers[activeQ.id] === opt.label;
-                        return (
-                          <button
-                            key={opt.label}
-                            type="button"
-                            role="radio"
-                            aria-checked={selected}
-                            onClick={() => handleCatSelect(opt.label)}
-                            className={`skd-tap flex w-full cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs leading-snug transition sm:text-[13px] ${
-                              selected
-                                ? 'border-[#2563EB] bg-blue-50/80 font-semibold text-[#0F172A]'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                            }`}
-                          >
-                            <span
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono-timer text-[11px] font-bold ${
+                      <div className="mt-3.5 space-y-2" role="radiogroup" aria-label="Pilihan contoh ruang ujian">
+                        {activeQ.options.map((opt) => {
+                          const selected = catAnswers[activeQ.id] === opt.label;
+                          return (
+                            <button
+                              key={opt.label}
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              onClick={() => handleCatSelect(opt.label)}
+                              className={`skd-tap flex w-full cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs leading-snug transition sm:text-[13px] ${
                                 selected
-                                  ? 'bg-[#2563EB] text-white'
-                                  : 'bg-slate-100 text-slate-700'
+                                  ? 'border-[#2563EB] bg-blue-50/80 font-semibold text-[#0F172A]'
+                                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                               }`}
                             >
-                              {opt.label}
-                            </span>
-                            <span className="min-w-0 flex-1 pt-0.5">{opt.text}</span>
-                          </button>
-                        );
-                      })}
+                              <span
+                                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono-timer text-[11px] font-bold ${
+                                  selected
+                                    ? 'bg-[#2563EB] text-white'
+                                    : 'bg-slate-100 text-slate-700'
+                                }`}
+                              >
+                                {opt.label}
+                              </span>
+                              <span className="min-w-0 flex-1 pt-0.5">{opt.text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
 
                     {/* Navigation Controls */}

@@ -376,6 +376,7 @@ export function InteractiveSampleCard({
   return (
     <div
       ref={cardRef}
+      data-sample-card="true"
       tabIndex={0}
       onKeyDown={handleCardKeyDown}
       onPointerMove={handleCardPointerMove}
@@ -394,7 +395,7 @@ export function InteractiveSampleCard({
         }}
       />
 
-      <div className="relative overflow-hidden rounded-[15px] bg-white">
+      <div className="relative flex min-h-[600px] flex-col overflow-hidden rounded-[15px] bg-white sm:h-[640px] lg:h-[680px] xl:h-[660px]">
         <motion.div
           aria-hidden="true"
           data-card-glow="surface"
@@ -405,9 +406,9 @@ export function InteractiveSampleCard({
           }}
         />
 
-        <div className="relative z-10">
+        <div className="relative z-10 flex flex-1 flex-col overflow-hidden">
           {/* Top Bar: Category Switcher + Sample Counter */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-3 sm:px-5">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-3 sm:px-5">
         <div
           role="tablist"
           aria-label="Pilih contoh kategori soal"
@@ -469,8 +470,8 @@ export function InteractiveSampleCard({
         </div>
       </div>
 
-      {/* Question Body */}
-      <div className="p-4 sm:p-5">
+      {/* Question Body (fixed uniform height across tabs & answered states) */}
+      <div className="skd-scroll-subtle flex flex-1 flex-col overflow-y-auto p-4 sm:p-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={sample.id}
@@ -478,22 +479,24 @@ export function InteractiveSampleCard({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0.25 }}
             transition={{ duration: DUR_FAST, ease: EASE_OUT }}
+            className="flex flex-1 flex-col justify-between"
           >
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
-              <span>{sample.topic}</span>
-              {!picked && (
-                <span className="hidden font-mono-timer text-[10px] text-slate-400 sm:inline">
-                  Klik atau tekan A–E
-                </span>
-              )}
-            </div>
+            <div>
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">
+                <span>{sample.topic}</span>
+                {!picked && (
+                  <span className="hidden font-mono-timer text-[10px] text-slate-400 sm:inline">
+                    Klik atau tekan A–E
+                  </span>
+                )}
+              </div>
 
-            <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#0F172A] sm:text-[15px]">
-              {sample.stem}
-            </p>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-[#0F172A] sm:min-h-[4rem] sm:text-[15px]">
+                {sample.stem}
+              </p>
 
-            {/* Options List */}
-            <div className="mt-4 space-y-2" role="radiogroup" aria-label={`Pilihan soal contoh ${sample.tab}`}>
+              {/* Options List */}
+              <div className="mt-3 space-y-1.5" role="radiogroup" aria-label={`Pilihan soal contoh ${sample.tab}`}>
               {sample.options.map((opt) => {
                 const isSelected = picked === opt.label;
                 const isBest = opt.label === sample.correctLabel;
@@ -529,7 +532,7 @@ export function InteractiveSampleCard({
                     onMouseLeave={() => {
                       if (!picked) onHoverOption?.(false);
                     }}
-                    className={`skd-tap flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-xs leading-snug transition sm:text-[13px] ${rowClass}`}
+                    className={`skd-tap flex w-full items-start gap-2.5 rounded-xl border px-3 py-2 text-left text-xs leading-snug transition sm:text-[13px] ${rowClass}`}
                   >
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono-timer text-[11px] font-bold ${badgeClass}`}
@@ -553,19 +556,21 @@ export function InteractiveSampleCard({
                   </button>
                 );
               })}
+              </div>
             </div>
 
-            {/* Instant Feedback & Concise Explanation */}
-            <AnimatePresence initial={false}>
-              {picked && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                  animate={{ opacity: 1, height: 'auto', marginTop: 14 }}
-                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                  transition={{ duration: 0.16, ease: EASE_OUT }}
-                  className="overflow-hidden"
-                >
-                  <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-slate-700">
+            {/* Reserved Feedback & Explanation Zone (zero height shift before vs after answering) */}
+            <div className="mt-3">
+              <AnimatePresence mode="wait" initial={false}>
+                {picked ? (
+                  <motion.div
+                    key={`exp-${sample.id}`}
+                    initial={{ opacity: 0.25 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.25 }}
+                    transition={{ duration: 0.14, ease: EASE_OUT }}
+                    className="min-h-[108px] rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-xs leading-relaxed text-slate-700"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center gap-1.5 font-bold ${
@@ -593,16 +598,27 @@ export function InteractiveSampleCard({
                       </span>
                     </div>
                     <p className="mt-1.5 text-slate-600">{sample.explanation}</p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={`hint-${sample.id}`}
+                    initial={{ opacity: 0.4 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.4 }}
+                    transition={{ duration: 0.14, ease: EASE_OUT }}
+                    className="flex min-h-[108px] items-center justify-center rounded-xl border border-dashed border-slate-200/90 bg-[#F8FAFC]/75 px-4 py-3 text-center text-xs leading-relaxed text-slate-400"
+                  >
+                    Pilih salah satu opsi A–E atau tekan tombol A–E di keyboard untuk melihat skor dan pembahasan langsung.
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Footer Strip inside Card */}
-      <div className="flex items-center justify-between gap-2 border-t border-slate-200/80 bg-[#F8FAFC]/80 px-4 py-2.5 sm:px-5">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-slate-200/80 bg-[#F8FAFC]/80 px-4 py-2.5 sm:px-5">
         <button
           type="button"
           onClick={handleNextSample}

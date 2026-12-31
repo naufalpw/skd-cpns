@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { MotionConfig, motion, useMotionValue, useScroll, useSpring } from 'motion/react';
+import { MotionConfig, motion, useMotionValue } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Check, Clock, Info, MonitorPlay, X } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import type { ActiveRulesResponse } from '../api/types';
@@ -61,14 +61,8 @@ export function LandingPage() {
     setSearchParams(nextParams, { replace: true });
   }, [searchParams, setSearchParams]);
 
-  // Shared 60fps pointer & scroll MotionValues (0 React re-renders per pixel)
+  // Shared 60fps pointer MotionValues (0 React re-renders per pixel)
   const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll();
-  const scrollProgressScale = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
   const mouseX = useMotionValue(320);
   const mouseY = useMotionValue(220);
   const normX = useMotionValue(0);
@@ -254,14 +248,6 @@ export function LandingPage() {
   return (
     <MotionConfig reducedMotion="never">
       <div className="min-h-[calc(100vh-4rem)] bg-[#FFFBF7] text-[#0F172A]">
-        {/* Crisp 60fps Warm Orange Reading Scroll Progress Bar under Sticky Navbar */}
-        <motion.div
-          aria-hidden="true"
-          data-scroll-progress="true"
-          style={{ scaleX: scrollProgressScale }}
-          className="pointer-events-none fixed inset-x-0 top-16 z-30 h-[2.5px] origin-left bg-gradient-to-r from-[#FB923C] via-[#EA580C] to-[#F97316]"
-        />
-
         {/* Gentle Auth Notice when redirected from a protected URL */}
         {needAuthBanner && (
           <div className="border-b border-orange-200/80 bg-orange-50/90">
@@ -729,10 +715,10 @@ export function LandingPage() {
         </motion.div>
       </section>
 
-      {/* Clean Editorial Light Footer with Peeking Mochi & Encouraging CTA */}
+      {/* Clean Editorial Light Footer with Left Peeking Mochi & Extra Safe Bottom Space */}
       <footer id="landing-footer" className="relative border-t border-orange-200/70 bg-[#FFFBF7]">
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          {/* Peek-a-Boo Mochi gripping the top border of the footer */}
+        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-10 sm:px-6 sm:pb-28 lg:px-8">
+          {/* Peek-a-Boo Mochi gripping the top-left border above the footer logo */}
           <motion.button
             type="button"
             onClick={handleFooterMochiClick}
@@ -742,7 +728,7 @@ export function LandingPage() {
             transition={{ duration: 0.32, ease: EASE_OUT }}
             aria-label="Mochi mengintip di bagian footer, klik untuk menyapa"
             data-mochi-footer-peek="true"
-            className="absolute -top-[52px] right-4 z-10 cursor-pointer rounded-t-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] sm:-top-[58px] sm:right-8"
+            className="absolute -top-[52px] left-4 z-10 cursor-pointer rounded-t-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] sm:-top-[58px] sm:left-8"
           >
             <MochiCharacter
               variant="peek"

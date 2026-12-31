@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import {
   Award,
   BarChart3,
@@ -27,6 +27,26 @@ const GUEST_SECTION_LINKS = [
   { id: 'pratinjau-cat', label: 'Lihat Tampilan', icon: MonitorPlay },
   { id: 'penilaian', label: 'Nilai Minimal', icon: Calculator },
 ] as const;
+
+function NavbarScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scrollProgressScale = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  return (
+    <MotionConfig reducedMotion="never">
+      <motion.div
+        aria-hidden="true"
+        data-scroll-progress="true"
+        style={{ scaleX: scrollProgressScale }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-gradient-to-r from-[#FB923C] via-[#EA580C] to-[#F97316]"
+      />
+    </MotionConfig>
+  );
+}
 
 export function Navbar() {
   const { user, isLoading: authLoading, logout } = useAuth();
@@ -83,9 +103,11 @@ export function Navbar() {
   };
 
   const showWorkspaceNav = Boolean(user);
+  const isLandingPage = location.pathname === '/';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <>
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <Link to="/" className="skd-tap shrink-0" aria-label="Beranda skd cpns Simulasi CAT">
           <BrandLockup layout="horizontal" />
@@ -271,7 +293,7 @@ export function Navbar() {
             transition={{ duration: 0.2, ease: EASE_OUT }}
             className="overflow-hidden border-t border-slate-200 bg-white md:hidden"
           >
-            <div className="flex flex-col gap-1 px-4 py-3">
+            <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto px-4 py-3">
               {showWorkspaceNav ? (
                 <>
                   {workspaceLinks.map((item) => {
@@ -365,6 +387,12 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Scroll progress line physically anchored to the bottom edge of Navbar on '/' */}
+      {isLandingPage && <NavbarScrollProgress />}
     </header>
+    {/* Matching flow spacer so content never sits underneath fixed 64px Navbar */}
+    <div aria-hidden="true" className="h-16 w-full shrink-0" />
+    </>
   );
 }

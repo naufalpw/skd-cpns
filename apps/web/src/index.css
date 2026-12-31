@@ -19,11 +19,13 @@
   html {
     scrollbar-gutter: stable;
     overflow-x: clip;
+    overscroll-behavior-y: none;
     background-color: #fffbf7;
   }
 
   body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
     background-color: #fffbf7;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }

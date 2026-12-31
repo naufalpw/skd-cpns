@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -15,28 +16,27 @@ interface MochiScrollCompanionProps {
   isAuthenticated: boolean;
 }
 
-type ScrollZone = 'preview' | 'nilai';
+type ScrollStage = 'mid' | 'nilai' | 'bottom';
 
 /**
  * Lightweight 60fps "Mochi Ikut Jalan" floating scroll companion for LandingPage.
  *
- * - Uses native IntersectionObserver on #landing-hero, #nilai-minimal, and #landing-footer
- *   (zero scroll-event layout reads).
- * - Automatically hides while Hero Mochi OR Footer Peek Mochi is visible so Mochi never
- *   doubles on screen.
- * - Uses GPU-only useScroll + useVelocity -> spring tilt & bob so Mochi feels alive as you
- *   scroll down/up, with zero React re-renders per scroll pixel.
+ * - Synced directly to the exact same `scrollYProgress` as the Navbar progress bar:
+ *   appears smoothly once scroll progress exceeds 40% (> 0.40) and stays available all
+ *   the way to 100% (1.00) so the user always has quick access to scroll back to top.
+ * - Uses 3 concise contextual stages (40%–75%, 75%–92%, 92%–100%) and automatically
+ *   resets manual dismiss (`×`) once the user scrolls back near the top (< 15%).
+ * - Velocity-reactive tilt & bob run strictly on GPU MotionValues (0 React re-renders/px).
  */
 export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionProps) {
-  const [heroVisible, setHeroVisible] = useState(true);
-  const [footerVisible, setFooterVisible] = useState(false);
-  const [activeZone, setActiveZone] = useState<ScrollZone>('preview');
+  const [pastThreshold, setPastThreshold] = useState(false);
+  const [stage, setStage] = useState<ScrollStage>('mid');
   const [dismissed, setDismissed] = useState(false);
   const [purring, setPurring] = useState(false);
   const [nonce, setNonce] = useState(0);
   const purrTimerRef = useRef<number | null>(null);
 
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, {
     stiffness: 180,
@@ -46,49 +46,27 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
   const scrollTilt = useTransform(smoothVelocity, [-1200, 0, 1200], [7, 0, -7]);
   const scrollBobY = useTransform(smoothVelocity, [-1200, 0, 1200], [-6, 0, 6]);
 
-  useEffect(() => {
-    const heroEl = document.getElementById('coba-soal');
-    const nilaiEl = document.getElementById('nilai-minimal');
-    const footerEl = document.getElementById('landing-footer');
+  const updateFromProgress = useCallback((progress: number) => {
+    if (progress < 0.15) {
+      setDismissed((prev) => (prev ? false : prev));
+    }
 
-    if (typeof IntersectionObserver === 'undefined') return;
+    const nextPast = progress > 0.4;
+    setPastThreshold((prev) => (prev === nextPast ? prev : nextPast));
 
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) setHeroVisible(entry.isIntersecting);
-      },
-      { threshold: 0.14 },
-    );
-
-    const nilaiObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) {
-          setActiveZone(entry.isIntersecting ? 'nilai' : 'preview');
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    const footerObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) setFooterVisible(entry.isIntersecting);
-      },
-      { threshold: 0.05 },
-    );
-
-    if (heroEl) heroObserver.observe(heroEl);
-    if (nilaiEl) nilaiObserver.observe(nilaiEl);
-    if (footerEl) footerObserver.observe(footerEl);
-
-    return () => {
-      heroObserver.disconnect();
-      nilaiObserver.disconnect();
-      footerObserver.disconnect();
-    };
+    const nextStage: ScrollStage =
+      progress >= 0.92 ? 'bottom' : progress >= 0.75 ? 'nilai' : 'mid';
+    setStage((prev) => (prev === nextStage ? prev : nextStage));
   }, []);
+
+  useMotionValueEvent(scrollYProgress, 'change', updateFromProgress);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      updateFromProgress(scrollYProgress.get());
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [scrollYProgress, updateFromProgress]);
 
   useEffect(() => {
     return () => {
@@ -96,7 +74,7 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
     };
   }, []);
 
-  const visible = !dismissed && !heroVisible && !footerVisible;
+  const visible = !dismissed && pastThreshold;
 
   const handleMochiClick = () => {
     setPurring(true);
@@ -111,17 +89,23 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
 
   const bubbleMessage = purring
     ? 'Hehe, Mochi nemenin kamu scroll!'
-    : activeZone === 'nilai'
-      ? 'Catat nilai minimal 2026 ya!'
-      : isAuthenticated
-        ? 'Pilih tryout, latihan, atau materi dulu?'
-        : 'Coba klik-klik 4 tab di atas, yuk!';
+    : stage === 'bottom'
+      ? isAuthenticated
+        ? 'Siap tryout? Yuk balik ke atas!'
+        : 'Sudah sampai bawah! Balik atas?'
+      : stage === 'nilai'
+        ? 'Catat nilai minimal 2026 ya!'
+        : isAuthenticated
+          ? 'Mau tryout, latihan, atau materi?'
+          : 'Coba klik 4 tab di atas, yuk!';
 
   const mochiMood: MochiMood = purring
     ? 'purr'
-    : activeZone === 'nilai'
-      ? 'focus'
-      : 'curious';
+    : stage === 'bottom'
+      ? 'wave'
+      : stage === 'nilai'
+        ? 'focus'
+        : 'curious';
 
   return (
     <AnimatePresence>
@@ -129,18 +113,18 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
         <motion.aside
           key="mochi-scroll-companion"
           data-mochi-scroll-companion="true"
-          data-scroll-zone={activeZone}
+          data-scroll-stage={stage}
           aria-label="Mochi menemani scroll halaman"
-          initial={{ opacity: 0, y: 24, scale: 0.92 }}
+          initial={{ opacity: 0, y: 20, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 18, scale: 0.92 }}
-          transition={{ duration: 0.22, ease: EASE_OUT }}
-          className="fixed bottom-3 right-3 z-30 flex max-w-[calc(100vw-24px)] items-end gap-2 sm:bottom-5 sm:right-5 sm:gap-2.5"
+          exit={{ opacity: 0, y: 16, scale: 0.94 }}
+          transition={{ duration: 0.2, ease: EASE_OUT }}
+          className="fixed bottom-3 right-3 z-30 flex max-w-[calc(100vw-24px)] items-end gap-1.5 sm:bottom-5 sm:right-5 sm:gap-2"
         >
           {/* Compact Contextual Bubble + Scroll-to-Top + Dismiss */}
-          <div className="flex items-center gap-1.5 rounded-2xl border border-orange-200/90 bg-white/95 py-2 pl-3 pr-2 shadow-lg shadow-orange-950/[0.08] backdrop-blur-xs">
+          <div className="flex items-center gap-1.5 rounded-2xl border border-orange-200/90 bg-white/95 py-1.5 pl-2.5 pr-1.5 shadow-lg shadow-orange-950/[0.08] backdrop-blur-xs sm:py-2 sm:pl-3 sm:pr-2">
             <div className="min-w-0">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
+              <div className="text-[9.5px] font-bold uppercase tracking-wider text-[#EA580C]">
                 Mochi
               </div>
               <AnimatePresence mode="wait">
@@ -150,7 +134,7 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0.25 }}
                   transition={{ duration: 0.14, ease: EASE_OUT }}
-                  className="max-w-[165px] text-[11px] font-medium leading-snug text-slate-700 sm:max-w-[200px] sm:text-xs"
+                  className="max-w-[148px] text-[11px] font-medium leading-snug text-slate-700 sm:max-w-[175px] sm:text-xs"
                 >
                   {bubbleMessage}
                 </motion.p>

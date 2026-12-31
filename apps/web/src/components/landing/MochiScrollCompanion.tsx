@@ -16,21 +16,20 @@ interface MochiScrollCompanionProps {
   isAuthenticated: boolean;
 }
 
-type ScrollStage = 'mid' | 'nilai' | 'bottom';
+type ScrollStage = 'top' | 'mid' | 'nilai' | 'bottom';
 
 /**
  * Lightweight 60fps "Mochi Ikut Jalan" floating scroll companion for LandingPage.
  *
- * - Synced directly to the exact same `scrollYProgress` as the Navbar progress bar:
- *   appears smoothly once scroll progress exceeds 40% (> 0.40) and stays available all
- *   the way to 100% (1.00) so the user always has quick access to scroll back to top.
- * - Uses 3 concise contextual stages (40%–75%, 75%–92%, 92%–100%) and automatically
- *   resets manual dismiss (`×`) once the user scrolls back near the top (< 15%).
+ * - Appears immediately as soon as the user starts scrolling (scrollY > 12px) and
+ *   stays visible all the way to 100%, hiding cleanly again at the very top (scrollY <= 8px).
+ * - Uses concise contextual stages across the page and resets manual dismiss (`×`)
+ *   when returning to the top.
  * - Velocity-reactive tilt & bob run strictly on GPU MotionValues (0 React re-renders/px).
  */
 export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionProps) {
-  const [pastThreshold, setPastThreshold] = useState(false);
-  const [stage, setStage] = useState<ScrollStage>('mid');
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [stage, setStage] = useState<ScrollStage>('top');
   const [dismissed, setDismissed] = useState(false);
   const [purring, setPurring] = useState(false);
   const [nonce, setNonce] = useState(0);
@@ -46,27 +45,39 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
   const scrollTilt = useTransform(smoothVelocity, [-1200, 0, 1200], [7, 0, -7]);
   const scrollBobY = useTransform(smoothVelocity, [-1200, 0, 1200], [-6, 0, 6]);
 
-  const updateFromProgress = useCallback((progress: number) => {
-    if (progress < 0.15) {
+  const updateFromScroll = useCallback((y: number, progress: number) => {
+    if (y <= 8) {
+      setHasScrolled((prev) => (prev ? false : prev));
       setDismissed((prev) => (prev ? false : prev));
+    } else if (y > 12) {
+      setHasScrolled((prev) => (prev ? prev : true));
     }
 
-    const nextPast = progress > 0.4;
-    setPastThreshold((prev) => (prev === nextPast ? prev : nextPast));
-
     const nextStage: ScrollStage =
-      progress >= 0.92 ? 'bottom' : progress >= 0.75 ? 'nilai' : 'mid';
+      progress >= 0.92
+        ? 'bottom'
+        : progress >= 0.75
+          ? 'nilai'
+          : progress >= 0.38
+            ? 'mid'
+            : 'top';
     setStage((prev) => (prev === nextStage ? prev : nextStage));
   }, []);
 
-  useMotionValueEvent(scrollYProgress, 'change', updateFromProgress);
+  useMotionValueEvent(scrollY, 'change', (latestY) => {
+    updateFromScroll(latestY, scrollYProgress.get());
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latestProgress) => {
+    updateFromScroll(scrollY.get(), latestProgress);
+  });
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
-      updateFromProgress(scrollYProgress.get());
+      updateFromScroll(scrollY.get(), scrollYProgress.get());
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [scrollYProgress, updateFromProgress]);
+  }, [scrollY, scrollYProgress, updateFromScroll]);
 
   useEffect(() => {
     return () => {
@@ -74,7 +85,7 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
     };
   }, []);
 
-  const visible = !dismissed && pastThreshold;
+  const visible = !dismissed && hasScrolled;
 
   const handleMochiClick = () => {
     setPurring(true);
@@ -95,13 +106,17 @@ export function MochiScrollCompanion({ isAuthenticated }: MochiScrollCompanionPr
         : 'Sudah sampai bawah! Balik atas?'
       : stage === 'nilai'
         ? 'Catat nilai minimal 2026 ya!'
-        : isAuthenticated
-          ? 'Mau tryout, latihan, atau materi?'
-          : 'Coba klik 4 tab di atas, yuk!';
+        : stage === 'mid'
+          ? isAuthenticated
+            ? 'Mau tryout, latihan, atau materi?'
+            : 'Coba klik 4 tab di atas, yuk!'
+          : isAuthenticated
+            ? 'Lanjut scroll buat lihat menu cepat!'
+            : 'Scroll terus buat lihat tampilannya!';
 
   const mochiMood: MochiMood = purring
     ? 'purr'
-    : stage === 'bottom'
+    : stage === 'bottom' || stage === 'top'
       ? 'wave'
       : stage === 'nilai'
         ? 'focus'
